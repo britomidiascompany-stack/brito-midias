@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Seguidores da Monique · Campanhas [01] e [03] — Brito Mídias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Faixa escura da marca no topo; depois blocos claros numa coluna de 1080px, do resumo para o detalhe e terminando no que decidir */
+:root{
+  --roxo:#7C3AED; --roxo-dark:#5B21B6; --roxo-light:#A78BFA; --roxo-xlight:#EDE9FE;
+  --accent-text:#5B21B6;
+  --ink:#141018; --cinza:#5B5566; --muted:#8A8396; --linha:#E7E3EE; --bg:#FFFFFF; --bg-soft:#FAF9FC;
+  --s1:#7C3AED; --s2:#0D9488; --s0:#B9B3C4;
+  --bom:#15803D; --bom-bg:#E7F4EC; --ruim:#B42318; --ruim-bg:#FDECEA; --aviso:#9A5B00; --aviso-bg:#FDF3E1;
+  --band:rgba(124,58,237,.06);
+  --hero-a:#0A0A0A; --hero-b:#17111F; --hero-c:#3B0F73;
+  --on-hero:#FFFFFF; --on-hero-soft:rgba(255,255,255,.72); --on-hero-line:rgba(255,255,255,.16);
+  --shadow:rgba(59,15,115,.10);
+  --font:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --accent-text:#C4B5FD; --roxo-xlight:#2A1F45;
+    --ink:#F3F0F8; --cinza:#B4ACC2; --muted:#8F879D; --linha:#2E2638; --bg:#0F0C14; --bg-soft:#17121F;
+    --s1:#8B5CF6; --s2:#0D9488; --s0:#4A4256;
+    --bom:#4ADE80; --bom-bg:#12291B; --ruim:#F87171; --ruim-bg:#2E1515; --aviso:#FBBF24; --aviso-bg:#2C2210;
+    --band:rgba(139,92,246,.10); --shadow:rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:400;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+
+/* Hero */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:46px;color:var(--on-hero);position:relative;overflow:hidden;
+  background:radial-gradient(560px 380px at 92% 0%,rgba(124,58,237,.55),transparent 70%),linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 45%,var(--hero-c) 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--on-hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--on-hero-line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 65%)}
+.hero .wrap{position:relative;display:grid;gap:26px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--on-hero)}
+.logo svg{width:34px;height:34px;flex:none}
+.mark{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1}
+.mark b{font-weight:800;letter-spacing:.02em}
+.mark i{width:1px;height:16px;background:var(--on-hero-soft)}
+.mark span{font-weight:300;letter-spacing:.22em}
+.for{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-hero-soft);border:1px solid var(--on-hero-line);border-radius:100px;padding:7px 14px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo-light)}
+.eyebrow::before{content:"";width:34px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.12;max-width:22ch}
+.hero .lead{color:var(--on-hero-soft);font-weight:300;font-size:16px;max-width:66ch}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hk{border:1px solid var(--on-hero-line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.04);display:grid;gap:2px}
+.hk .lbl{font-size:12px;font-weight:500;color:var(--on-hero-soft)}
+.hk .val{font-size:clamp(26px,3.6vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.hk .sub{font-size:12px;color:var(--on-hero-soft)}
+.hk.alert{border-color:rgba(248,113,113,.55);background:rgba(180,35,24,.16)}
+
+/* Seções */
+main{display:grid;gap:60px;padding-block:46px 70px}
+.sec{display:grid;gap:20px}
+.sec-label{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text)}
+.sec-label::before{content:"";width:34px;height:2px;background:var(--roxo)}
+.sec h2{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.sec .intro{color:var(--cinza);max-width:70ch}
+.oneliner{border-left:3px solid var(--roxo);padding:4px 0 4px 20px;font-size:clamp(17px,2.2vw,21px);font-weight:500;line-height:1.5;max-width:62ch}
+.oneliner strong{font-weight:700;color:var(--accent-text)}
+
+/* Legenda */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--cinza)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.k0{background:var(--s0)} .k1{background:var(--s1)} .k2{background:var(--s2)}
+
+/* Funil */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:var(--bg-soft);border:1px solid var(--linha);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start}
+.step .n{font-size:12px;font-weight:600;color:var(--cinza);letter-spacing:.04em}
+.step h3{font-size:16px;font-weight:700}
+.step .what{font-size:12.5px;color:var(--cinza);line-height:1.45;min-height:2.9em}
+.rows{display:grid;gap:6px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.row .who{font-size:12.5px;color:var(--cinza);display:inline-flex;align-items:center;gap:7px}
+.row .who i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.row .v{font-size:16px;font-weight:700}
+.row.big .v{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.chip{justify-self:start;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:100px;padding:5px 11px;white-space:nowrap}
+.chip.bom{background:var(--bom-bg);color:var(--bom)}
+.chip.ruim{background:var(--ruim-bg);color:var(--ruim)}
+.chip.aviso{background:var(--aviso-bg);color:var(--aviso)}
+.chip.neutro{background:var(--roxo-xlight);color:var(--accent-text)}
+.step.alert{border-color:var(--ruim);border-width:1.5px}
+.result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
+.result .t{font-weight:600}
+.result .vals{display:flex;gap:30px;flex-wrap:wrap}
+.result .vals div{display:grid}
+.result .vals small{font-size:12px;color:var(--cinza);display:inline-flex;align-items:center;gap:7px}
+.result .vals small i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.result .vals b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+
+/* Gráficos */
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart-card{border:1px solid var(--linha);border-radius:16px;padding:18px 18px 12px;display:grid;gap:8px;background:var(--bg)}
+.chart-card h3{font-size:15px;font-weight:700}
+.chart-card .sub{font-size:12.5px;color:var(--cinza)}
+.chart{position:relative;height:240px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart text{font-family:var(--font);font-size:11px;fill:var(--muted)}
+.chart .grid{stroke:var(--linha);stroke-width:1}
+.chart .bandlbl{fill:var(--cinza);font-size:11px;font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px var(--shadow);min-width:180px;opacity:0;transition:opacity .12s;z-index:2}
+.tip b{font-weight:700}
+.tip .tr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .tr span{display:inline-flex;align-items:center;gap:7px;color:var(--cinza)}
+.tip .tr i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.tip .tr em{font-style:normal;color:var(--muted);font-size:11.5px}
+details.table-view{border:1px solid var(--linha);border-radius:12px;padding:10px 14px}
+details.table-view summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent-text)}
+
+/* Tabelas */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);background:var(--bg-soft)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;white-space:nowrap}
+.tbl-wrap > table{min-width:720px}
+td .muted{color:var(--cinza);font-size:12.5px}
+tr.hl td{background:var(--ruim-bg)}
+details.table-view table{margin-top:10px;font-size:12.5px}
+details.table-view th,details.table-view td{padding:7px 10px}
+
+/* Barras (onde o dinheiro foi) */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bars-card{border:1px solid var(--linha);border-radius:16px;padding:18px 20px;display:grid;gap:14px;background:var(--bg-soft)}
+.bars-card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bars-card .head h3{font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.bars-card .head h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.bars-card .head small{font-size:12px;color:var(--cinza)}
+.bl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.bl li{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:center}
+.bl .name{font-size:13px;font-weight:600}
+.bl .track{height:10px;border-radius:0 4px 4px 0;background:var(--linha);position:relative;overflow:hidden}
+.bl .fill{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
+.bl .meta{grid-column:2;font-size:12.5px;color:var(--cinza)}
+.bl .meta b{color:var(--ink);font-weight:600}
+.bl li.bad .meta b.c{color:var(--ruim)}
+.bl li.good .meta b.c{color:var(--bom)}
+
+/* Cards */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--bg-soft);border:1px solid var(--linha);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.card h3{font-size:17px;font-weight:700;line-height:1.3}
+.card p{font-size:14px;color:var(--cinza)}
+.card p strong{color:var(--ink);font-weight:600}
+
+/* Linha do tempo */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--linha);margin-left:8px}
+.tl li{position:relative;padding:0 0 20px 24px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--roxo);box-shadow:0 0 0 3px var(--bg)}
+.tl li.warn::before{background:var(--ruim)}
+.tl .when{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza)}
+.tl .what{font-size:14.5px;font-weight:500}
+.tl .what span{display:block;font-size:13px;font-weight:400;color:var(--cinza)}
+
+/* Plano */
+.plan{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
+.plan li{counter-increment:p;display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:start;border:1px solid var(--linha);border-radius:16px;padding:18px 20px;background:var(--bg-soft)}
+.plan li::before{content:counter(p);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--roxo),var(--roxo-dark))}
+.plan h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.plan p{font-size:14px;color:var(--cinza)}
+.plan .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.q{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.q li{border:1px dashed var(--roxo-light);border-radius:14px;padding:14px 18px;font-size:14.5px}
+.q li span{display:block;font-size:13px;color:var(--cinza);margin-top:2px}
+
+footer{background:var(--hero-b);color:var(--on-hero-soft);padding-block:26px;font-size:12.5px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .logo svg{width:26px;height:26px}
+
+@media (max-width:900px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:1fr}
+  .charts,.split{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .hero-kpis{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step .what{min-height:0}
+  .plan li{grid-template-columns:36px 1fr}
+  .plan .tags{grid-column:2;justify-content:flex-start}
+  .bl li{grid-template-columns:80px 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L50 33M90 27L65 59M90 73L65 59M50 96L65 59M50 96L35 59M10 73L35 59M10 27L35 59M10 27L50 33"/></g></svg>
+        <span class="mark"><b>BM</b><i></i><span>MÍDIAS</span></span>
+      </div>
+      <span class="for">Legado &amp; Família · uso interno</span>
+    </div>
+    <div class="eyebrow">Seguidores @monique.s.pereira · 04/12/2026</div>
+    <h1>Por que a [03] está em R$ 10,90 por seguidor e a [01] subiu para R$ 6,10</h1>
+    <p class="lead">As duas campanhas da Monique têm a mesma configuração de base. Comparamos tudo de 01 a 04/12: configuração, funil, posicionamentos, criativos e idade, além da [01] nos dias antes das alterações.</p>
+    <div class="hero-kpis">
+      <div class="hk">
+        <div class="lbl">[01] antes · 25 a 30/11</div>
+        <div class="val num">R$ 2,49</div>
+        <div class="sub">80 seguidores com R$ 199 · histórico set–nov R$ 2,07</div>
+      </div>
+      <div class="hk alert">
+        <div class="lbl">[01] depois · 01 a 04/12</div>
+        <div class="val num">R$ 6,10</div>
+        <div class="sub">14 seguidores com R$ 85</div>
+      </div>
+      <div class="hk alert">
+        <div class="lbl">[03] · 01 a 04/12</div>
+        <div class="val num">R$ 10,90</div>
+        <div class="sub">7 seguidores com R$ 76</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" id="resumo">
+    <div class="sec-label">Resumo</div>
+    <p class="oneliner">O problema não é a configuração. Desde 01/12 as duas campanhas estão comprando <strong>visita barata de quem não segue</strong>: a visita ao perfil ficou até 4x mais barata, mas só <strong>2 a 4 de cada 100 visitas</strong> viram seguidor, contra 25 antes.</p>
+    <p class="intro">Os R$ 2,10 que aparecem na [01] no Gerenciador são o histórico dela. No mesmo período da [03], a [01] também piorou. A campanha otimiza para visita ao perfil, então o Meta vai atrás da visita mais barata. Foi o mesmo padrão que achamos na [02] do @legadoefamilia em 30/11.</p>
+  </section>
+
+  <section class="sec" id="funil">
+    <div class="sec-label">O caminho até o seguidor</div>
+    <h2>A visita ficou barata e o seguidor ficou caro</h2>
+    <div class="legend"><span><i class="k0"></i>[01] antes (25 a 30/11)</span><span><i class="k1"></i>[01] depois (01 a 04/12)</span><span><i class="k2"></i>[03] (01 a 04/12)</span></div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">Etapa 1</div><h3>Aparecer</h3>
+        <p class="what">Custo para exibir o anúncio 1.000 vezes (CPM)</p>
+        <div class="rows">
+          <div class="row"><span class="who"><i class="k0"></i>[01] antes</span><span class="v num">R$ 43,89</span></div>
+          <div class="row"><span class="who"><i class="k1"></i>[01] depois</span><span class="v num">R$ 12,51</span></div>
+          <div class="row"><span class="who"><i class="k2"></i>[03]</span><span class="v num">R$ 11,55</span></div>
+        </div>
+        <span class="chip aviso">Até 3,8x mais barato</span>
+      </div>
+      <div class="step">
+        <div class="n">Etapa 2</div><h3>Clicar</h3>
+        <p class="what">Custo por clique no link do anúncio</p>
+        <div class="rows">
+          <div class="row"><span class="who"><i class="k0"></i>[01] antes</span><span class="v num">R$ 0,59</span></div>
+          <div class="row"><span class="who"><i class="k1"></i>[01] depois</span><span class="v num">R$ 0,22</span></div>
+          <div class="row"><span class="who"><i class="k2"></i>[03]</span><span class="v num">R$ 0,16</span></div>
+        </div>
+        <span class="chip aviso">Até 3,7x mais barato</span>
+      </div>
+      <div class="step">
+        <div class="n">Etapa 3</div><h3>Entrar no perfil</h3>
+        <p class="what">Custo por visita ao perfil (o resultado da campanha)</p>
+        <div class="rows">
+          <div class="row"><span class="who"><i class="k0"></i>[01] antes</span><span class="v num">R$ 0,63</span></div>
+          <div class="row"><span class="who"><i class="k1"></i>[01] depois</span><span class="v num">R$ 0,23</span></div>
+          <div class="row"><span class="who"><i class="k2"></i>[03]</span><span class="v num">R$ 0,16</span></div>
+        </div>
+        <span class="chip aviso">Até 3,9x mais barato</span>
+      </div>
+      <div class="step alert">
+        <div class="n">Etapa 4</div><h3>Seguir</h3>
+        <p class="what">Visitas ao perfil que viram seguidor</p>
+        <div class="rows">
+          <div class="row big"><span class="who"><i class="k0"></i>[01] antes</span><span class="v num">25,2%</span></div>
+          <div class="row big"><span class="who"><i class="k1"></i>[01] depois</span><span class="v num">3,8%</span></div>
+          <div class="row big"><span class="who"><i class="k2"></i>[03]</span><span class="v num">1,5%</span></div>
+        </div>
+        <span class="chip ruim">7x a 17x menor</span>
+      </div>
+    </div>
+    <div class="result">
+      <span class="t">Resultado: custo por seguidor</span>
+      <div class="vals">
+        <div><small><i class="k0"></i>[01] antes</small><b class="num">R$ 2,49</b></div>
+        <div><small><i class="k1"></i>[01] depois</small><b class="num">R$ 6,10</b></div>
+        <div><small><i class="k2"></i>[03]</small><b class="num">R$ 10,90</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dia-a-dia">
+    <div class="sec-label">Dia a dia</div>
+    <h2>A virada da [01] foi em 01/12</h2>
+    <p class="intro">Quando o custo para aparecer despenca, a qualidade da visita despenca junto. A [03] já começou nesse patamar. 04/12 é parcial.</p>
+    <div class="legend"><span><i class="k1"></i>[01] original</span><span><i class="k2"></i>[03] nova</span></div>
+    <div class="charts">
+      <div class="chart-card">
+        <h3>Custo para aparecer (CPM)</h3>
+        <span class="sub">R$ por 1.000 exibições</span>
+        <div class="chart" id="ch-cpm" role="img" aria-label="CPM diário da [01] e da [03], de 25/11 a 04/12"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Visitas que viram seguidor</h3>
+        <span class="sub">% das visitas ao perfil</span>
+        <div class="chart" id="ch-conv" role="img" aria-label="Percentual diário de visitas que viraram seguidor na [01] e na [03], de 25/11 a 04/12"></div>
+      </div>
+    </div>
+    <details class="table-view">
+      <summary>Ver os números por dia</summary>
+      <div class="tbl-wrap" style="border:0"><table id="tbl-daily"></table></div>
+    </details>
+  </section>
+
+  <section class="sec" id="configuracao">
+    <div class="sec-label">Configuração</div>
+    <h2>Quase tudo igual. As diferenças que pesam são a regra de valor e os anúncios</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>[01] original</th><th>[03] nova</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr><td>Objetivo e otimização</td><td>Tráfego, otimizando para visita ao perfil</td><td>Tráfego, otimizando para visita ao perfil</td><td><span class="chip bom">Igual</span></td></tr>
+          <tr><td>Atribuição e lance</td><td>1 dia após o clique · maior volume</td><td>1 dia após o clique · maior volume</td><td><span class="chip bom">Igual</span></td></tr>
+          <tr><td>Público</td><td>Brasil, empresários e luxo, 35–65 como sugestão, Advantage+ ligado</td><td>Brasil, empresários e luxo, 35–65 como sugestão, Advantage+ ligado</td><td><span class="chip bom">Igual</span></td></tr>
+          <tr><td>Posicionamentos</td><td>Só Instagram: feed, stories, reels, explorar e feed do perfil</td><td>Só Instagram: feed, stories, reels, explorar e feed do perfil</td><td><span class="chip bom">Igual</span></td></tr>
+          <tr><td>Verba</td><td>R$ 25/dia na campanha</td><td>R$ 25/dia no conjunto</td><td><span class="chip neutro">Efeito pequeno</span></td></tr>
+          <tr><td>Exclusões</td><td>Seguidores da Monique e do @legadoefamilia</td><td>Só seguidores da Monique</td><td><span class="chip neutro">Efeito pequeno</span></td></tr>
+          <tr class="hl"><td><b>Regra de valor</b></td><td>Nenhuma</td><td>Reels −50%, Feed e Stories +30%</td><td><span class="chip ruim">Pesa muito</span></td></tr>
+          <tr class="hl"><td><b>Anúncios ativos</b></td><td>POST007 original + POST005, POST015 e POST016 feitos pelo post</td><td>POST011, 012, 013 e 014, todos feitos pelo post</td><td><span class="chip ruim">Pesa muito</span></td></tr>
+          <tr><td>Aprendizado</td><td>Reiniciado pelas edições de 30/11 e 01/12</td><td>Campanha nova desde 01/12</td><td><span class="chip aviso">As duas aprendendo</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="posicionamento">
+    <div class="sec-label">Onde o dinheiro foi · posicionamento</div>
+    <h2>A regra de valor jogou 99% da [03] no Stories</h2>
+    <p class="intro">O Stories é onde o toque no perfil é mais fácil e menos intencional. Na [03], só 1 de cada 100 visitas que vieram de lá virou seguidor. O Feed converte bem nas duas, mas quase não recebe verba.</p>
+    <div class="split">
+      <div class="bars-card">
+        <div class="head"><h3><i class="k1"></i>[01] original</h3><small>R$ 85,39 · 01 a 04/12</small></div>
+        <ul class="bl">
+          <li class="bad"><span class="name">Reels</span><span class="track"><span class="fill k1" style="width:69.7%"></span></span><span class="meta"><b class="num">69,7%</b> da verba · 301 visitas → 7 seguidores · <b class="c num">2,3%</b></span></li>
+          <li><span class="name">Stories</span><span class="track"><span class="fill k1" style="width:25.8%"></span></span><span class="meta"><b class="num">25,8%</b> · 56 visitas → 4 seguidores · <b class="c num">7,1%</b></span></li>
+          <li class="good"><span class="name">Feed</span><span class="track"><span class="fill k1" style="width:4.5%"></span></span><span class="meta"><b class="num">4,5%</b> · 8 visitas → 3 seguidores · <b class="c num">37,5%</b></span></li>
+        </ul>
+      </div>
+      <div class="bars-card">
+        <div class="head"><h3><i class="k2"></i>[03] nova</h3><small>R$ 76,23 · 01 a 04/12</small></div>
+        <ul class="bl">
+          <li class="bad"><span class="name">Stories</span><span class="track"><span class="fill k2" style="width:99.1%"></span></span><span class="meta"><b class="num">99,1%</b> da verba · 469 visitas → 5 seguidores · <b class="c num">1,1%</b></span></li>
+          <li class="good"><span class="name">Feed</span><span class="track"><span class="fill k2" style="width:0.8%"></span></span><span class="meta"><b class="num">0,8%</b> · 4 visitas → 2 seguidores</span></li>
+          <li><span class="name">Reels</span><span class="track"><span class="fill k2" style="width:0.1%"></span></span><span class="meta"><b class="num">0,04%</b> · sem visitas</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="criativos">
+    <div class="sec-label">Onde o dinheiro foi · criativos</div>
+    <h2>O Meta jogou a verba num anúncio só em cada campanha</h2>
+    <p class="intro">Na [03], o POST014 levou 99% e a série da holding não foi testada. Na [01], o POST005 Matarazzo levou a maior parte, com visita barata e pouca conversão, e o POST007 original quase parou.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Anúncio</th><th>Campanha</th><th class="r">Gasto</th><th class="r">Visitas</th><th class="r">Seguidores</th><th class="r">Conversão</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>POST014</b> · empresa familiar<br><span class="muted">pelo post · CPM R$ 11,49 · 13 s assistidos em média</span></td><td>[03]</td><td class="r num">R$ 75,42</td><td class="r num">471</td><td class="r num">7</td><td class="r num">1,5%</td><td><span class="chip bom">Ativo</span></td></tr>
+          <tr><td>POST011, 012 e 013 · série holding<br><span class="muted">pelo post</span></td><td>[03]</td><td class="r num">R$ 0,82</td><td class="r num">2</td><td class="r num">0</td><td class="r num">—</td><td><span class="chip aviso">Sem entrega</span></td></tr>
+          <tr class="hl"><td><b>POST005</b> · Matarazzo<br><span class="muted">pelo post · CPM R$ 9,60</span></td><td>[01]</td><td class="r num">R$ 47,66</td><td class="r num">271</td><td class="r num">7</td><td class="r num">2,6%</td><td><span class="chip bom">Ativo</span></td></tr>
+          <tr><td>Conjunto 02 · pelo post<br><span class="muted">manhã de 01/12, antes de juntar tudo no conjunto 01</span></td><td>[01]</td><td class="r num">R$ 25,40</td><td class="r num">56</td><td class="r num">1</td><td class="r num">1,8%</td><td><span class="chip neutro">Arquivado</span></td></tr>
+          <tr><td>POST008 original</td><td>[01]</td><td class="r num">R$ 5,10</td><td class="r num">20</td><td class="r num">1</td><td class="r num">5,0%</td><td><span class="chip ruim">Pausado 01/12</span></td></tr>
+          <tr><td><b>POST007 original</b><br><span class="muted">campeão: R$ 607 e 351 seguidores na história (R$ 1,73 cada)</span></td><td>[01]</td><td class="r num">R$ 3,49</td><td class="r num">2</td><td class="r num">0</td><td class="r num">—</td><td><span class="chip aviso">Quase sem entrega</span></td></tr>
+          <tr><td>POST015 · Nintendo<br><span class="muted">pelo post</span></td><td>[01]</td><td class="r num">R$ 3,01</td><td class="r num">10</td><td class="r num">4</td><td class="r num">40%</td><td><span class="chip bom">Ativo</span></td></tr>
+          <tr><td>POST016 · Copropriedade<br><span class="muted">pelo post</span></td><td>[01]</td><td class="r num">R$ 0,73</td><td class="r num">6</td><td class="r num">1</td><td class="r num">17%</td><td><span class="chip bom">Ativo</span></td></tr>
+          <tr><td>POST007 e POST008 · pelo post</td><td>[01]</td><td class="r num">R$ 0,00</td><td class="r num">0</td><td class="r num">0</td><td class="r num">—</td><td><span class="chip ruim">Pausados 01/12</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="idade">
+    <div class="sec-label">Onde o dinheiro foi · idade</div>
+    <h2>Na [01], 30% da verba foi para 25 a 34 anos, sem nenhum seguidor</h2>
+    <p class="intro">O público está em 35 a 65, mas com o Advantage+ ligado isso vale como sugestão, e o Meta amplia a faixa quando acha visita mais barata.</p>
+    <div class="split">
+      <div class="bars-card">
+        <div class="head"><h3><i class="k1"></i>[01] original</h3><small>01 a 04/12</small></div>
+        <ul class="bl">
+          <li class="bad"><span class="name">25–34</span><span class="track"><span class="fill k1" style="width:29.8%"></span></span><span class="meta"><b class="num">29,8%</b> · 140 visitas → <b class="c num">0 seguidores</b></span></li>
+          <li><span class="name">35–44</span><span class="track"><span class="fill k1" style="width:28.8%"></span></span><span class="meta"><b class="num">28,8%</b> · 108 → 5 · <b class="c num">4,6%</b></span></li>
+          <li><span class="name">45–54</span><span class="track"><span class="fill k1" style="width:14.4%"></span></span><span class="meta"><b class="num">14,4%</b> · 37 → 3 · <b class="c num">8,1%</b></span></li>
+          <li class="good"><span class="name">55–64</span><span class="track"><span class="fill k1" style="width:14%"></span></span><span class="meta"><b class="num">14,0%</b> · 34 → 4 · <b class="c num">11,8%</b></span></li>
+          <li><span class="name">65+</span><span class="track"><span class="fill k1" style="width:13.1%"></span></span><span class="meta"><b class="num">13,1%</b> · 46 → 2 · <b class="c num">4,3%</b></span></li>
+        </ul>
+      </div>
+      <div class="bars-card">
+        <div class="head"><h3><i class="k2"></i>[03] nova</h3><small>01 a 04/12</small></div>
+        <ul class="bl">
+          <li class="bad"><span class="name">25–34</span><span class="track"><span class="fill k2" style="width:4.4%"></span></span><span class="meta"><b class="num">4,4%</b> · 26 visitas → <b class="c num">0 seguidores</b></span></li>
+          <li><span class="name">35–44</span><span class="track"><span class="fill k2" style="width:44.3%"></span></span><span class="meta"><b class="num">44,3%</b> · 220 → 4 · <b class="c num">1,8%</b></span></li>
+          <li><span class="name">45–54</span><span class="track"><span class="fill k2" style="width:35.8%"></span></span><span class="meta"><b class="num">35,8%</b> · 160 → 3 · <b class="c num">1,9%</b></span></li>
+          <li><span class="name">55–64</span><span class="track"><span class="fill k2" style="width:11.5%"></span></span><span class="meta"><b class="num">11,5%</b> · 48 → 0</span></li>
+          <li><span class="name">65+</span><span class="track"><span class="fill k2" style="width:3.9%"></span></span><span class="meta"><b class="num">3,9%</b> · 19 → 0</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="linha-do-tempo">
+    <div class="sec-label">O que mudou</div>
+    <h2>Duas edições em dois dias reiniciaram o aprendizado da [01]</h2>
+    <ol class="tl">
+      <li><div class="when">30/11 · 11h53</div><div class="what">Facebook retirado dos posicionamentos da [01] e da [02]<span>As campanhas passam a rodar só no Instagram. É uma edição significativa, que reinicia o aprendizado.</span></div></li>
+      <li><div class="when">01/12 · 11h15</div><div class="what">[03] criada e ativada<span>Um conjunto, R$ 25/dia, 4 vídeos novos feitos pelo post e regra de valor por posicionamento.</span></div></li>
+      <li><div class="when">01/12 · manhã</div><div class="what">Conjunto 02 "POST IG" criado na [01]<span>POST005, POST007 e POST008 feitos pelo post, depois o POST015 e o POST016.</span></div></li>
+      <li><div class="when">01/12 · por volta de 12h15</div><div class="what">Tudo levado para o conjunto 01 da [01] e conjunto 02 arquivado<span>Também trocamos a exclusão de seguidores. Nova edição significativa.</span></div></li>
+      <li class="warn"><div class="when">01/12 · 12h22</div><div class="what">POST008 original e as versões pelo post do POST007 e do POST008 foram pausados pelo Gerenciador<span>Pausa feita no login do Willian. Confirmar se foi intencional: a regra era não pausar o POST008.</span></div></li>
+      <li class="warn"><div class="when">01 a 04/12</div><div class="what">O CPM da [01] cai de R$ 34 para R$ 9<span>A conversão de visita em seguidor cai de cerca de 25% para cerca de 4%. O dinheiro migra para o POST005 Matarazzo e para o Reels.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="causas">
+    <div class="sec-label">Por que isso acontece</div>
+    <h2>Três causas, uma raiz</h2>
+    <div class="why">
+      <article class="card"><span class="tag">Raiz</span><h3>A campanha compra visita, não seguidor</h3><p>Otimizando para visita ao perfil, o Meta procura o toque mais barato. Com o aprendizado reiniciado, ele achou essa visita barata no Stories, no Reels e na faixa de 25 a 34 anos, de gente que <strong>entra no perfil e não segue</strong>.</p></article>
+      <article class="card"><span class="tag">Distribuição</span><h3>A regra de valor e o Advantage+ abriram a porta</h3><p>Na [03], a regra empurrou a verba para o Stories. Na [01], o Advantage+ levou <strong>30% da verba para 25 a 34 anos</strong>, que deram 0 seguidores.</p></article>
+      <article class="card"><span class="tag">Criativos</span><h3>O anúncio que traz seguidor perdeu verba</h3><p>O POST007 original (R$ 1,73 por seguidor na história) traz visita cara, mas que segue. Ele perdeu verba para o <strong>POST005 Matarazzo</strong>, que traz visita barata e pouca conversão. Na [03], o POST014 levou tudo.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="acoes">
+    <div class="sec-label">Para decidir</div>
+    <h2>Ajustes propostos</h2>
+    <ol class="plan">
+      <li><div><h3>[01] · Pausar o POST005 Matarazzo pelo post</h3><p>Ele levou 56% da verba com 2,6% de conversão. A verba volta para o POST007 original. O POST015 e o POST016 continuam rodando.</p></div><span class="tags"><span class="chip neutro">Brito Mídias</span></span></li>
+      <li><div><h3>[01] · Decidir o POST008</h3><p>Está pausado desde 01/12 às 12h22, e a regra era não pausar. Reativar se a pausa não foi intencional.</p></div><span class="tags"><span class="chip aviso">Decidir</span></span></li>
+      <li><div><h3>[03] · Tirar a regra de valor</h3><p>Ela concentrou 99% da verba no Stories, onde só 1,1% das visitas viram seguidor.</p></div><span class="tags"><span class="chip neutro">Brito Mídias</span></span></li>
+      <li><div><h3>[01] e [03] · Travar a idade em 35+</h3><p>Desligar o Advantage+ público, como já fizemos na [02]. A faixa de 25 a 34 anos trouxe 166 visitas e 0 seguidores.</p></div><span class="tags"><span class="chip neutro">Brito Mídias</span></span></li>
+      <li><div><h3>[03] · Fazer a série da holding receber verba</h3><p>Com um conjunto só, o Meta vai continuar colocando tudo no POST014. As opções são pausar o POST014 por 2 ou 3 dias ou rodar a série num conjunto separado.</p></div><span class="tags"><span class="chip aviso">Decidir</span></span></li>
+      <li><div><h3>Não editar por 3 ou 4 dias depois dos ajustes</h3><p>Cada edição reinicia o aprendizado. A meta de referência: CPM entre R$ 40 e R$ 60, com 20% ou mais das visitas virando seguidor.</p></div><span class="tags"><span class="chip neutro">Brito Mídias</span></span></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="perguntas">
+    <div class="sec-label">Para pensar juntos</div>
+    <h2>Perguntas para a reunião</h2>
+    <ul class="q">
+      <li>A [01] deve continuar sendo a campanha principal, com o POST007 original como base?<span>Nesse caso, a [03] ficaria só como teste de criativos novos, sem disputar verba com o que já funciona.</span></li>
+      <li>A série da holding funciona como anúncio solto?<span>As partes 2 e 3 dependem da parte 1. Talvez valha anunciar só a parte 1, ou um corte que resuma a série.</span></li>
+      <li>Vale testar o Feed como posicionamento principal?<span>Ele converte melhor nas duas campanhas, mas quase não recebeu verba. Uma regra de valor priorizando o Feed seria o teste.</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L50 33M90 27L65 59M90 73L65 59M50 96L65 59M50 96L35 59M10 73L35 59M10 27L35 59M10 27L50 33"/></g></svg>
+      <span class="mark"><b>BM</b><i></i><span>MÍDIAS</span></span>
+    </div>
+    <span>Dados do Meta Ads · conta Legado Oficial · 25/11 a 04/12/2026 (04/12 parcial) · seguidores pela métrica de seguidores do Instagram do Meta</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var D = {
+    days:['25/11','26/11','27/11','28/11','29/11','30/11','01/12','02/12','03/12','04/12*'],
+    s1:{name:'[01] original', cls:'k1', color:'--s1',
+      spend:[17.99,39.58,38.86,42.28,31.31,28.97,34.14,21.50,23.11,6.64],
+      imp:[662,865,639,775,736,857,1599,1970,2506,752],
+      vis:[43,59,47,49,59,61,78,116,137,34],
+      fol:[9,14,19,21,10,7,2,3,6,3]},
+    s2:{name:'[03] nova', cls:'k2', color:'--s2',
+      spend:[null,null,null,null,null,null,22.14,26.92,21.28,5.93],
+      imp:[null,null,null,null,null,null,1512,2463,2103,528],
+      vis:[null,null,null,null,null,null,129,163,144,37],
+      fol:[null,null,null,null,null,null,0,3,4,0]}
+  };
+  var bandFrom = 6; // 01/12
+  function cpm(s,i){return s.spend[i]==null?null:s.spend[i]/s.imp[i]*1000}
+  function conv(s,i){return s.vis[i]==null?null:s.fol[i]/s.vis[i]*100}
+  function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+  function pct(v){return v.toFixed(1).replace('.',',')+'%'}
+  function css(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()}
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+  function draw(id, fn, fmt, yMax, ticks){
+    var box=document.getElementById(id); box.innerHTML='';
+    var W=box.clientWidth, H=box.clientHeight, m={l:46,r:12,t:22,b:26};
+    var pw=W-m.l-m.r, ph=H-m.t-m.b, n=D.days.length;
+    var x=function(i){return m.l+pw*(i/(n-1))}, y=function(v){return m.t+ph*(1-v/yMax)};
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H},box);
+    var surf=css('--bg');
+    // faixa a partir de 01/12
+    var bx=x(bandFrom)-pw/(n-1)/2;
+    el('rect',{x:bx,y:m.t,width:m.l+pw-bx+2,height:ph,fill:css('--band')},svg);
+    var lb=el('text',{x:bx+6,y:m.t-8,'class':'bandlbl'},svg); lb.textContent='a partir de 01/12';
+    ticks.forEach(function(t){
+      el('line',{x1:m.l,x2:m.l+pw,y1:y(t),y2:y(t),'class':'grid'},svg);
+      var tx=el('text',{x:m.l-8,y:y(t)+4,'text-anchor':'end'},svg); tx.textContent=fmt.axis(t);
+    });
+    D.days.forEach(function(d,i){ if(i%1===0){var tx=el('text',{x:x(i),y:H-6,'text-anchor':'middle'},svg); tx.textContent=d;} });
+    var dotsBy={};
+    ['s1','s2'].forEach(function(k){
+      var s=D[k], col=css(s.color), pts=[];
+      for(var i=0;i<n;i++){var v=fn(s,i); if(v!=null) pts.push([x(i),y(v),i,v]);}
+      el('path',{d:pts.map(function(p,j){return (j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(''),fill:'none',stroke:col,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+      dotsBy[k]={};
+      pts.forEach(function(p){ dotsBy[k][p[2]]=el('circle',{cx:p[0],cy:p[1],r:4,fill:col,stroke:surf,'stroke-width':2},svg); });
+    });
+    // hover
+    var cross=el('line',{x1:0,x2:0,y1:m.t,y2:m.t+ph,stroke:css('--muted'),'stroke-width':1,opacity:0},svg);
+    var tip=document.createElement('div'); tip.className='tip'; box.appendChild(tip);
+    var hit=el('rect',{x:m.l-10,y:0,width:pw+20,height:H,fill:'transparent'},svg);
+    function show(evt){
+      var r=box.getBoundingClientRect(), px=(evt.touches?evt.touches[0].clientX:evt.clientX)-r.left;
+      var i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/pw*(n-1))));
+      cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.setAttribute('opacity',1);
+      ['s1','s2'].forEach(function(k){for(var j in dotsBy[k]) dotsBy[k][j].setAttribute('r', +j===i?6:4);});
+      var h='<b>'+D.days[i].replace('*',' (parcial)')+'</b>';
+      ['s1','s2'].forEach(function(k){var s=D[k], v=fn(s,i);
+        h+='<div class="tr"><span><i class="'+s.cls+'"></i>'+s.name+'</span><b class="num">'+(v==null?'—':fmt.tip(v))+'</b></div>';
+        if(v!=null) h+='<div class="tr"><em>'+brl(s.spend[i])+' · '+s.vis[i]+' visitas → '+s.fol[i]+' seg.</em></div>';
+      });
+      tip.innerHTML=h; tip.style.opacity=1;
+      var tw=tip.offsetWidth, left=x(i)+14; if(left+tw>W) left=x(i)-tw-14;
+      tip.style.left=left+'px'; tip.style.top='8px';
+    }
+    function hide(){cross.setAttribute('opacity',0);tip.style.opacity=0;['s1','s2'].forEach(function(k){for(var j in dotsBy[k]) dotsBy[k][j].setAttribute('r',4);});}
+    hit.addEventListener('mousemove',show); hit.addEventListener('touchstart',show,{passive:true}); hit.addEventListener('mouseleave',hide);
+  }
+  function render(){
+    draw('ch-cpm',cpm,{axis:function(t){return 'R$ '+t},tip:brl},70,[0,20,40,60]);
+    draw('ch-conv',conv,{axis:function(t){return t+'%'},tip:pct},50,[0,10,20,30,40,50]);
+  }
+  // tabela
+  var t=document.getElementById('tbl-daily');
+  var h='<thead><tr><th>Dia</th><th class="r">[01] gasto</th><th class="r">[01] CPM</th><th class="r">[01] visitas → seg.</th><th class="r">[01] conv.</th><th class="r">[03] gasto</th><th class="r">[03] CPM</th><th class="r">[03] visitas → seg.</th><th class="r">[03] conv.</th></tr></thead><tbody>';
+  D.days.forEach(function(d,i){
+    function cells(s){ if(s.spend[i]==null) return '<td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td>';
+      return '<td class="r num">'+brl(s.spend[i])+'</td><td class="r num">'+brl(cpm(s,i))+'</td><td class="r num">'+s.vis[i]+' → '+s.fol[i]+'</td><td class="r num">'+pct(conv(s,i))+'</td>'; }
+    h+='<tr><td>'+d+'</td>'+cells(D.s1)+cells(D.s2)+'</tr>';
+  });
+  t.innerHTML=h+'</tbody>';
+  render();
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,150)});
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+})();
+</script>
+</body>
+</html>
