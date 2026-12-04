@@ -113,6 +113,8 @@
   .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 
   /* PROJECT CARDS (inside client page) */
+  .pcard.fechado{opacity:.6}.pcard.fechado:hover{opacity:1}
+  .proj-sep{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8a8a9a;margin:10px 0 -4px}
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .pcard{background:var(--bg);border:1px solid var(--linha);border-radius:14px;padding:20px;
     cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;text-align:left;display:block;
@@ -668,7 +670,7 @@ const CLIENTES = [
     status: "ativo",
     categorias: ["Infoprodutos"],
     skills: ["ls-trafego-pago-relatorio", "marketex-subir-campanhas-ls", "skill-atualizacao-ls-marketex-v1", "marketex-subir-campanhas-aplicacao", "mpd-aplicacao-relatorio", "relatorios-sala-secreta-marketex"],
-    funil: "LS (Workshop Especialista com IA) · MPD (Aplicação) · Sala Secreta",
+    funil: "Sala Secreta · Quiz do Mapeamento (MPD) · Distribuição de Conteúdo · fechados: LS (Workshop Especialista com IA) e MPD Aplicação",
     pagina: "",
     contas: [
       {label:"ANEX 01", id:"933461317179477", tipo:"VEICULA"},
@@ -690,126 +692,6 @@ const CLIENTES = [
       {label:"Envio de relatórios", url:"https://docs.google.com/spreadsheets/d/1f0DMiZNHytUeaUqsbhFPlVBBZo6lfad0d5ZTvGxJydw/edit"}
     ],
     projetos: [
-      {
-        id: "ls",
-        nome: "Lançamento Semanal (LS)",
-        resumo: "Lançamento pago <b>recorrente semanal</b> do <b>Workshop Especialista com Inteligência Artificial</b> (6 aulas ao vivo). Funil de captação com order bumps (OB1, OB2, OB3) e upsell para a <b>Mentoria Paraíso Digital</b> (R$ 12.800). Cada semana é um lançamento novo (LS001, LS002, LS003...), rodando nas contas ANEX.",
-        skills: ["ls-trafego-pago-relatorio", "marketex-subir-campanhas-ls", "skill-atualizacao-ls-marketex-v1", "ls-analise-criativos-semanal", "ls-fechamento-1-marketex", "ls-fechamento-2-marketex"],
-        guiaUrl: "https://britomidiascompany-stack.github.io/brito-midias/painel-clientes/skills/marketex-subir-campanhas-ls.txt",
-        links: [
-          {grupo:"Geral", label:"Planilha geral de acompanhamento (Captação, Funil, Criativos)", url:"https://docs.google.com/spreadsheets/d/1Gbd4113TxgnZA0pvhZaJ0cj1NCJyhlULMtFgaX-7pMA/edit"},
-          {grupo:"Geral", label:"Planilha de resultado de criativos", url:"https://docs.google.com/spreadsheets/d/1Pqh7g6UDvHffcVTrxCEY9uWuwYjswCkOyhk91AhOf6I/edit"},
-          {grupo:"Pasta do Drive", label:"Tráfego pago LS (Drive)", url:"https://drive.google.com/drive/folders/1V_YqdeYxoxSWQXF8tI6U584SMaoCFjPd"},
-          {grupo:"Geral", label:"Planilha de base de dados", url:"https://docs.google.com/spreadsheets/d/1ZwNctUet6U6U_ZcyeP_sZ4n7GOWkAuCs_ARNQlM51VA/edit"},
-          {grupo:"Geral", label:"Metas do LS (planilha unificada da Marketex)", url:"https://docs.google.com/spreadsheets/d/14Q42G-YQ7SrgQKvZyAFRH3NZNo-lccafszTw0WNiWns/edit"},
-          {grupo:"Geral", label:"Teste de criativos", url:"https://docs.google.com/spreadsheets/d/18_yev0uxfPofPXKJKHVaeU8E6OW7QbLMiVGPLKyi8pk/edit?gid=7#gid=7"}
-        ],
-        info: [
-          {k:"Cadência", v:"Semanal — um lançamento novo por semana (LS001, LS002, LS003...)"},
-          {k:"Produto de entrada", v:"Ingresso — Workshop Especialista com IA · bruto R$ 67,00 / líquido R$ 62,25"},
-          {k:"Order bumps", v:"OB1 Fotos com IA (R$ 62 / R$ 57,53) · OB2 Palestra em Minutos (R$ 50 / R$ 46,20) · OB3 Fotos com IA Acesso Estendido (R$ 50 / R$ 46,20)"},
-          {k:"Upsell / back-end", v:"Mentoria Paraíso Digital — bruto R$ 12.800,00 / líquido R$ 11.891,20"},
-          {k:"Fontes de dados", v:"VK Metrics (org Marketex) + Hotmart (export semanal) + Meta Ads (aba MTADS via IMPORTRANGE)"},
-          {k:"Contas de anúncio", v:"Contas ANEX (ver seção Contas de Anúncio do cliente)"},
-          {k:"Imposto Meta", v:"13,83% sobre o investimento bruto"},
-          {k:"Lançamentos ativos", v:"LS001 (18–24/05/26) · LS002 (25–31/05/26) — novos IDs via VK Metrics"},
-          {k:"Análise de criativos", v:"Relatório semanal (toda terça) com Top 10 candidatos a novas versões + Top 5 por LS em vendas/CPA/ROAS"},
-          {k:"Fechamento de captação", v:"Fechamento 1 (D+1, parcial) e Fechamento 2 (D+7, número final com líquido real da Hotmart)"}
-        ],
-        perfilEstrategico: {
-          intro: "O LS da Ana Tex é a aplicação do <b>Pacto Semanal</b> — uma estratégia de lançamento que a Brito Mídias usa em mais de um cliente: vende-se ingresso pra um evento de uma semana (gravado, mas apresentado como se fosse ao vivo — nunca se mente sobre isso se perguntado, só não se destaca), que ensina algo prático e aplicável, gerando pequenas vitórias rápidas pra depois oferecer um produto mais completo. Na Ana, o evento é o <b>Workshop Especialista com Inteligência Artificial</b>, e o produto de back-end é a <b>Mentoria Paraíso Digital</b>.",
-          secoes: [
-            {
-              titulo: "O que é o Pacto Semanal",
-              html: `<p>É um evento de uma semana, com aulas <b>gravadas</b> (a maioria do público não sabe disso — se alguém perguntar diretamente, a resposta é honesta, mas isso nunca é destacado espontaneamente). A semana segue essa estrutura:</p>
-                <ul>
-                  <li><b>Segunda a sexta</b> — 5 aulas de ~1h a 1h30, ensinando algo prático que a pessoa já consegue aplicar e ter vitórias rápidas.</li>
-                  <li><b>Sábado</b> — um desafio pra pessoa colocar em prática o que aprendeu.</li>
-                  <li><b>Domingo</b> — aula de fechamento com o pitch da oferta principal (o produto de back-end).</li>
-                </ul>`
-            },
-            {
-              titulo: "Aplicação na Ana Tex — produto e entregáveis",
-              html: `<p>O evento vendido é o <b>Workshop Especialista com Inteligência Artificial</b>. Entregáveis (podem mudar com o tempo): fazer um clone digital com IA, configurar o ChatGPT, criar identidade visual, criar página — tudo usando IA. No final, é oferecida a <b>Mentoria Paraíso Digital</b> como produto de back-end.</p>`
-            },
-            {
-              titulo: "Mentoria Paraíso Digital (upsell / back-end)",
-              html: `<p>Mentoria voltada, majoritariamente, pra especialistas/experts de alguma área — mentores, consultores, pessoas que já têm bagagem e experiência real num campo. Por isso o público-alvo é <b>35 anos ou mais</b>, com mulheres tendendo a se identificar mais com a oferta.</p>
-                <ul>
-                  <li><b>Valor:</b> R$ 12.500</li>
-                  <li><b>Duração:</b> 6 meses de acompanhamento</li>
-                  <li><b>Formato:</b> trilha completa gravada dentro de um sistema/plataforma própria da Ana, encontros ao vivo toda semana (a Ana traz um tema ou aprofunda um ponto específico), e suporte contínuo num grupo de WhatsApp onde a Ana tira dúvidas sobre IA, negócios e outros temas.</li>
-                </ul>`
-            },
-            {
-              titulo: "Estrutura de 3 semanas simultâneas (funil contínuo)",
-              html: `<p>O funil <b>não para</b> — roda de forma contínua, com 3 fases acontecendo em paralelo, defasadas uma semana entre si:</p>
-                <ul>
-                  <li><b>Semana 1 — Captação:</b> capta ~500 pessoas para o ingresso.</li>
-                  <li><b>Semana 2 — Aula:</b> quem foi captado na semana 1 assiste às aulas. Ao mesmo tempo, já está rodando a captação da leva seguinte (mais ~500 pessoas).</li>
-                  <li><b>Semana 3 — Oferta:</b> quem assistiu às aulas na semana 2 recebe a oferta da mentoria. A oferta abre no <b>domingo</b> do fim da semana de aula e fica aberta até o <b>sábado</b> seguinte.</li>
-                </ul>
-                <p>Como o funil é contínuo, a cada semana uma nova leva entra em captação, enquanto a leva anterior está em aula, e a leva anterior a essa está recebendo oferta — as 3 fases coexistem o tempo todo.</p>`
-            },
-            {
-              titulo: "Metas e KPIs",
-              html: `<ul>
-                  <li><b>Meta de vendas de ingresso:</b> 500 vendas por semana.</li>
-                  <li><b>Limite de exposição negativa:</b> no máximo R$ 12.500 de exposição (prejuízo) por semana, considerando o total do funil.</li>
-                </ul>`
-            },
-            {
-              titulo: "Funil de vendas e checkout",
-              html: `<p>É uma campanha de <b>vendas diretas</b> — sem captação de lead intermediária. O caminho é: anúncio → página de vendas → checkout (Hotmart) → compra.</p>
-                <p><b>Página de vendas:</b> <a href="https://lp.lucrocomia.com.br/ws-especialista-com-ia/v1-2" target="_blank" rel="noopener">lp.lucrocomia.com.br/ws-especialista-com-ia/v1-2</a></p>
-                <p><b>Checkout (Hotmart):</b> <a href="https://pay.hotmart.com/C105720390R?off=q6vkkxcf&checkoutMode=10" target="_blank" rel="noopener">pay.hotmart.com/C105720390R (oferta q6vkkxcf)</a></p>
-                <p>No checkout, hoje existem os seguintes order bumps (sujeitos a mudança):</p>
-                <ul>
-                  <li><b>Fotos com Inteligência Artificial</b> — R$ 62</li>
-                  <li><b>Palestras em Minutos</b> — R$ 50 (produto pra criar apresentações de palestra com IA)</li>
-                  <li><b>Acesso Premium</b> — R$ 127 (acesso de 12 meses)</li>
-                </ul>
-                <p>Depois da compra, a pessoa recebe onboarding na área de membros da Hotmart (uma ou duas aulas da Ana dando mais detalhes sobre o evento) e entra no grupo de WhatsApp do lançamento, de onde recebe o link das aulas. A oferta da mentoria é apresentada dentro das próprias aulas — depois disso, o time comercial entra em contato com quem demonstrou interesse.</p>`,
-              nota: `Esse fluxo pós-compra (onboarding na Hotmart → grupo de WhatsApp → oferta na aula → contato comercial) foi descrito de memória pelo Rafael e ainda precisa ser confirmado com precisão — tratar como referência, não como especificação exata até validar.`
-            },
-            {
-              titulo: "Acompanhamento e fontes de dados",
-              html: `<p>O acompanhamento de métricas em tempo real é feito pelo <b>VK Metrics</b> (painel geral). Além disso, duas planilhas complementam o controle:</p>
-                <ul>
-                  <li><b>Planilha unificada</b> (link na seção "Links Úteis" deste projeto) — replica basicamente os mesmos dados do VK Metrics, mas com muito mais detalhe e histórico. Importante como backup: se um dia o acesso ao VK Metrics for perdido, o histórico completo continua preservado aqui.</li>
-                  <li><b>Planilha de resultado de criativos</b> (link na seção "Links Úteis" deste projeto) — controle específico de criativos.</li>
-                </ul>`
-            },
-            {
-              titulo: "Fluxo semanal de trabalho e reporte",
-              html: `<ul>
-                  <li><b>Quinta-feira</b> — recebimento dos criativos novos da semana para teste.</li>
-                  <li><b>Todos os dias, ~10h e ~16h</b> — relatório "fotografia do momento" da semana, postado no canal de tráfego pago do Slack da Marketex, gerado via Claude Code (o Rafael só pede e o Claude já tem as skills prontas pra montar e postar). Em fins de semana o ritmo é mais leve. Automação pra gerar esse relatório sozinho ainda está em desenvolvimento.</li>
-                  <li><b>Segunda-feira</b> — Fechamento 1 da semana de captação encerrada 2 semanas antes (já é o fechamento "geral", já passou a janela de reembolso).</li>
-                  <li><b>+7 dias depois</b> — Fechamento 2, conferindo se houve algum reembolso após o Fechamento 1.</li>
-                  <li><b>Reuniões:</b> segunda (visão geral dos funis, incluindo este e outros), quarta (acompanhamento das ações definidas na segunda), sexta (fechamento geral da semana com o time — o que rodou, o que se espera até o fim de semana).</li>
-                </ul>`
-            }
-          ]
-        }
-      },
-      {
-        id: "mpd-aplicacao",
-        nome: "MPD — Funil de Aplicação",
-        resumo: "Funil de <b>aplicação</b> para a <b>Mentoria Paraíso Digital (MPD)</b> — capta candidatos via formulário (YAY Forms), qualificados por faixa de renda e urgência, sem evento de lançamento pontual. Cadência contínua, relatório em página única atualizado sob demanda.",
-        skills: ["mpd-aplicacao-relatorio"],
-        links: [
-          {label:"Hub de relatórios (seção Aplicações)", url:"https://britomidiascompany-stack.github.io/marketex/#aplicacoes"},
-          {label:"Planilha Funil de Aplicação 2026 OFICIAL", url:"https://docs.google.com/spreadsheets/d/12M7kiVp_fWyvH__FGHwUXsQGTXIP3j5vcusoD4sgZcs/edit"},
-          {label:"Planilha de links dos criativos", url:"https://docs.google.com/spreadsheets/d/1ud70190mtTHlM0Zbg4spgIe0DJ9og_8L_KLcJBR2KIk/edit"}
-        ],
-        info: [
-          {k:"Fonte de captação", v:"YAY Forms (aplicações) — export CSV \"responses-mapeamento de oportunidade\""},
-          {k:"Regra de qualificação", v:"Renda acima de R$ 8.000 qualifica automático · R$ 5.000–R$ 8.000 só com urgência Alta/Pra ontem · abaixo de R$ 5.000 nunca qualifica"},
-          {k:"Cadência", v:"Contínua (não é lançamento por evento, diferente do LS)"},
-          {k:"Não confundir com", v:"LS (Lançamento Semanal) nem Sala Secreta — são 3 funis distintos do mesmo cliente"}
-        ]
-      },
       {
         id: "sala-secreta",
         nome: "Sala Secreta",
@@ -986,6 +868,50 @@ const CLIENTES = [
         }
       },
       {
+        id: "quiz-mapeamento",
+        nome: "Quiz do Mapeamento (MPD)",
+        resumo: "Funil de quiz para o <b>Mapeamento Estratégico</b> da Mentoria Paraíso Digital. O anúncio leva a um <b>quiz no inLead</b> de 10 telas. A resposta de <b>faturamento</b> decide o caminho: <b>R$ 5 mil por mês ou mais</b> vai para o Mapeamento (vídeo + botão de agendar a call de 45 min com especialista, depois comercial pelo WhatsApp/Unnichat); <b>até R$ 5 mil</b> vai para o MNIA (R$ 2.997); <b>sem negócio</b> vai para a ANP (R$ 897). No ar desde <b>04/11/2026</b>. Até 02/12 às 11h: R$ 9.448 investidos com imposto, <b>98 qualificados</b> (R$ 96 cada) e 31 cliques em agendar.",
+        skills: ["marketex-subir-campanhas-aplicacao"],
+        links: [
+          {grupo:"Relatórios", label:"Funil completo, do anúncio à venda (apresentação da reunião)", url:"https://britomidiascompany-stack.github.io/marketex/relatorios/quiz-mapeamento-funil/"},
+          {grupo:"Relatórios", label:"Versão apresentada na reunião de 30/11 (congelada)", url:"https://britomidiascompany-stack.github.io/marketex/relatorios/quiz-mapeamento-funil/apresentado-30-11-26/"},
+          {grupo:"Relatórios", label:"Perfil dos leads por caminho (Mapeamento, MNIA e ANP)", url:"https://britomidiascompany-stack.github.io/marketex/relatorios/quiz-mapeamento-perfil/"},
+          {grupo:"Relatórios", label:"Mapa interativo do quiz (todas as telas e respostas)", url:"https://britomidiascompany-stack.github.io/marketex/relatorios/quiz-mapeamento-mapa/"},
+          {grupo:"Relatórios", label:"Análise do vídeo do Mapeamento (retenção VTurb)", url:"https://britomidiascompany-stack.github.io/marketex/relatorios/quiz-mapeamento-video/"},
+          {grupo:"Relatórios", label:"Painel completo (criativos, públicos, dia a dia)", url:"https://britomidiascompany-stack.github.io/marketex/relatorios/quiz-mapeamento/"},
+          {grupo:"Quiz e rastreamento", label:"Quiz no ar (destino dos anúncios)", url:"https://quizfn.lucrocomia.com.br/"},
+          {grupo:"Quiz e rastreamento", label:"Editor do quiz no inLead (funil 144226)", url:"https://app.inlead.studio/funnel/144226"},
+          {grupo:"Quiz e rastreamento", label:"GTM web do quiz (GTM-KDK58LJM)", url:"https://tagmanager.google.com/#/container/accounts/6000588877/containers/283678445/"},
+          {grupo:"Quiz e rastreamento", label:"Campanha [60] no Gerenciador (ANEX 08)", url:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=394899594978731&selected_campaign_ids=120257618225660196"},
+          {grupo:"Planilhas e docs", label:"Prompt da análise de perfil (documento vivo, para a Cíntia)", url:"https://docs.google.com/document/d/14VuXvY6OAlBpDoMYxXChxr3GbecTC5ZW3PfZKGiHRMw/edit"},
+          {grupo:"Planilhas e docs", label:"Planilha de leads e status do comercial (link no card, tem dados pessoais)", url:"https://app.clickup.com/t/1amfwm7mdez"},
+          {grupo:"Planilhas e docs", label:"[MPO] Controle de criativos (aba CONTROLE QUIZ)", url:"https://docs.google.com/spreadsheets/d/1xKUminu3zFIk76llnEx_ye5VOzX6HmrdU9NeBu2zjx0/edit"},
+          {grupo:"Planilhas e docs", label:"Copy dos anúncios das campanhas [59] e [60]", url:"https://docs.google.com/document/d/1riAqyRv0r538U_PwzGW8hvH_TRO9viFgfmiNywh2ykQ/edit"},
+          {grupo:"Planilhas e docs", label:"Roteiros dos vídeos da remessa 001", url:"https://docs.google.com/document/d/1WTPTOdRWgKy-a5VRRN6Yxrp91Da95jQicihLczVoNHI/edit"},
+          {grupo:"Reuniões e tarefas", label:"ClickUp · Atividades pós-reunião de funis", url:"https://app.clickup.com/9012055166/v/l/li/901217750614"},
+          {grupo:"Reuniões e tarefas", label:"Ata da reunião de funis de 02/12/2026", url:"https://drive.google.com/file/d/1iERo-Kfb89v9-D-efG_qwH-WnLwdeQMa/view"},
+          {grupo:"Reuniões e tarefas", label:"Ata da reunião de funis de 30/11/2026", url:"https://drive.google.com/file/d/19RSZSvy4cshxlJ9QI1INIWP75GcvQfJh/view"},
+          {grupo:"Reuniões e tarefas", label:"Teste de criativos com o Willian (ATV022, ClickUp Brito Mídias)", url:"https://app.clickup.com/t/1gah0v20qm5"}
+        ],
+        info: [
+          {k:"Status", v:"<b>Ativo.</b> Campanha [60] quente no ar com R$ 300/dia (inclui R$ 75/dia do teste de criativos até 09/12). Campanha [59] fria desligada em 30/11."},
+          {k:"Caminho do lead", v:"Anúncio → quiz (10 telas: entrada, horas por semana, nome, faturamento, frase, o que mudaria, último passo, quanto pode investir, contato, carregamento) → caminho pelo faturamento → Mapeamento: vídeo único de 7:16 com botão aos 2:30 → “Quero solicitar meu Mapeamento” → WhatsApp + Unnichat → comercial (call de 45 min)."},
+          {k:"Regra de qualificação", v:"Só o faturamento da tela 4: R$ 5 mil por mês ou mais = qualificado (caminho Mapeamento). A tela 8 (quanto pode investir) <b>não filtra</b>."},
+          {k:"Conta, pixel e evento", v:"ANEX 08 · act 394899594978731 · Pixel 1117829508632155 · a campanha otimiza pelo evento personalizado <b>QuizQualificado</b> (dispara na 1ª tela do caminho Mapeamento) · GTM web GTM-KDK58LJM + servidor GTM-TMR5L9TM. Decisão de 30/11: só trocar para clique em agendar quando houver volume."},
+          {k:"Campanhas", v:"[60][MPD][TPLIA][APLICACAO][CADASTROS][QUENTE][AUTO][QUIZ QUALIFICADO][ENGAJAMENTO 90D] · 120257618225660196 · público engajamento IG+FB 90 dias<br>[59][MPD][TPLIA][APLICACAO][CADASTROS][P-ADVANTAGE][AUTO][QUIZ QUALIFICADO] · 120257618213010196 · desligada"},
+          {k:"Regra de leitura", v:"Tráfego pago = campanha com <b>[MPD] e [APLICACAO]</b> no nome (campanha nova entra sozinha); quente = [QUENTE] no nome. UTM: utm_source MTADS-MPD-MAPEAMENTO-QUIZZ. Não renomear campanha publicada (a UTM usa o nome)."},
+          {k:"Dados lead a lead", v:"Webhook do inLead “a cada etapa” → n8n (MFkeEPjrMX5U7SyL) → Data Table → aba QUIZ | LEADS (inLead) a cada 5 min. O Unnichat só recebe no clique em agendar. ⚠️ O n8n calcula a etapa pelo <b>nome do componente</b> no inLead: renomear componente exige ajustar o n8n."},
+          {k:"Resultado por caminho", v:"Mapeamento 101 pessoas → 32 clicaram em agendar · MNIA 72 → 12 clicaram na oferta · ANP 41 → 2 (até 03/12). Vendas de MNIA/ANP vindas do quiz: zero no cruzamento de 09/11."},
+          {k:"Benchmark", v:"Mídia = MPD Aplicação antigo na ANEX 08 (CPM R$ 155 · CTR 2,49% · CPC R$ 6,22 · visita R$ 7,73). Contato R$ 35,32 · qualificado R$ 138,70 = Mapeamento antigo por aplicação (dez/25 a mai/26). Perda máxima por tela: 15%."},
+          {k:"Criativos", v:"ADV004 “5 coisas” trouxe 81 de 93 qualificados. Ativos na [60]: ADV004, ADV002, ADV001, ADI004. Teste de criativo do Gerenciador (estudo 2076172296401805, Willian): ADV002, ADV011, ADV019, ADV023, de 02 a 09/12, métrica custo por QuizQualificado. Estáticos ADI012 a ADI017 entram a partir de 09/12, junto com os próximos vídeos."},
+          {k:"Mudanças em teste (leitura em 09/12)", v:"Botão do vídeo aos 2:30 (desde 01/12 11h34) · pergunta 2 trocada para “Quantas horas por semana você gasta em tarefas que não precisam ser suas?” (desde 02/12 12h59; a antiga ficou oculta e as duas caem na coluna “Uso de IA”) · teste de criativos. Não mudar outras variáveis até 09/12."},
+          {k:"Histórico", v:"04/11 no ar · 09/11 Audience Network fora da [59] e entrada nova (“15 a 25 horas”) · 17/11 orçamento [59] R$ 50 e [60] R$ 250 · 24/11 17h29 vídeo único no lugar de VSL 1 + VSL 2 · 30/11 frio desligado · 01/12 botão aos 2:30 · 02/12 pergunta 2 nova, 8 anúncios pausados e teste de criativos · 03/12 prompt de perfil compartilhado com a Cíntia."},
+          {k:"Rotina", v:"Quarta = reunião do Mapeamento (Rafael e Cíntia alinham antes). O relatório sai <b>antes</b> da reunião; o que for decidido vira tarefa na lista Pós-Reunião (prefixo {Reunião DD.MM.AAAA}). Threads no canal tráfego-pago com título [FUNIL MAPEAMENTO] [TEMA] DD.MM."},
+          {k:"Comercial", v:"A Cíntia valida quem é qualificado de fato. A integração para mandar todo qualificado ao comercial (auto preenchimento) está em stand-by até essa validação."},
+          {k:"Cuidados", v:"Nenhum dado pessoal em página pública (a planilha de leads abre para quem tem o link). O Rafael publica as mudanças no inLead. Sempre comparar resultados por campanha, nunca o total misturado."}
+        ]
+      },
+      {
         id: "distribuicao-conteudo",
         nome: "Distribuição de Conteúdo",
         resumo: "Impulsionamento de posts orgânicos do Instagram da Ana Tex como campanhas de tráfego pago, na conta ANEX 05. Cada post impulsionado é classificado em C1 (atração/ensino), C2 (estudo de caso) ou C3 (sobre a mentoria). Projeto novo, em montagem — mais informações sendo adicionadas aos poucos.",
@@ -998,6 +924,128 @@ const CLIENTES = [
           {k:"Conta de anúncio", v:"ANEX 05"},
           {k:"Classificação dos posts", v:"C1 = atração/ensino · C2 = estudo de caso · C3 = sobre a mentoria"},
           {k:"Status", v:"Projeto em montagem — Rafael vai completar com mais informações e links aos poucos"}
+        ]
+      },
+      {
+        id: "ls",
+        fechado: true,
+        nome: "Lançamento Semanal (LS)",
+        resumo: "Lançamento pago <b>recorrente semanal</b> do <b>Workshop Especialista com Inteligência Artificial</b> (6 aulas ao vivo). Funil de captação com order bumps (OB1, OB2, OB3) e upsell para a <b>Mentoria Paraíso Digital</b> (R$ 12.800). Cada semana é um lançamento novo (LS001, LS002, LS003...), rodando nas contas ANEX.",
+        skills: ["ls-trafego-pago-relatorio", "marketex-subir-campanhas-ls", "skill-atualizacao-ls-marketex-v1", "ls-analise-criativos-semanal", "ls-fechamento-1-marketex", "ls-fechamento-2-marketex"],
+        guiaUrl: "https://britomidiascompany-stack.github.io/brito-midias/painel-clientes/skills/marketex-subir-campanhas-ls.txt",
+        links: [
+          {grupo:"Geral", label:"Planilha geral de acompanhamento (Captação, Funil, Criativos)", url:"https://docs.google.com/spreadsheets/d/1Gbd4113TxgnZA0pvhZaJ0cj1NCJyhlULMtFgaX-7pMA/edit"},
+          {grupo:"Geral", label:"Planilha de resultado de criativos", url:"https://docs.google.com/spreadsheets/d/1Pqh7g6UDvHffcVTrxCEY9uWuwYjswCkOyhk91AhOf6I/edit"},
+          {grupo:"Pasta do Drive", label:"Tráfego pago LS (Drive)", url:"https://drive.google.com/drive/folders/1V_YqdeYxoxSWQXF8tI6U584SMaoCFjPd"},
+          {grupo:"Geral", label:"Planilha de base de dados", url:"https://docs.google.com/spreadsheets/d/1ZwNctUet6U6U_ZcyeP_sZ4n7GOWkAuCs_ARNQlM51VA/edit"},
+          {grupo:"Geral", label:"Metas do LS (planilha unificada da Marketex)", url:"https://docs.google.com/spreadsheets/d/14Q42G-YQ7SrgQKvZyAFRH3NZNo-lccafszTw0WNiWns/edit"},
+          {grupo:"Geral", label:"Teste de criativos", url:"https://docs.google.com/spreadsheets/d/18_yev0uxfPofPXKJKHVaeU8E6OW7QbLMiVGPLKyi8pk/edit?gid=7#gid=7"}
+        ],
+        info: [
+          {k:"Cadência", v:"Semanal — um lançamento novo por semana (LS001, LS002, LS003...)"},
+          {k:"Produto de entrada", v:"Ingresso — Workshop Especialista com IA · bruto R$ 67,00 / líquido R$ 62,25"},
+          {k:"Order bumps", v:"OB1 Fotos com IA (R$ 62 / R$ 57,53) · OB2 Palestra em Minutos (R$ 50 / R$ 46,20) · OB3 Fotos com IA Acesso Estendido (R$ 50 / R$ 46,20)"},
+          {k:"Upsell / back-end", v:"Mentoria Paraíso Digital — bruto R$ 12.800,00 / líquido R$ 11.891,20"},
+          {k:"Fontes de dados", v:"VK Metrics (org Marketex) + Hotmart (export semanal) + Meta Ads (aba MTADS via IMPORTRANGE)"},
+          {k:"Contas de anúncio", v:"Contas ANEX (ver seção Contas de Anúncio do cliente)"},
+          {k:"Imposto Meta", v:"13,83% sobre o investimento bruto"},
+          {k:"Lançamentos ativos", v:"LS001 (18–24/05/26) · LS002 (25–31/05/26) — novos IDs via VK Metrics"},
+          {k:"Análise de criativos", v:"Relatório semanal (toda terça) com Top 10 candidatos a novas versões + Top 5 por LS em vendas/CPA/ROAS"},
+          {k:"Fechamento de captação", v:"Fechamento 1 (D+1, parcial) e Fechamento 2 (D+7, número final com líquido real da Hotmart)"}
+        ],
+        perfilEstrategico: {
+          intro: "O LS da Ana Tex é a aplicação do <b>Pacto Semanal</b> — uma estratégia de lançamento que a Brito Mídias usa em mais de um cliente: vende-se ingresso pra um evento de uma semana (gravado, mas apresentado como se fosse ao vivo — nunca se mente sobre isso se perguntado, só não se destaca), que ensina algo prático e aplicável, gerando pequenas vitórias rápidas pra depois oferecer um produto mais completo. Na Ana, o evento é o <b>Workshop Especialista com Inteligência Artificial</b>, e o produto de back-end é a <b>Mentoria Paraíso Digital</b>.",
+          secoes: [
+            {
+              titulo: "O que é o Pacto Semanal",
+              html: `<p>É um evento de uma semana, com aulas <b>gravadas</b> (a maioria do público não sabe disso — se alguém perguntar diretamente, a resposta é honesta, mas isso nunca é destacado espontaneamente). A semana segue essa estrutura:</p>
+                <ul>
+                  <li><b>Segunda a sexta</b> — 5 aulas de ~1h a 1h30, ensinando algo prático que a pessoa já consegue aplicar e ter vitórias rápidas.</li>
+                  <li><b>Sábado</b> — um desafio pra pessoa colocar em prática o que aprendeu.</li>
+                  <li><b>Domingo</b> — aula de fechamento com o pitch da oferta principal (o produto de back-end).</li>
+                </ul>`
+            },
+            {
+              titulo: "Aplicação na Ana Tex — produto e entregáveis",
+              html: `<p>O evento vendido é o <b>Workshop Especialista com Inteligência Artificial</b>. Entregáveis (podem mudar com o tempo): fazer um clone digital com IA, configurar o ChatGPT, criar identidade visual, criar página — tudo usando IA. No final, é oferecida a <b>Mentoria Paraíso Digital</b> como produto de back-end.</p>`
+            },
+            {
+              titulo: "Mentoria Paraíso Digital (upsell / back-end)",
+              html: `<p>Mentoria voltada, majoritariamente, pra especialistas/experts de alguma área — mentores, consultores, pessoas que já têm bagagem e experiência real num campo. Por isso o público-alvo é <b>35 anos ou mais</b>, com mulheres tendendo a se identificar mais com a oferta.</p>
+                <ul>
+                  <li><b>Valor:</b> R$ 12.500</li>
+                  <li><b>Duração:</b> 6 meses de acompanhamento</li>
+                  <li><b>Formato:</b> trilha completa gravada dentro de um sistema/plataforma própria da Ana, encontros ao vivo toda semana (a Ana traz um tema ou aprofunda um ponto específico), e suporte contínuo num grupo de WhatsApp onde a Ana tira dúvidas sobre IA, negócios e outros temas.</li>
+                </ul>`
+            },
+            {
+              titulo: "Estrutura de 3 semanas simultâneas (funil contínuo)",
+              html: `<p>O funil <b>não para</b> — roda de forma contínua, com 3 fases acontecendo em paralelo, defasadas uma semana entre si:</p>
+                <ul>
+                  <li><b>Semana 1 — Captação:</b> capta ~500 pessoas para o ingresso.</li>
+                  <li><b>Semana 2 — Aula:</b> quem foi captado na semana 1 assiste às aulas. Ao mesmo tempo, já está rodando a captação da leva seguinte (mais ~500 pessoas).</li>
+                  <li><b>Semana 3 — Oferta:</b> quem assistiu às aulas na semana 2 recebe a oferta da mentoria. A oferta abre no <b>domingo</b> do fim da semana de aula e fica aberta até o <b>sábado</b> seguinte.</li>
+                </ul>
+                <p>Como o funil é contínuo, a cada semana uma nova leva entra em captação, enquanto a leva anterior está em aula, e a leva anterior a essa está recebendo oferta — as 3 fases coexistem o tempo todo.</p>`
+            },
+            {
+              titulo: "Metas e KPIs",
+              html: `<ul>
+                  <li><b>Meta de vendas de ingresso:</b> 500 vendas por semana.</li>
+                  <li><b>Limite de exposição negativa:</b> no máximo R$ 12.500 de exposição (prejuízo) por semana, considerando o total do funil.</li>
+                </ul>`
+            },
+            {
+              titulo: "Funil de vendas e checkout",
+              html: `<p>É uma campanha de <b>vendas diretas</b> — sem captação de lead intermediária. O caminho é: anúncio → página de vendas → checkout (Hotmart) → compra.</p>
+                <p><b>Página de vendas:</b> <a href="https://lp.lucrocomia.com.br/ws-especialista-com-ia/v1-2" target="_blank" rel="noopener">lp.lucrocomia.com.br/ws-especialista-com-ia/v1-2</a></p>
+                <p><b>Checkout (Hotmart):</b> <a href="https://pay.hotmart.com/C105720390R?off=q6vkkxcf&checkoutMode=10" target="_blank" rel="noopener">pay.hotmart.com/C105720390R (oferta q6vkkxcf)</a></p>
+                <p>No checkout, hoje existem os seguintes order bumps (sujeitos a mudança):</p>
+                <ul>
+                  <li><b>Fotos com Inteligência Artificial</b> — R$ 62</li>
+                  <li><b>Palestras em Minutos</b> — R$ 50 (produto pra criar apresentações de palestra com IA)</li>
+                  <li><b>Acesso Premium</b> — R$ 127 (acesso de 12 meses)</li>
+                </ul>
+                <p>Depois da compra, a pessoa recebe onboarding na área de membros da Hotmart (uma ou duas aulas da Ana dando mais detalhes sobre o evento) e entra no grupo de WhatsApp do lançamento, de onde recebe o link das aulas. A oferta da mentoria é apresentada dentro das próprias aulas — depois disso, o time comercial entra em contato com quem demonstrou interesse.</p>`,
+              nota: `Esse fluxo pós-compra (onboarding na Hotmart → grupo de WhatsApp → oferta na aula → contato comercial) foi descrito de memória pelo Rafael e ainda precisa ser confirmado com precisão — tratar como referência, não como especificação exata até validar.`
+            },
+            {
+              titulo: "Acompanhamento e fontes de dados",
+              html: `<p>O acompanhamento de métricas em tempo real é feito pelo <b>VK Metrics</b> (painel geral). Além disso, duas planilhas complementam o controle:</p>
+                <ul>
+                  <li><b>Planilha unificada</b> (link na seção "Links Úteis" deste projeto) — replica basicamente os mesmos dados do VK Metrics, mas com muito mais detalhe e histórico. Importante como backup: se um dia o acesso ao VK Metrics for perdido, o histórico completo continua preservado aqui.</li>
+                  <li><b>Planilha de resultado de criativos</b> (link na seção "Links Úteis" deste projeto) — controle específico de criativos.</li>
+                </ul>`
+            },
+            {
+              titulo: "Fluxo semanal de trabalho e reporte",
+              html: `<ul>
+                  <li><b>Quinta-feira</b> — recebimento dos criativos novos da semana para teste.</li>
+                  <li><b>Todos os dias, ~10h e ~16h</b> — relatório "fotografia do momento" da semana, postado no canal de tráfego pago do Slack da Marketex, gerado via Claude Code (o Rafael só pede e o Claude já tem as skills prontas pra montar e postar). Em fins de semana o ritmo é mais leve. Automação pra gerar esse relatório sozinho ainda está em desenvolvimento.</li>
+                  <li><b>Segunda-feira</b> — Fechamento 1 da semana de captação encerrada 2 semanas antes (já é o fechamento "geral", já passou a janela de reembolso).</li>
+                  <li><b>+7 dias depois</b> — Fechamento 2, conferindo se houve algum reembolso após o Fechamento 1.</li>
+                  <li><b>Reuniões:</b> segunda (visão geral dos funis, incluindo este e outros), quarta (acompanhamento das ações definidas na segunda), sexta (fechamento geral da semana com o time — o que rodou, o que se espera até o fim de semana).</li>
+                </ul>`
+            }
+          ]
+        }
+      },
+      {
+        id: "mpd-aplicacao",
+        fechado: true,
+        nome: "MPD — Funil de Aplicação",
+        resumo: "Funil de <b>aplicação</b> para a <b>Mentoria Paraíso Digital (MPD)</b> — capta candidatos via formulário (YAY Forms), qualificados por faixa de renda e urgência, sem evento de lançamento pontual. Cadência contínua, relatório em página única atualizado sob demanda.",
+        skills: ["mpd-aplicacao-relatorio"],
+        links: [
+          {label:"Hub de relatórios (seção Aplicações)", url:"https://britomidiascompany-stack.github.io/marketex/#aplicacoes"},
+          {label:"Planilha Funil de Aplicação 2026 OFICIAL", url:"https://docs.google.com/spreadsheets/d/12M7kiVp_fWyvH__FGHwUXsQGTXIP3j5vcusoD4sgZcs/edit"},
+          {label:"Planilha de links dos criativos", url:"https://docs.google.com/spreadsheets/d/1ud70190mtTHlM0Zbg4spgIe0DJ9og_8L_KLcJBR2KIk/edit"}
+        ],
+        info: [
+          {k:"Fonte de captação", v:"YAY Forms (aplicações) — export CSV \"responses-mapeamento de oportunidade\""},
+          {k:"Regra de qualificação", v:"Renda acima de R$ 8.000 qualifica automático · R$ 5.000–R$ 8.000 só com urgência Alta/Pra ontem · abaixo de R$ 5.000 nunca qualifica"},
+          {k:"Cadência", v:"Contínua (não é lançamento por evento, diferente do LS)"},
+          {k:"Não confundir com", v:"LS (Lançamento Semanal) nem Sala Secreta — são 3 funis distintos do mesmo cliente"}
         ]
       }
     ]
@@ -1975,12 +2023,14 @@ function metaHtml(c){
 
 function projetosHtml(c){
   if(!c.projetos || !c.projetos.length) return '<div class="placeholder" style="grid-column:1/-1">nenhum projeto cadastrado ainda</div>';
-  return c.projetos.map(p => `
-    <button class="pcard" onclick="openProject('${c.id}','${p.id}')">
+  const card = p => `
+    <button class="pcard${p.fechado?' fechado':''}" onclick="openProject('${c.id}','${p.id}')">
       <h3>${esc(p.nome)}</h3>
       <p>${(p.resumo||'').replace(/<[^>]+>/g,'').slice(0,110)}${(p.resumo||'').replace(/<[^>]+>/g,'').length>110?'…':''}</p>
-      <div class="entrar">Abrir projeto →</div>
-    </button>`).join('');
+      <div class="entrar">${p.fechado?'Projeto fechado · abrir →':'Abrir projeto →'}</div>
+    </button>`;
+  const ativos = c.projetos.filter(p => !p.fechado), fechados = c.projetos.filter(p => p.fechado);
+  return ativos.map(card).join('') + (fechados.length ? `<div class="proj-sep">PROJETOS FECHADOS</div>` + fechados.map(card).join('') : '');
 }
 
 function skillPillsHtml(skills){
@@ -2120,7 +2170,7 @@ function openProject(clientId, projectId){
   currentClientId = clientId;
   currentProjectId = projectId;
 
-  document.getElementById('pp-nome').textContent = p.nome;
+  document.getElementById('pp-nome').textContent = p.nome + (p.fechado ? ' · projeto fechado' : '');
   document.getElementById('pp-cliente').textContent = c.nome;
   document.getElementById('pp-resumo').innerHTML = p.resumo || '<span class="placeholder">sem resumo cadastrado</span>';
   document.getElementById('pp-perfil-wrap').style.display = p.perfilEstrategico ? 'block' : 'none';
