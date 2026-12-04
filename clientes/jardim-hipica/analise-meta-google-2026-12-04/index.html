@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Raio-X Jardim Hípica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap">
+<style>
+/* Layout: hero escuro Brito Mídias + coluna única de leitura (máx. 980px); tabelas com rolagem própria */
+:root{
+ --roxo:#7C3AED; --roxo-forte:#5B21B6; --roxo-suave:#EDE9FE; --roxo-claro:#A78BFA;
+ --ink:#141018; --cinza:#5B5566; --linha:#E7E3EE; --bg:#FFFFFF; --bg-soft:#FAF9FC;
+ --ok:#0F7B4B; --ok-bg:#E7F6EE; --warn:#9A5B06; --warn-bg:#FDF3E1; --bad:#B42318; --bad-bg:#FDECEA;
+ --hero-a:#0A0A0A; --hero-b:#17111F; --hero-c:#3B0F73; --hero-txt:#FFFFFF; --hero-sub:rgba(255,255,255,.74);
+ --f-display:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --f-body:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --roxo:#A78BFA; --roxo-forte:#C4B5FD; --roxo-suave:#251A3D; --roxo-claro:#A78BFA;
+ --ink:#F2EEF8; --cinza:#A9A1B8; --linha:#2C2438; --bg:#0F0C14; --bg-soft:#17121F;
+ --ok:#5BD69A; --ok-bg:#0F2A1D; --warn:#F5B547; --warn-bg:#2E2210; --bad:#F7867B; --bad-bg:#2E1513;
+ color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --roxo:#A78BFA; --roxo-forte:#C4B5FD; --roxo-suave:#251A3D; --roxo-claro:#A78BFA;
+ --ink:#F2EEF8; --cinza:#A9A1B8; --linha:#2C2438; --bg:#0F0C14; --bg-soft:#17121F;
+ --ok:#5BD69A; --ok-bg:#0F2A1D; --warn:#F5B547; --warn-bg:#2E2210; --bad:#F7867B; --bad-bg:#2E1513;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-weight:400;font-size:15px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* HERO */
+.hero{position:relative;overflow:hidden;color:var(--hero-txt);
+ margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);
+ background:radial-gradient(60% 80% at 100% 0%,rgba(124,58,237,.55),transparent 60%),linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 45%,var(--hero-c) 100%)}
+.hero::before{content:"";position:absolute;inset:0;
+ background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+ background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%)}
+.hero .wrap{position:relative;padding-block:40px 44px;display:grid;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.02em}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-weight:800}.brand span.bar{width:1px;height:16px;background:rgba(255,255,255,.5)}
+.brand span.m{font-weight:300;letter-spacing:.22em}
+.hero .eyebrow{color:var(--roxo-claro)}
+.hero h1{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1.14;font-size:clamp(26px,4.6vw,42px);margin:0;text-wrap:balance;max-width:24ch}
+.hero p.sub{margin:0;color:var(--hero-sub);font-weight:300;max-width:66ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid rgba(167,139,250,.6);color:#fff;border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+/* SEÇÕES */
+main .wrap{display:grid;gap:56px;padding-block:44px 64px}
+section{display:grid;gap:18px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo)}
+.eyebrow::before{content:"";width:34px;height:2px;background:currentColor;flex:none}
+h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:0;text-wrap:balance}
+h3{font-weight:700;font-size:17px;margin:0;letter-spacing:-.01em}
+p{margin:0;max-width:74ch}
+.muted{color:var(--cinza)}
+.small{font-size:13px}
+strong{font-weight:600}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.kpi{padding:18px;display:grid;gap:4px;align-content:start;border-left:1px solid var(--linha);min-width:0}
+.kpi:first-child{border-left:0}
+.kpi .lab{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+.kpi .big{font-weight:800;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .det{font-size:13px;color:var(--cinza)}
+.kpi.hl{background:var(--roxo-suave)}
+.kpi.hl .big{color:var(--roxo-forte)}
+/* RESPOSTA */
+.answer{border-left:3px solid var(--roxo);padding:4px 0 4px 18px;display:grid;gap:10px}
+.answer .verdict{font-weight:700;font-size:18px;line-height:1.45;max-width:70ch}
+ul.clean{margin:0;padding-left:20px;display:grid;gap:8px;max-width:78ch}
+ul.clean li::marker{color:var(--roxo)}
+/* TABELAS */
+.tbl{overflow-x:auto;border:1px solid var(--linha);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-top:1px solid var(--linha);white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;background:var(--bg-soft);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza)}
+tbody tr.hl td{background:var(--roxo-suave);font-weight:600}
+tfoot td{font-weight:600;background:var(--bg-soft)}
+td.note,td.wrapc{white-space:normal;text-align:left}
+td.note{color:var(--cinza);font-size:13px;min-width:220px}
+td.wrapc{min-width:180px}
+.chip{display:inline-block;border-radius:100px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.neu{background:var(--bg-soft);color:var(--cinza);border:1px solid var(--linha)}
+.foot{font-size:13px;color:var(--cinza);max-width:84ch}
+/* ACHADO */
+.finding{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--linha);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start;background:var(--bg-soft);min-width:0}
+.box .lab{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+.box .big{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.box.bad{background:var(--bad-bg);border-color:transparent}
+.box.bad .big{color:var(--bad)}
+/* MELHORIAS */
+.items{display:grid;gap:0;border-top:1px solid var(--linha)}
+.item{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.item .tag{align-self:start;justify-self:start}
+.item .body{display:grid;gap:4px;min-width:0}
+.item .body p{color:var(--cinza)}
+.item .body p strong{color:var(--ink)}
+footer{border-top:1px solid var(--linha);background:var(--bg-soft)}
+footer .wrap{padding-block:22px;font-size:13px;color:var(--cinza);display:grid;gap:6px}
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--linha)}
+  .finding{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L65 59M90 73L65 59M50 96L50 59M10 73L35 59M10 27L35 59"/></svg>
+      <b>BM</b><span class="bar"></span><span class="m">MÍDIAS</span>
+    </div>
+    <div class="eyebrow">Jardim Hípica · Armigh · Meta x Google</div>
+    <h1>Os 2 leads rastreados vieram do Google. O Meta está fazendo alcance amplo, e não remarketing.</h1>
+    <p class="sub">Análise da campanha [15] no Meta, das campanhas [02] e [03] no Google e das ferramentas ligadas a elas (pixel, formulário Yay, planilha, n8n), com os parâmetros para acompanhar daqui para frente.</p>
+    <div class="meta"><span class="pill">16/11 a 04/12/2026</span><span class="pill">04/12 parcial</span><span class="pill">Uso interno</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+  <div class="eyebrow">Resumo</div>
+  <div class="kpis">
+    <div class="kpi"><span class="lab">Investido</span><span class="big">R$ 1.174,65</span><span class="det">Google R$ 923,41 · Meta R$ 251,24 (R$ 1.209,40 com a taxa do Meta)</span></div>
+    <div class="kpi"><span class="lab">Formulários completos</span><span class="big">4</span><span class="det">2 confirmados pelo Google · 2 sem origem</span></div>
+    <div class="kpi"><span class="lab">Querem visitar</span><span class="big">2</span><span class="det">1 confirmado do Google · 1 sem origem</span></div>
+    <div class="kpi hl"><span class="lab">Custo por interessado em visita</span><span class="big">R$ 605</span><span class="det">Tudo junto, com taxa. Em outubro o Google fazia R$ 98,87</span></div>
+  </div>
+  <div class="answer">
+    <p class="verdict">Está tendo pouco efeito. A [03] SP Capital é a única peça que entrega (2 leads a R$ 128 cada). A [02] gastou R$ 667 sem nenhum lead, e a [15] do Meta alcançou 118.590 pessoas frias em SP por causa da expansão de público, sem efeito medível nas buscas pela marca.</p>
+    <ul class="clean">
+      <li>Em outubro o Google gastou R$ 988,69 e trouxe 10 interessados em visita. Neste período foram R$ 923,41 no Google para 1 a 2 interessados.</li>
+      <li>A planilha marca os 4 formulários como "Meta / outros (sem UTM)", inclusive os 2 que o Google confirma. A automação que traria a origem (n8n, ATV213) está desligada desde 16/11.</li>
+      <li>As respostas parciais (quem começa o formulário e para no meio) não entram na planilha desde 05/10.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Parâmetro lado a lado</div>
+  <h2>Meta [15] x Google [02] x Google [03]</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>16/11 a 04/12</th><th>Meta [15] Alcance</th><th>Google [02] Indaiatuba e região</th><th>Google [03] SP Capital</th><th>Google total</th></tr></thead>
+      <tbody>
+        <tr><td>Orçamento diário</td><td>R$ 14</td><td>R$ 35</td><td>R$ 14</td><td>R$ 49</td></tr>
+        <tr><td>Investimento</td><td>R$ 251,24</td><td>R$ 667,28</td><td>R$ 256,13</td><td>R$ 923,41</td></tr>
+        <tr><td>Investimento com taxa do Meta (12,15%)</td><td>R$ 285,99</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>Impressões</td><td>178.225</td><td>7.857</td><td>1.855</td><td>9.712</td></tr>
+        <tr><td>Pessoas alcançadas</td><td>118.590</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>Cliques no link</td><td>56</td><td>431</td><td>171</td><td>602</td></tr>
+        <tr><td>Taxa de clique no link</td><td>0,03%</td><td>5,49%</td><td>9,22%</td><td>6,20%</td></tr>
+        <tr><td>Custo por clique no link</td><td>R$ 4,49</td><td>R$ 1,55</td><td>R$ 1,50</td><td>R$ 1,53</td></tr>
+        <tr><td>Visitas à página (Meta)</td><td>25 · R$ 10,05 cada</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr class="hl"><td>Leads confirmados pela plataforma</td><td>0</td><td>0</td><td>2</td><td>2</td></tr>
+        <tr class="hl"><td>Custo por lead</td><td>–</td><td>sem lead</td><td>R$ 128,06</td><td>R$ 461,70</td></tr>
+        <tr><td>Parcela de impressões na pesquisa</td><td>–</td><td>27%</td><td>26%</td><td>–</td></tr>
+        <tr><td>Perdida por orçamento / por classificação</td><td>–</td><td>22% / 51%</td><td>28% / 46%</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">A [15] é de Reconhecimento (objetivo Alcance), então não otimiza para lead: o número a cobrar dela é se mantém o público quente lembrando do Jardim Hípica, e é isso que não está acontecendo (abaixo). Leads do Google: conversão "Lead – Formulario YAY (Jardim Hipica)", em 22/11 e 26/11, ambos na [03]. A [01] Marca seguiu pausada e a [14] (leads no Meta) está pausada desde 18/10.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Os 4 formulários do período</div>
+  <h2>Quem preencheu e de onde veio</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Data</th><th>Origem</th><th>Renda familiar</th><th>Quando quer comprar</th><th>Aceita a parcela de R$ 4.591</th><th>Visita</th></tr></thead>
+      <tbody>
+        <tr><td>22/11</td><td><span class="chip ok">Google [03]</span></td><td>R$ 15 a 20 mil</td><td>3 a 6 meses</td><td>Sim</td><td class="wrapc">Prefere receber mais informações antes</td></tr>
+        <tr><td>24/11</td><td><span class="chip neu">Sem origem</span></td><td>R$ 15 a 20 mil</td><td>O quanto antes</td><td>Sim</td><td class="wrapc"><strong>Quer visitar esta semana</strong></td></tr>
+        <tr><td>26/11</td><td><span class="chip ok">Google [03]</span></td><td>R$ 15 a 20 mil</td><td>Ainda pesquisando</td><td>Sim</td><td class="wrapc"><strong>Quer agendar direto com o consultor</strong></td></tr>
+        <tr><td>02/12</td><td><span class="chip neu">Sem origem</span></td><td>Até R$ 15 mil</td><td>6 a 12 meses</td><td>Não</td><td class="wrapc">Não respondeu</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Origem: os 2 leads do Google batem com as datas das conversões da [03]. Os outros 2 não têm conversão em nenhuma plataforma; na planilha todos aparecem como "Meta / outros (sem UTM)", que é o rótulo padrão quando falta UTM, e não uma origem real. O pixel do Meta registrou os mesmos 4 envios (11 eventos de envio e 7 de Lead, porque cada envio é contado 2 a 4 vezes entre navegador e servidor). Faltam as parciais: o pixel registrou 54 eventos de início de formulário no período, o que pela mesma proporção dá algo como 15 a 20 pessoas que começaram e não terminaram, e nenhuma delas está na planilha.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Meta · campanha [15]</div>
+  <h2>Montada como remarketing, entregando para público frio</h2>
+  <div class="finding">
+    <div class="box"><span class="lab">Público escolhido</span><span class="big">Visitantes do site 180D</span><p class="small muted">Pixel do moraremindaiatuba.com.br e do formulário, SP, 25 a 65 anos. A API informa cerca de 20 pessoas nesse público, o que não bate com o volume do pixel; vale conferir no Gerenciador de Públicos.</p></div>
+    <div class="box bad"><span class="lab">Pessoas alcançadas</span><span class="big">118.590</span><p class="small">O conjunto está com a expansão de público ligada (público personalizado com expansão + um semelhante de 1% criado junto). Mesmo que o público real tenha alguns milhares de pessoas, mais de 95% do alcance saiu dele.</p></div>
+  </div>
+  <ul class="clean">
+    <li><strong>Sinal de público frio:</strong> custo por mil impressões de R$ 1,41 (caiu para R$ 1,13 em dezembro) e taxa de clique no link de 0,03%. Remarketing em público quente costuma ter custo por mil bem mais alto e clique acima de 0,5%.</li>
+    <li><strong>Frequência baixa:</strong> 1,5 vezes por pessoa em 19 dias. O plano era o público quente ver o anúncio cerca de 2 vezes por semana.</li>
+    <li><strong>Sem efeito nas buscas pela marca:</strong> as buscas com "hípica" no Google ficaram em 8,2 impressões por dia de 19/10 a 04/11 (Meta parado) e 8,8 por dia de 16/11 a 04/12 (com a [15]). Os cliques nesses termos foram de 2,35 para 2,11 por dia.</li>
+    <li><strong>Saldo:</strong> se o saldo for só a recarga de R$ 500 de 16/11, restam cerca de R$ 188 úteis, uns 13 dias a R$ 14/dia (até perto de 17/12).</li>
+  </ul>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Anúncio (vídeo)</th><th>Investimento</th><th>% da verba</th><th>Alcance</th><th>Cliques no link</th><th>Visitas à página</th><th>Custo por visita</th><th>Vídeo até 15s+</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>ADV42 · Quase metade</td><td>R$ 126,76</td><td>50%</td><td>66.309</td><td>28</td><td>16</td><td>R$ 7,92</td><td>672</td></tr>
+        <tr><td>ADV45 · Lago particular</td><td>R$ 66,22</td><td>26%</td><td>38.436</td><td>17</td><td>4</td><td>R$ 16,55</td><td>323</td></tr>
+        <tr><td>ADV51 · Você quer que seus filhos</td><td>R$ 36,29</td><td>14%</td><td>23.049</td><td>7</td><td>2</td><td>R$ 18,14</td><td>186</td></tr>
+        <tr><td>ADV47 · 8 km de Viracopos</td><td>R$ 21,97</td><td>9%</td><td>12.881</td><td>4</td><td>3</td><td>R$ 7,32</td><td>140</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">"Quase metade" (45% vendidos) e "8 km de Viracopos" são os ângulos que mais levam ao site. Com público frio essa leitura vale pouco; refazer depois de corrigir o público.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Google · campanhas [02] e [03]</div>
+  <h2>SP Capital converte, Indaiatuba e região zerou</h2>
+  <ul class="clean">
+    <li><strong>[03] SP Capital</strong> (criada em 16/11): 171 cliques, 2 leads, R$ 128 por lead, e ainda perde 28% das impressões por falta de orçamento. É a melhor relação do período.</li>
+    <li><strong>[02] Indaiatuba e região</strong>: 431 cliques e nenhum lead em 19 dias. Em outubro, com SP dentro dela e R$ 32/dia, essa mesma campanha fez 6 conversões. Pode haver efeito de fim de ano na procura, mas a queda é grande demais para ser só isso.</li>
+    <li><strong>Termos dispersos:</strong> 1.359 termos diferentes para 602 cliques. O que mais gastou foi a própria marca ("jardim hipica indaiatuba", R$ 26,25, 18 cliques).</li>
+    <li><strong>Concorrentes ainda passando:</strong> maison blanche, laguna, terra cota, convivy master village, jardim di roma, petrus, vila rica, itaici, mantova, polaris, entre outros.</li>
+    <li><strong>"Casa"</strong>: 28 cliques e R$ 44,73 sem lead. A revisão dessa decisão está marcada para 16/12.</li>
+    <li><strong>Gatilho de 11/11 atingido:</strong> o plano previa rever a divisão se o Google passasse de R$ 200 por interessado em visita por 14 dias. Hoje está entre R$ 462 (se os 2 leads sem origem forem do Google) e R$ 923 (só o confirmado).</li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Ferramentas ligadas às campanhas</div>
+  <h2>O que está funcionando e o que está quebrado</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Ferramenta</th><th>Situação</th><th>O que vimos</th></tr></thead>
+      <tbody>
+        <tr><td>Conversão do Google Ads</td><td><span class="chip ok">Funcionando</span></td><td class="note">"Lead – Formulario YAY (Jardim Hipica)" registrou os 2 leads da [03]. Sufixo de UTM aplicado na conta desde 16/11.</td></tr>
+        <tr><td>Pixel do Meta (914761717879073)</td><td><span class="chip ok">Funcionando</span></td><td class="note">Recebendo eventos hoje, com API de Conversões (98,7% deduplicado). Qualidade de correspondência do envio do formulário: 8 de 10. Eventos do Yay chegando: visualização, início, resposta, envio, Lead e LeadQualificado.</td></tr>
+        <tr><td>API de Conversões (servidor)</td><td><span class="chip warn">Ajustar</span></td><td class="note">84% dos PageView enviados pelo servidor vão com IP genérico, e o Meta pede o IP real do visitante. Afeta atribuição e otimização.</td></tr>
+        <tr><td>Público "Visitantes site 180D"</td><td><span class="chip warn">Conferir</span></td><td class="note">A API informa cerca de 20 pessoas. O pixel recebe de 420 a 520 PageViews por dia, então o número esperado era bem maior. Conferir o tamanho no Gerenciador de Públicos antes de desligar a expansão.</td></tr>
+        <tr><td>Segundo pixel (1517363292687479)</td><td><span class="chip neu">Sem uso</span></td><td class="note">Mesmo nome do principal e nunca disparou. Pode ficar parado; só evitar escolher esse por engano.</td></tr>
+        <tr><td>Planilha de acompanhamento</td><td><span class="chip bad">Origem errada</span></td><td class="note">A BASE YAY marca os 4 formulários do período como "Meta / outros (sem UTM)", inclusive os 2 confirmados pelo Google. A aba PARCIAIS YAY parou em 05/10.</td></tr>
+        <tr><td>n8n · [ATV213] YAY Forms Completo (API)</td><td><span class="chip bad">Desligado</span></td><td class="note">Criado em 16/11 e nunca ativado (faltam as credenciais do Yay e do Google Sheets). A aba YAY FORMS COMPLETO (API) está só com o cabeçalho. É ele que traria UTM, gclid e as parciais.</td></tr>
+        <tr><td>GA4 do site</td><td><span class="chip warn">Sem leitura</span></td><td class="note">Não está conectado ao Stract, então não dá para ver o tráfego por origem. Vale entender por que o pixel conta de 420 a 520 PageViews por dia (subiu a partir de 26/11) para uns 33 cliques pagos por dia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">O que fazer</div>
+  <h2>Ajustes por prioridade</h2>
+  <div class="items">
+    <div class="item"><span class="tag chip bad">Urgente</span><div class="body"><h3>Desligar a expansão de público da [15]</h3><p>No conjunto "00 | RMKT VISITANTES SITE 180D", desligar a expansão do público personalizado para a campanha voltar a falar só com quem já entrou no site. <strong>Se depois disso ela gastar menos de R$ 5/dia por 3 dias, o público é pequeno demais: pausar e guardar o saldo.</strong></p></div></div>
+    <div class="item"><span class="tag chip bad">Urgente</span><div class="body"><h3>Ligar o n8n e corrigir a origem na planilha</h3><p>Conectar as credenciais do Yay e do Google Sheets no fluxo [ATV213] e ativá-lo. Na BASE YAY, trocar o rótulo padrão "Meta / outros (sem UTM)" por "Sem origem". <strong>Puxar as parciais desde 05/10 e passar os telefones para o comercial ligar.</strong></p></div></div>
+    <div class="item"><span class="tag chip warn">Alta</span><div class="body"><h3>Passar R$ 10/dia da [02] para a [03]</h3><p>[02] de R$ 35 para R$ 25 e [03] de R$ 14 para R$ 24. O total segue R$ 49/dia. <strong>A [03] é a única com lead e perde 28% das impressões por orçamento.</strong></p></div></div>
+    <div class="item"><span class="tag chip warn">Alta</span><div class="body"><h3>Rodada de negativas e correspondência na [02]</h3><p>Negativar os condomínios concorrentes que apareceram no período e colocar em exata os termos de intenção clara ("terreno a venda indaiatuba", "lote em condominio fechado indaiatuba"). Comparar os termos de outubro com os de agora para achar o que mudou.</p></div></div>
+    <div class="item"><span class="tag chip neu">Média</span><div class="body"><h3>IP real na API de Conversões</h3><p>Enviar o IP do visitante nos eventos de servidor (hoje vai um IP genérico em 84% dos PageView).</p></div></div>
+    <div class="item"><span class="tag chip neu">Média</span><div class="body"><h3>Conectar o GA4 ao Stract</h3><p>Para ler visitas por origem e saber se o site recebe tráfego orgânico ou se a contagem do pixel está inflada.</p></div></div>
+    <div class="item"><span class="tag chip neu">16/12</span><div class="body"><h3>Rever a decisão sobre "casa"</h3><p>Até agora 28 cliques e R$ 44,73 sem lead neste período. Se seguir assim, negativar "casa a venda" e "casas prontas".</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Parâmetros para acompanhar</div>
+  <h2>Régua semanal</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Indicador</th><th>Hoje</th><th>Saudável</th><th>Alerta</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td>Google · custo por lead (formulário completo)</td><td>R$ 461,70 · [03] R$ 128</td><td>até R$ 150</td><td>acima de R$ 250 por 14 dias</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Google · custo por interessado em visita</td><td>R$ 462 a R$ 923</td><td>até R$ 130 (out: R$ 98,87)</td><td>acima de R$ 200 por 14 dias</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Google · clique que vira lead</td><td>0,33%</td><td>1% ou mais</td><td>abaixo de 0,5%</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Google · perda por orçamento na campanha que converte</td><td>28% ([03])</td><td>até 10%</td><td>acima de 20%</td><td><span class="chip warn">Atenção</span></td></tr>
+        <tr><td>Meta remarketing · alcance x tamanho do público</td><td>118.590 pessoas</td><td>perto do tamanho do público</td><td>mais de 3x o público</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Meta remarketing · frequência por semana</td><td>cerca de 0,6</td><td>2 a 4</td><td>abaixo de 1,5</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Meta remarketing · taxa de clique no link</td><td>0,03%</td><td>0,5% ou mais</td><td>abaixo de 0,2%</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Leads com origem identificada</td><td>2 de 4 (50%)</td><td>100%</td><td>abaixo de 80%</td><td><span class="chip bad">Alerta</span></td></tr>
+        <tr><td>Buscas pela marca no Google</td><td>8,8 impressões/dia</td><td>subir com o Meta ativo</td><td>estável ou caindo</td><td><span class="chip warn">Estável</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Referência de outubro (Google, R$ 32/dia, mesmo formulário): R$ 988,69, 755 cliques, 6 conversões no Google, 15 entradas no formulário e 10 interessados em visita. A meta de curto prazo é voltar a esse patamar com os R$ 49/dia.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fontes: Gerenciador de Anúncios do Meta (conta 674525543465006, campanha 120251678497660696) e pixel 914761717879073; Google Ads 478-060-2548 via Stract (campanhas, termos de pesquisa e conversões); Planilha de Acompanhamento Jardim Hípica (DADOS YAY FORMS, BASE YAY, PARCIAIS YAY); n8n (fluxo gt7fZ2XVh717wfOp).</span>
+    <span>Dados de 16/11 a 04/12/2026, extraídos em 04/12/2026 por volta das 11h. Valores do Meta sem a taxa de 12,15%, salvo onde indicado.</span>
+  </div>
+</footer>
+
+</body>
+</html>
