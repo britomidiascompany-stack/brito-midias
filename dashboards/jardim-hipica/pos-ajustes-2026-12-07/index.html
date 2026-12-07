@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jardim Hípica Pós-Ajustes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap">
+<style>
+/* Layout: hero escuro Brito Mídias + coluna única (máx. 1000px); KPIs, gráficos e tabelas com rolagem própria */
+:root{
+ --roxo:#7C3AED; --roxo-forte:#5B21B6; --roxo-suave:#EDE9FE; --roxo-claro:#A78BFA;
+ --ink:#141018; --cinza:#5B5566; --linha:#E7E3EE; --bg:#FFFFFF; --bg-soft:#FAF9FC;
+ --ok:#0F7B4B; --ok-bg:#E7F6EE; --warn:#9A5B06; --warn-bg:#FDF3E1; --bad:#B42318; --bad-bg:#FDECEA;
+ --s03:#7C3AED; --s02:#f47230; --grid:#ECE8F2;
+ --hero-a:#0A0A0A; --hero-b:#17111F; --hero-c:#3B0F73; --hero-sub:rgba(255,255,255,.74);
+ --f:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --roxo:#A78BFA; --roxo-forte:#C4B5FD; --roxo-suave:#251A3D; --roxo-claro:#A78BFA;
+ --ink:#F2EEF8; --cinza:#A9A1B8; --linha:#2C2438; --bg:#0F0C14; --bg-soft:#17121F;
+ --ok:#5BD69A; --ok-bg:#0F2A1D; --warn:#F5B547; --warn-bg:#2E2210; --bad:#F7867B; --bad-bg:#2E1513;
+ --s03:#9887ef; --s02:#e76624; --grid:#241D2E;
+ color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --roxo:#A78BFA; --roxo-forte:#C4B5FD; --roxo-suave:#251A3D; --roxo-claro:#A78BFA;
+ --ink:#F2EEF8; --cinza:#A9A1B8; --linha:#2C2438; --bg:#0F0C14; --bg-soft:#17121F;
+ --ok:#5BD69A; --ok-bg:#0F2A1D; --warn:#F5B547; --warn-bg:#2E2210; --bad:#F7867B; --bad-bg:#2E1513;
+ --s03:#9887ef; --s02:#e76624; --grid:#241D2E;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding-top:env(safe-area-inset-top,0px);
+ background:radial-gradient(60% 80% at 100% 0%,rgba(124,58,237,.55),transparent 60%),linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 45%,var(--hero-c) 100%)}
+.hero::before{content:"";position:absolute;inset:0;
+ background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+ background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%)}
+.hero .wrap{position:relative;padding-block:36px 40px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-weight:800}.brand .bar{width:1px;height:16px;background:rgba(255,255,255,.5)}
+.brand .m{font-weight:300;letter-spacing:.22em}
+.hero h1{font-weight:800;letter-spacing:-.02em;line-height:1.15;font-size:clamp(25px,4.4vw,40px);margin:0;text-wrap:balance;max-width:26ch}
+.hero p{margin:0;color:var(--hero-sub);font-weight:300;max-width:68ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid rgba(167,139,250,.6);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero .eyebrow{color:var(--roxo-claro)}
+/* SEÇÕES */
+main .wrap{display:grid;gap:52px;padding-block:40px 60px}
+section{display:grid;gap:16px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo)}
+.eyebrow::before{content:"";width:34px;height:2px;background:currentColor;flex:none}
+h2{font-weight:800;letter-spacing:-.02em;font-size:clamp(21px,3vw,28px);line-height:1.2;margin:0;text-wrap:balance}
+h3{font-weight:700;font-size:16px;margin:0}
+p{margin:0;max-width:76ch}
+.muted{color:var(--cinza)} .small{font-size:13px}
+strong{font-weight:600}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.kpi{padding:16px 18px;display:grid;gap:4px;align-content:start;border-left:1px solid var(--linha);min-width:0}
+.kpi:first-child{border-left:0}
+.kpi .lab{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.kpi .ba{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.kpi .from{color:var(--cinza);font-size:15px;text-decoration:line-through;text-decoration-thickness:1px}
+.kpi .to{font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;line-height:1.15}
+.kpi .det{font-size:13px;color:var(--cinza)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.neu{background:var(--bg-soft);color:var(--cinza);border:1px solid var(--linha)}
+.verdict{border-left:3px solid var(--roxo);padding:2px 0 2px 16px;font-weight:600;font-size:17px;line-height:1.5;max-width:74ch}
+/* TABELAS */
+.tbl{overflow-x:auto;border:1px solid var(--linha);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-top:1px solid var(--linha);white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;background:var(--bg-soft);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza)}
+td.wrapc{white-space:normal;text-align:left;min-width:240px}
+tr.hl td{background:var(--roxo-suave);font-weight:600}
+.foot{font-size:13px;color:var(--cinza);max-width:86ch}
+/* GRÁFICOS */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart{border:1px solid var(--linha);border-radius:12px;padding:14px 14px 8px;display:grid;gap:6px;min-width:0;position:relative}
+.chart h3{font-size:14px}
+.chart .sub{font-size:12px;color:var(--cinza)}
+.chart .scroll{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:420px;height:auto}
+.chart svg text{fill:var(--cinza);font-family:var(--f);font-size:11px}
+.chart svg .grid{stroke:var(--grid);stroke-width:1}
+.chart svg .base{stroke:var(--linha);stroke-width:1}
+.chart svg .mark{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.chart svg .marklab{fill:var(--ink);font-weight:600}
+.chart svg .hit{fill:transparent;cursor:default}
+.chart svg .hit:hover{fill:var(--roxo-suave);opacity:.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--cinza)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);font-variant-numeric:tabular-nums;z-index:2}
+.wide{grid-column:1 / -1}
+/* AÇÕES */
+.todo{display:grid;gap:0;border-top:1px solid var(--linha)}
+.todo .it{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.todo .it .body{display:grid;gap:3px;min-width:0}
+.todo .it .body p{color:var(--cinza);font-size:14px}
+.todo .who{font-size:12px;font-weight:600;color:var(--roxo);letter-spacing:.04em;text-transform:uppercase}
+.agenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.day{border:1px solid var(--linha);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;background:var(--bg-soft);min-width:0}
+.day .d{font-weight:800;font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.day p{font-size:13px;color:var(--cinza)}
+footer{border-top:1px solid var(--linha);background:var(--bg-soft)}
+footer .wrap{padding-block:20px;font-size:12px;color:var(--cinza);display:grid;gap:6px}
+@media (max-width:780px){
+ .kpis{grid-template-columns:1fr 1fr}
+ .kpi:nth-child(3){border-left:0}
+ .kpi:nth-child(n+3){border-top:1px solid var(--linha)}
+ .charts{grid-template-columns:1fr}
+ .agenda{grid-template-columns:1fr 1fr}
+ .todo .it{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L65 59M90 73L65 59M50 96L50 59M10 73L35 59M10 27L35 59"/></svg>
+      <b>BM</b><span class="bar"></span><span class="m">MÍDIAS</span>
+    </div>
+    <div class="eyebrow">Jardim Hípica · Armigh · leitura pós-ajustes</div>
+    <h1>Os ajustes de 04/12 funcionaram. Agora falta o lead aparecer.</h1>
+    <p>O Meta passou a falar só com quem já visitou o site, e o Google está gastando mais na campanha que converte. Ainda é cedo para cobrar lead: são 2,5 dias de dados.</p>
+    <div class="pills"><span class="pill">Ajustes em 04/12 ~12h</span><span class="pill">Dados até 07/12 ~11h</span><span class="pill">Uso interno</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+  <div class="eyebrow">Resumo</div>
+  <div class="kpis">
+    <div class="kpi"><span class="lab">Meta · pessoas por dia</span><div class="ba"><span class="from">9.566</span><span class="to">1.176</span></div><span class="det">Agora só quem visitou o site</span></div>
+    <div class="kpi"><span class="lab">Meta · taxa de clique</span><div class="ba"><span class="from">0,09%</span><span class="to">0,6–0,8%</span></div><span class="det">7 a 8 vezes maior</span></div>
+    <div class="kpi"><span class="lab">Meta · custo por visita</span><div class="ba"><span class="from">R$ 9,87</span><span class="to">R$ 6,50</span></div><span class="det">34% mais barata</span></div>
+    <div class="kpi"><span class="lab">Google [03] · parcela de impressões</span><div class="ba"><span class="from">29%</span><span class="to">40%</span></div><span class="det">Gasto foi de R$ 13 para R$ 27/dia</span></div>
+  </div>
+  <p class="verdict">Leads desde 04/12: nenhum confirmado pelo Google (o último foi em 26/11) e 1 formulário enviado em 05/12, por volta das 18h, ainda sem origem. A primeira leitura justa de resultado sai no sábado, 12/12.</p>
+</section>
+
+<section>
+  <div class="eyebrow">O que foi feito</div>
+  <h2>Ajustes de 04/12</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Horário</th><th>Onde</th><th>Ajuste</th></tr></thead>
+      <tbody>
+        <tr><td>12:06</td><td>Meta [15]</td><td class="wrapc">Expansão de público desligada: a campanha passou a mostrar os anúncios só para visitantes do site dos últimos 180 dias.</td></tr>
+        <tr><td>12:07</td><td>Google [02]</td><td class="wrapc">Orçamento de R$ 35 para R$ 25/dia.</td></tr>
+        <tr><td>12:08</td><td>Google [03]</td><td class="wrapc">Orçamento de R$ 14 para R$ 24/dia. O total segue R$ 49/dia.</td></tr>
+        <tr><td>~12:05</td><td>Google [02] e [03]</td><td class="wrapc">70 condomínios e bairros concorrentes negativados (lista de 124 para 194 termos).</td></tr>
+        <tr><td>12:13</td><td>Google [02]</td><td class="wrapc">5 termos de intenção clara em correspondência exata, como [terreno a venda indaiatuba] e [lote em condominio fechado indaiatuba].</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Meta · campanha [15]</div>
+  <h2>Menos gente, gente certa</h2>
+  <div class="charts">
+    <div class="chart">
+      <h3>Pessoas alcançadas por dia</h3>
+      <span class="sub">27/11 a 07/12 · 07/12 parcial</span>
+      <div class="scroll"><svg id="c-reach" role="img" aria-label="Pessoas alcançadas por dia pela campanha 15, caindo de cerca de 10 mil para cerca de 1,2 mil depois de 04/12"></svg></div>
+    </div>
+    <div class="chart">
+      <h3>Taxa de clique por dia (%)</h3>
+      <span class="sub">27/11 a 07/12 · 07/12 parcial</span>
+      <div class="scroll"><svg id="c-ctr" role="img" aria-label="Taxa de clique por dia da campanha 15, subindo de cerca de 0,1% para 0,6% a 0,8% depois de 04/12"></svg></div>
+    </div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Meta [15]</th><th>Antes (28/11–03/12)</th><th>Depois (05–07/12)</th><th>Leitura</th></tr></thead>
+      <tbody>
+        <tr><td>Gasto por dia</td><td>R$ 14,81</td><td>~R$ 15,60</td><td class="wrapc">Segue gastando o orçamento todo. A regra de pausar abaixo de R$ 5/dia não foi acionada.</td></tr>
+        <tr><td>Pessoas alcançadas</td><td>49.306 em 6 dias</td><td>2.031 em 2,5 dias</td><td class="wrapc">O público real tem cerca de 2 mil pessoas, e não as 20 que a API mostrava.</td></tr>
+        <tr><td>Custo por mil impressões</td><td>R$ 1,38</td><td>~R$ 12,66</td><td class="wrapc">Esperado: público quente e pequeno custa mais por impressão.</td></tr>
+        <tr><td>Cliques no link</td><td>18 (3/dia)</td><td>9 (3,6/dia)</td><td class="wrapc">Mesmo volume com 9 vezes menos pessoas.</td></tr>
+        <tr class="hl"><td>Custo por visita à página</td><td>R$ 9,87</td><td>R$ 6,50</td><td class="wrapc">34% mais barata.</td></tr>
+        <tr><td>Frequência</td><td>1,31 em 6 dias</td><td>1,52 em 2,5 dias</td><td class="wrapc">Cerca de 4 por semana. Vigiar: acima de 6 em 7 dias, baixar o orçamento.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Anúncio · 05 a 07/12</th><th>Gasto</th><th>Pessoas</th><th>Taxa de clique</th><th>Visitas à página</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>ADV47 · 8 km de Viracopos</td><td>R$ 6,00</td><td>363</td><td>1,54%</td><td>1</td></tr>
+        <tr><td>ADV45 · Lago particular</td><td>R$ 9,12</td><td>605</td><td>0,78%</td><td>1</td></tr>
+        <tr><td>ADV42 · Quase metade</td><td>R$ 9,67</td><td>643</td><td>0,66%</td><td>2</td></tr>
+        <tr><td>ADV51 · Você quer que seus filhos</td><td>R$ 14,24</td><td>846</td><td>0,27%</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Saldo: se o saldo for só a recarga de R$ 500 de 16/11, restam cerca de R$ 148 úteis, que acabam perto de 17/12. Leitura dos anúncios ainda com pouco volume; refazer em 12/12.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Google · campanhas [02] e [03]</div>
+  <h2>Verba foi para onde converte</h2>
+  <div class="charts">
+    <div class="chart wide">
+      <h3>Gasto por dia (R$)</h3>
+      <div class="legend"><span><i style="background:var(--s03)"></i>[03] SP Capital</span><span><i style="background:var(--s02)"></i>[02] Indaiatuba e região</span></div>
+      <div class="scroll"><svg id="c-gads" role="img" aria-label="Gasto diário das campanhas 02 e 03 de 27/11 a 06/12: a 03 sobe de cerca de R$ 13 para R$ 25 a R$ 29 depois de 04/12, a 02 cai de cerca de R$ 35 para R$ 27 a R$ 30"></svg></div>
+    </div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Média por dia</th><th>[02] antes</th><th>[02] depois</th><th>[03] antes</th><th>[03] depois</th></tr></thead>
+      <tbody>
+        <tr><td>Gasto</td><td>R$ 34,53</td><td>R$ 28,52</td><td>R$ 13,33</td><td>R$ 26,66</td></tr>
+        <tr><td>Cliques</td><td>21,0</td><td>18,0</td><td>8,9</td><td>14,5</td></tr>
+        <tr><td>Custo por clique</td><td>R$ 1,64</td><td>R$ 1,58</td><td>R$ 1,50</td><td>R$ 1,84</td></tr>
+        <tr class="hl"><td>Parcela de impressões</td><td>28%</td><td>32%</td><td>29%</td><td>40%</td></tr>
+        <tr><td>Perdida por orçamento</td><td>23%</td><td>17%</td><td>15%</td><td>22%</td></tr>
+        <tr><td>Perdida por classificação</td><td>49%</td><td>51%</td><td>56%</td><td>38%</td></tr>
+        <tr><td>Leads</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Antes = 27/11 a 03/12 (7 dias). Depois = 05 e 06/12 (dias inteiros). O dia 04 fica fora porque a mudança foi no meio dele.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Termos de pesquisa · 05 a 07/12</th><th>Situação</th><th>O que mostra</th></tr></thead>
+      <tbody>
+        <tr><td>Concorrentes negativados em 04/12</td><td><span class="chip ok">Resolvido</span></td><td class="wrapc">2 aparições, nenhum clique. Antes eram dezenas de cliques por semana.</td></tr>
+        <tr><td>Buscas com "casa"</td><td><span class="chip warn">Atenção</span></td><td class="wrapc">8 cliques e R$ 15,85, cerca de 27% do gasto visível, a maior parte na [03]. Revisão marcada para 16/12.</td></tr>
+        <tr><td>Concorrentes novos</td><td><span class="chip warn">Negativar</span></td><td class="wrapc">casa bella, toscana, sapezal, "villagio portofino" (com um g) e mosteiro de itaici. Gasto pequeno.</td></tr>
+        <tr><td>"condomínio fechado indaiatuba" na [02]</td><td><span class="chip bad">Proposta</span></td><td class="wrapc">R$ 315 em 19 dias (16/11–04/12), 194 cliques e nenhum lead. Passar para exata.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Leads e ferramentas</div>
+  <h2>O que ainda impede de medir direito</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Ponto</th><th>Situação</th><th>Detalhe</th></tr></thead>
+      <tbody>
+        <tr><td>Conversões do Google</td><td><span class="chip bad">Zero desde 26/11</span></td><td class="wrapc">11 dias sem lead confirmado, 7 deles antes da mudança. Normal a [03] levar uns 5 dias por lead com R$ 24/dia.</td></tr>
+        <tr><td>Formulário de 05/12</td><td><span class="chip warn">Conferir</span></td><td class="wrapc">O pixel registrou 1 envio por volta das 18h. Não apareceu no Google. Pode ter vindo do remarketing do Meta ou do orgânico.</td></tr>
+        <tr><td>Planilha do Yay</td><td><span class="chip bad">Parada</span></td><td class="wrapc">Último registro em 02/12. As parciais não entram desde 05/10.</td></tr>
+        <tr><td>n8n · origem automática dos leads</td><td><span class="chip bad">Desligado</span></td><td class="wrapc">Falta conectar as credenciais do Yay e do Google Sheets. Sem ele não dá para dizer se o lead veio do Google ou do Meta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Próximos passos</div>
+  <h2>O que precisa ser feito</h2>
+  <div class="todo">
+    <div class="it"><span class="chip bad">Esta semana</span><div class="body"><span class="who">Comercial / Rafael</span><h3>Conferir o formulário de 05/12 e as parciais</h3><p>Abrir o Yay, achar o envio de 05/12 por volta das 18h e as respostas parciais desde 05/10 (quem deixou telefone e não terminou) e passar para o comercial ligar.</p></div></div>
+    <div class="it"><span class="chip bad">Esta semana</span><div class="body"><span class="who">Brito Mídias</span><h3>Ligar o n8n</h3><p>Conectar as credenciais do Yay e do Google Sheets no fluxo [ATV213] e ativar. A planilha passa a mostrar a origem de cada lead e as parciais sozinha.</p></div></div>
+    <div class="it"><span class="chip warn">Até 15/12</span><div class="body"><span class="who">Rafael</span><h3>Decidir a recarga do Meta</h3><p>Restam cerca de R$ 148 úteis, que acabam perto de 17/12. Recarregar R$ 500 (R$ 439 úteis) mantém o remarketing por mais um mês; sem recarga, a campanha para.</p></div></div>
+    <div class="it"><span class="chip warn">Aprovar</span><div class="body"><span class="who">Rafael</span><h3>Próximo ajuste no Google</h3><p>Passar "condomínio fechado indaiatuba" para exata na [02] (R$ 315 sem lead) e negativar os 5 concorrentes novos.</p></div></div>
+    <div class="it"><span class="chip neu">16/12</span><div class="body"><span class="who">Brito Mídias</span><h3>Decidir sobre "casa"</h3><p>Se as buscas com "casa" seguirem sem lead, negativar "casa a venda" e "casas prontas".</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Agenda de leitura</div>
+  <div class="agenda">
+    <div class="day"><span class="d">12/12</span><p>Leitura de 7 dias: 27/11–03/12 contra 05–11/12.</p></div>
+    <div class="day"><span class="d">16/12</span><p>Decisão sobre "casa" no Google.</p></div>
+    <div class="day"><span class="d">~17/12</span><p>Saldo do Meta acaba se não houver recarga.</p></div>
+    <div class="day"><span class="d">19/12</span><p>Leitura de 14 dias e decisão sobre a divisão da verba.</p></div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Indicador</th><th>Hoje</th><th>Saudável</th><th>Alerta</th></tr></thead>
+      <tbody>
+        <tr><td>Google · custo por lead</td><td>sem lead desde 26/11</td><td>até R$ 150</td><td>acima de R$ 250 por 14 dias</td></tr>
+        <tr><td>Google · cliques que viram lead</td><td>0%</td><td>1% ou mais</td><td>abaixo de 0,5%</td></tr>
+        <tr><td>Google [03] · perda por orçamento</td><td>22%</td><td>até 10%</td><td>acima de 20%</td></tr>
+        <tr><td>Meta · frequência em 7 dias</td><td>~4 por semana</td><td>2 a 4</td><td>acima de 6</td></tr>
+        <tr><td>Meta · taxa de clique</td><td>0,6–0,8%</td><td>0,5% ou mais</td><td>abaixo de 0,2%</td></tr>
+        <tr><td>Leads com origem identificada</td><td>depende do n8n</td><td>100%</td><td>abaixo de 80%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fontes: Gerenciador de Anúncios do Meta (conta 674525543465006, campanha [15]) e pixel 914761717879073; Google Ads 478-060-2548 via Stract (campanhas, termos de pesquisa e histórico de alterações); Planilha de Acompanhamento Jardim Hípica.</span>
+    <span>Extraído em 07/12/2026 por volta das 11h. Valores do Meta sem a taxa de 12,15%. Relatório anterior: análise Meta x Google de 04/12.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var days=["27/11","28/11","29/11","30/11","01/12","02/12","03/12","04/12","05/12","06/12","07/12"];
+  var fmtInt=function(v){return v.toLocaleString("pt-BR")};
+  var fmtPct=function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%"};
+  var fmtBRL=function(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
+  function nice(max,ticks){var raw=max/ticks,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p,s=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return s*p}
+  function ns(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function topRounded(x,y,w,h,r){r=Math.min(r,w/2,h);if(h<=0)return "";return "M"+x+","+(y+h)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(y+h)+"Z"}
+  function bars(id,opt){
+    var svg=document.getElementById(id); if(!svg)return;
+    var W=opt.width||520,H=230,ml=46,mr=10,mt=24,mb=30,iw=W-ml-mr,ih=H-mt-mb;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var labels=opt.labels,n=labels.length,max=0;
+    opt.series.forEach(function(s){s.values.forEach(function(v){if(v>max)max=v})});
+    var step=nice(max,4),top=Math.ceil(max/step)*step,y=function(v){return mt+ih-(v/top)*ih};
+    for(var t=0;t<=top+1e-9;t+=step){
+      svg.appendChild(ns("line",{x1:ml,x2:W-mr,y1:y(t),y2:y(t),"class":t===0?"base":"grid"}));
+      var tx=ns("text",{x:ml-8,y:y(t)+4,"text-anchor":"end"});tx.textContent=opt.yFmt(t,true);svg.appendChild(tx);
+    }
+    var band=iw/n,k=opt.series.length,gap=2,bw=Math.min(k===1?22:14,(band*0.72-(k-1)*gap)/k),groupW=k*bw+(k-1)*gap;
+    var wrap=svg.closest(".chart"),tip=document.createElement("div");tip.className="tip";tip.hidden=true;wrap.appendChild(tip);
+    labels.forEach(function(lab,i){
+      var gx=ml+band*i+(band-groupW)/2;
+      opt.series.forEach(function(s,j){
+        var v=s.values[i]; if(v==null)return;
+        var x=gx+j*(bw+gap),yy=y(v),h=mt+ih-yy;
+        var p=ns("path",{d:topRounded(x,yy,bw,h,4),style:"fill:"+s.color+";opacity:"+(opt.partial===i?0.45:1)});
+        svg.appendChild(p);
+      });
+      var lx=ml+band*i+band/2,tl=ns("text",{x:lx,y:H-10,"text-anchor":"middle"});tl.textContent=lab;svg.appendChild(tl);
+      var hit=ns("rect",{x:ml+band*i,y:mt,width:band,height:ih,"class":"hit"});
+      hit.addEventListener("mouseenter",function(){
+        var html="<strong>"+lab+(opt.partial===i?" (parcial)":"")+"</strong>";
+        opt.series.forEach(function(s){if(s.values[i]!=null)html+="<br>"+(k>1?s.name+": ":"")+opt.yFmt(s.values[i])});
+        tip.innerHTML=html;tip.hidden=false;
+        var r=svg.getBoundingClientRect(),wr=wrap.getBoundingClientRect(),sx=r.width/W;
+        tip.style.left=(r.left-wr.left+lx*sx)+"px";tip.style.top=(r.top-wr.top+mt*sx-4)+"px";
+      });
+      hit.addEventListener("mouseleave",function(){tip.hidden=true});
+      svg.appendChild(hit);
+    });
+    if(opt.mark!=null){
+      var mx=ml+band*opt.mark+band/2;
+      svg.appendChild(ns("line",{x1:mx,x2:mx,y1:mt-6,y2:mt+ih,"class":"mark"}));
+      var ml2=ns("text",{x:mx+4,y:mt-10,"class":"marklab"});ml2.textContent="ajuste 04/12";svg.appendChild(ml2);
+    }
+  }
+  bars("c-reach",{labels:days,partial:10,mark:7,yFmt:function(v,axis){return axis&&v>=1000?(v/1000).toLocaleString("pt-BR")+" mil":fmtInt(v)},
+    series:[{name:"Pessoas",color:"var(--s03)",values:[6015,7703,9787,9157,10764,9932,10055,1704,1173,1178,455]}]});
+  bars("c-ctr",{labels:days,partial:10,mark:7,yFmt:function(v,axis){return axis?v.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%":fmtPct(v)},
+    series:[{name:"Taxa de clique",color:"var(--s03)",values:[0.11,0.17,0.065,0.056,0.065,0.13,0.099,0.22,0.62,0.69,0.81]}]});
+  bars("c-gads",{width:640,labels:days.slice(0,10),mark:7,yFmt:function(v,axis){return axis?"R$ "+v:fmtBRL(v)},
+    series:[{name:"[03] SP Capital",color:"var(--s03)",values:[10.25,16.15,15.59,9.45,15.36,13.21,13.29,25.72,24.74,28.58]},
+            {name:"[02] Indaiatuba e região",color:"var(--s02)",values:[32.32,35.41,40.65,29.35,35.01,33.81,35.14,25.41,26.63,30.41]}]});
+})();
+</script>
+</body>
+</html>
