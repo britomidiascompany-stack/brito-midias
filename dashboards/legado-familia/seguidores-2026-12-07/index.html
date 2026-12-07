@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Seguidores da Monique · Leitura de 07/12 — Brito Mídias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Faixa escura da marca no topo; depois blocos claros numa coluna de 1080px: resultado, causa, e o que fazer com data */
+:root{
+  --roxo:#7C3AED; --roxo-dark:#5B21B6; --roxo-light:#A78BFA; --roxo-xlight:#EDE9FE;
+  --accent-text:#5B21B6;
+  --ink:#141018; --cinza:#5B5566; --muted:#8A8396; --linha:#E7E3EE; --bg:#FFFFFF; --bg-soft:#FAF9FC;
+  --gasto:#B9B3C4; --seg:#7C3AED;
+  --bom:#15803D; --bom-bg:#E7F4EC; --ruim:#B42318; --ruim-bg:#FDECEA; --aviso:#9A5B00; --aviso-bg:#FDF3E1;
+  --hero-a:#0A0A0A; --hero-b:#17111F; --hero-c:#3B0F73;
+  --on-hero:#FFFFFF; --on-hero-soft:rgba(255,255,255,.72); --on-hero-line:rgba(255,255,255,.16);
+  --font:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --accent-text:#C4B5FD; --roxo-xlight:#2A1F45;
+    --ink:#F3F0F8; --cinza:#B4ACC2; --muted:#8F879D; --linha:#2E2638; --bg:#0F0C14; --bg-soft:#17121F;
+    --gasto:#4A4256; --seg:#A78BFA;
+    --bom:#4ADE80; --bom-bg:#12291B; --ruim:#F87171; --ruim-bg:#2E1515; --aviso:#FBBF24; --aviso-bg:#2C2210;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:400;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+
+/* Hero */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:46px;color:var(--on-hero);position:relative;overflow:hidden;
+  background:radial-gradient(560px 380px at 92% 0%,rgba(124,58,237,.55),transparent 70%),linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 45%,var(--hero-c) 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--on-hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--on-hero-line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 65%)}
+.hero .wrap{position:relative;display:grid;gap:26px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--on-hero)}
+.logo svg{width:34px;height:34px;flex:none}
+.mark{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1}
+.mark b{font-weight:800;letter-spacing:.02em}
+.mark i{width:1px;height:16px;background:var(--on-hero-soft)}
+.mark span{font-weight:300;letter-spacing:.22em}
+.for{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-hero-soft);border:1px solid var(--on-hero-line);border-radius:100px;padding:7px 14px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo-light)}
+.eyebrow::before{content:"";width:34px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.12;max-width:22ch}
+.hero .lead{color:var(--on-hero-soft);font-weight:300;font-size:16px;max-width:68ch}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hk{border:1px solid var(--on-hero-line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.04);display:grid;gap:2px}
+.hk .lbl{font-size:12px;font-weight:500;color:var(--on-hero-soft)}
+.hk .val{font-size:clamp(26px,3.6vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.hk .sub{font-size:12px;color:var(--on-hero-soft)}
+.hk.good{border-color:rgba(74,222,128,.5);background:rgba(21,128,61,.18)}
+.hk.alert{border-color:rgba(248,113,113,.55);background:rgba(180,35,24,.16)}
+
+/* Seções */
+main{display:grid;gap:60px;padding-block:46px 70px}
+.sec{display:grid;gap:20px}
+.sec-label{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text)}
+.sec-label::before{content:"";width:34px;height:2px;background:var(--roxo)}
+.sec h2{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.sec .intro{color:var(--cinza);max-width:70ch}
+.oneliner{border-left:3px solid var(--roxo);padding:4px 0 4px 20px;font-size:clamp(17px,2.2vw,21px);font-weight:500;line-height:1.5;max-width:64ch}
+.oneliner strong{font-weight:700;color:var(--accent-text)}
+
+/* Antes x depois */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cmp{border:1px solid var(--linha);border-radius:16px;padding:20px;display:grid;gap:14px;background:var(--bg-soft)}
+.cmp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cmp-head h3{font-size:17px;font-weight:700}
+.cmp-head small{display:block;font-size:12px;color:var(--cinza);font-weight:400}
+.chip{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:100px;padding:5px 11px;white-space:nowrap}
+.chip.bom{background:var(--bom-bg);color:var(--bom)}
+.chip.ruim{background:var(--ruim-bg);color:var(--ruim)}
+.chip.aviso{background:var(--aviso-bg);color:var(--aviso)}
+.mini{width:100%;border-collapse:collapse;font-size:13.5px}
+.mini th{font-size:11.5px;font-weight:600;color:var(--cinza);text-align:right;padding:0 0 8px;letter-spacing:.02em}
+.mini th:first-child{text-align:left}
+.mini td{padding:8px 0;border-top:1px solid var(--linha);text-align:right}
+.mini td:first-child{text-align:left;color:var(--cinza)}
+.mini tr.key td{font-weight:700;color:var(--ink)}
+.mini tr.key td:first-child{color:var(--ink)}
+.mini .up{color:var(--bom)} .mini .down{color:var(--ruim)}
+
+/* Tabela diária */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:16px}
+.daily{width:100%;min-width:620px;border-collapse:collapse;font-size:13.5px}
+.daily th{font-size:11.5px;font-weight:600;color:var(--cinza);text-align:right;padding:12px 14px;background:var(--bg-soft);border-bottom:1px solid var(--linha);white-space:nowrap}
+.daily th:first-child,.daily td:first-child{text-align:left}
+.daily th.grp{text-align:center;color:var(--accent-text);letter-spacing:.06em;text-transform:uppercase}
+.daily td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--linha)}
+.daily tr:last-child td{border-bottom:0}
+.daily tr.change td{background:var(--aviso-bg)}
+.daily td.sep,.daily th.sep{border-left:1px solid var(--linha)}
+.daily .b{font-weight:700}
+.daily .bad{color:var(--ruim);font-weight:700}
+.daily .good{color:var(--bom);font-weight:700}
+.note-sm{font-size:12.5px;color:var(--cinza)}
+
+/* Barras de posicionamento */
+.place{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard{border:1px solid var(--linha);border-radius:16px;padding:20px;display:grid;gap:16px}
+.pcard h3{font-size:16px;font-weight:700}
+.pcard h3 small{display:block;font-size:12px;font-weight:400;color:var(--cinza)}
+.prow{display:grid;gap:6px}
+.prow .pl{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
+.prow .pl span:last-child{font-weight:500;color:var(--cinza);font-size:12.5px}
+.bar{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:8px;font-size:12px;color:var(--cinza)}
+.track{height:10px;border-radius:100px;background:var(--bg-soft);border:1px solid var(--linha);overflow:hidden}
+.fill{height:100%;border-radius:100px}
+.fill.g{background:var(--gasto)} .fill.s{background:var(--seg)}
+.bar b{font-weight:600;color:var(--ink);text-align:right}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--cinza)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Formato */
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fcard{border:1px solid var(--linha);border-radius:16px;padding:20px;display:grid;gap:12px;background:var(--bg-soft)}
+.fcard h3{font-size:16px;font-weight:700}
+.fcard p{font-size:13.5px;color:var(--cinza)}
+.fvals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fv{background:var(--bg);border:1px solid var(--linha);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.fv small{font-size:12px;color:var(--cinza)}
+.fv b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fv span{font-size:12px;color:var(--cinza)}
+.fv.bad b{color:var(--ruim)} .fv.good b{color:var(--bom)}
+
+/* Criativos */
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alist li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:10px 14px;border:1px solid var(--linha);border-radius:12px;font-size:13.5px}
+.alist li .nm{font-weight:600;min-width:0}
+.alist li .nm small{display:block;font-weight:400;color:var(--cinza);font-size:12px}
+.alist li .r{text-align:right;color:var(--cinza);font-size:12.5px;white-space:nowrap}
+.alist li .r b{display:block;color:var(--ink);font-size:14px}
+
+/* Plano */
+.plan{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.plan li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:1px solid var(--linha);border-radius:16px;padding:20px;background:var(--bg-soft)}
+.when{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:100px;padding:7px 12px;white-space:nowrap;text-align:center;min-width:104px}
+.when.hoje{background:linear-gradient(90deg,var(--roxo),var(--roxo-dark));color:#fff}
+.when.esperar{background:var(--aviso-bg);color:var(--aviso)}
+.when.manter{background:var(--bg);color:var(--cinza);border:1px solid var(--linha)}
+.plan h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.plan p{font-size:14px;color:var(--cinza)}
+.plan p+p{margin-top:6px}
+.plan p strong{color:var(--ink);font-weight:600}
+
+footer{background:var(--hero-b);color:var(--on-hero-soft);padding-block:26px;font-size:12.5px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .logo svg{width:26px;height:26px}
+
+@media (max-width:860px){
+  .hero-kpis,.compare,.place,.fmt,.ads{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .plan li{grid-template-columns:1fr}
+  .when{justify-self:start}
+  .fvals{grid-template-columns:1fr}
+  .alist li{grid-template-columns:1fr auto}
+  .alist li .r.v2{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .4s ease}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L50 33M90 27L65 59M90 73L65 59M50 96L65 59M50 96L35 59M10 73L35 59M10 27L35 59M10 27L50 33"/></g></svg>
+        <span class="mark"><b>BM</b><i></i><span>MÍDIAS</span></span>
+      </div>
+      <span class="for">Legado &amp; Família · uso interno</span>
+    </div>
+    <div class="eyebrow">Seguidores @monique.s.pereira · 07/12/2026 · leitura inicial</div>
+    <h1>A [03] caiu pela metade. A [01] dobrou de custo.</h1>
+    <p class="lead">O que mudou depois dos ajustes de 04/12, às 12h23: regra de valor tirada da [03], POST014 pausado e idade travada em 35 a 65 nas duas campanhas. Comparamos 01 a 03/12 (antes) com 05 a 07/12 (depois). O dia 07/12 ainda está parcial.</p>
+    <div class="hero-kpis">
+      <div class="hk good">
+        <div class="lbl">[03] depois dos ajustes</div>
+        <div class="val num">R$ 4,94</div>
+        <div class="sub">14 seguidores com R$ 69 · antes R$ 10,05</div>
+      </div>
+      <div class="hk alert">
+        <div class="lbl">[01] depois dos ajustes</div>
+        <div class="val num">R$ 14,37</div>
+        <div class="sub">4 seguidores com R$ 57 · antes R$ 7,16</div>
+      </div>
+      <div class="hk alert">
+        <div class="lbl">Stories · anúncios feitos a partir do post</div>
+        <div class="val num">R$ 20,36</div>
+        <div class="sub">por seguidor, de 25/11 a 07/12 · 10 seguidores com R$ 204</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" id="resumo">
+    <div class="sec-label">Resumo</div>
+    <p class="oneliner">A [03] melhorou porque <strong>o Reels voltou a receber verba</strong> depois que a regra de valor saiu. O que trava as duas agora é o <strong>Stories</strong>: ele leva quase toda a verba e quase não traz seguidor.</p>
+    <p class="intro">O R$ 7,08 que aparece na [03] no Gerenciador é a média de 01 a 07/12 e mistura os dias antes dos ajustes. Só depois deles, o seguidor está saindo a R$ 4,94.</p>
+  </section>
+
+  <section class="sec" id="antes-depois">
+    <div class="sec-label">Antes e depois de 04/12</div>
+    <h2>A visita ficou mais cara e o seguidor ficou mais barato na [03]</h2>
+    <div class="compare">
+      <div class="cmp">
+        <div class="cmp-head"><h3>[03] Monique · série holding<small>01 a 03/12 x 05 a 07/12</small></h3><span class="chip bom">Melhorou</span></div>
+        <table class="mini num">
+          <thead><tr><th></th><th>Antes</th><th>Depois</th></tr></thead>
+          <tbody>
+            <tr><td>Investido</td><td>R$ 70,34</td><td>R$ 69,12</td></tr>
+            <tr><td>CPM</td><td>R$ 11,57</td><td>R$ 32,22</td></tr>
+            <tr><td>Custo por visita</td><td>R$ 0,16</td><td>R$ 0,43</td></tr>
+            <tr><td>Visitas que viram seguidor</td><td>1,6%</td><td class="up">8,8%</td></tr>
+            <tr><td>Seguidores</td><td>7</td><td class="up">14</td></tr>
+            <tr class="key"><td>Custo por seguidor</td><td>R$ 10,05</td><td class="up">R$ 4,94</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmp">
+        <div class="cmp-head"><h3>[01] Monique · campanha principal<small>01 a 03/12 x 05 a 07/12</small></h3><span class="chip ruim">Piorou</span></div>
+        <table class="mini num">
+          <thead><tr><th></th><th>Antes</th><th>Depois</th></tr></thead>
+          <tbody>
+            <tr><td>Investido</td><td>R$ 78,75</td><td>R$ 57,48</td></tr>
+            <tr><td>CPM</td><td>R$ 12,96</td><td>R$ 14,80</td></tr>
+            <tr><td>Custo por visita</td><td>R$ 0,24</td><td>R$ 0,29</td></tr>
+            <tr><td>Visitas que viram seguidor</td><td>3,3%</td><td class="down">2,0%</td></tr>
+            <tr><td>Seguidores</td><td>11</td><td class="down">4</td></tr>
+            <tr class="key"><td>Custo por seguidor</td><td>R$ 7,16</td><td class="down">R$ 14,37</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dia-a-dia">
+    <div class="sec-label">Dia a dia</div>
+    <h2>Seguidores e custo por dia</h2>
+    <div class="tbl-wrap">
+      <table class="daily num">
+        <thead>
+          <tr><th></th><th class="grp" colspan="3">[03]</th><th class="grp sep" colspan="3">[01]</th></tr>
+          <tr><th>Dia</th><th>Investido</th><th>Seguidores</th><th>R$ por seguidor</th><th class="sep">Investido</th><th>Seguidores</th><th>R$ por seguidor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01/12</td><td>R$ 22,14</td><td>0</td><td class="bad">sem seguidor</td><td class="sep">R$ 34,14</td><td>2</td><td>R$ 17,07</td></tr>
+          <tr><td>02/12</td><td>R$ 26,92</td><td>3</td><td>R$ 8,97</td><td class="sep">R$ 21,50</td><td>3</td><td>R$ 7,17</td></tr>
+          <tr><td>03/12</td><td>R$ 21,28</td><td>4</td><td>R$ 5,32</td><td class="sep">R$ 23,11</td><td>6</td><td>R$ 3,85</td></tr>
+          <tr class="change"><td>04/12 · ajustes 12h23</td><td>R$ 9,21</td><td>0</td><td>em revisão</td><td class="sep">R$ 16,01</td><td>3</td><td>R$ 5,34</td></tr>
+          <tr><td>05/12</td><td>R$ 32,40</td><td>6</td><td class="good">R$ 5,40</td><td class="sep">R$ 19,68</td><td>3</td><td>R$ 6,56</td></tr>
+          <tr><td>06/12</td><td>R$ 30,55</td><td>5</td><td class="good">R$ 6,11</td><td class="sep">R$ 30,36</td><td>1</td><td class="bad">R$ 30,36</td></tr>
+          <tr><td>07/12 · parcial</td><td>R$ 6,17</td><td>3</td><td class="good">R$ 2,06</td><td class="sep">R$ 7,44</td><td>0</td><td class="bad">sem seguidor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-sm">No dia 04/12 a [03] passou pela revisão do Meta depois dos ajustes e entregou pouco.</p>
+  </section>
+
+  <section class="sec" id="posicionamentos">
+    <div class="sec-label">Onde vêm os seguidores</div>
+    <h2>Stories leva quase toda a verba e quase não traz seguidor</h2>
+    <div class="legend"><span><i style="background:var(--gasto)"></i>Parte do investimento</span><span><i style="background:var(--seg)"></i>Parte dos seguidores</span></div>
+    <div class="place">
+      <div class="pcard">
+        <h3>[03] depois dos ajustes<small>05 a 07/12 · R$ 69,11 · 14 seguidores</small></h3>
+        <div class="prow">
+          <div class="pl"><span>Stories</span><span>R$ 60,49 · 143 visitas · 0 seguidores</span></div>
+          <div class="bar"><span>Investido</span><div class="track"><div class="fill g" style="width:87.5%"></div></div><b>88%</b></div>
+          <div class="bar"><span>Seguidores</span><div class="track"><div class="fill s" style="width:0%"></div></div><b>0%</b></div>
+        </div>
+        <div class="prow">
+          <div class="pl"><span>Reels</span><span>R$ 5,69 · 10 visitas · 11 seguidores</span></div>
+          <div class="bar"><span>Investido</span><div class="track"><div class="fill g" style="width:8.2%"></div></div><b>8%</b></div>
+          <div class="bar"><span>Seguidores</span><div class="track"><div class="fill s" style="width:78.6%"></div></div><b>79%</b></div>
+        </div>
+        <div class="prow">
+          <div class="pl"><span>Feed</span><span>R$ 2,93 · 7 visitas · 3 seguidores</span></div>
+          <div class="bar"><span>Investido</span><div class="track"><div class="fill g" style="width:4.2%"></div></div><b>4%</b></div>
+          <div class="bar"><span>Seguidores</span><div class="track"><div class="fill s" style="width:21.4%"></div></div><b>21%</b></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <h3>[01] depois dos ajustes<small>05 a 07/12 · R$ 57,47 · 4 seguidores</small></h3>
+        <div class="prow">
+          <div class="pl"><span>Stories</span><span>R$ 53,15 · 175 visitas · 2 seguidores</span></div>
+          <div class="bar"><span>Investido</span><div class="track"><div class="fill g" style="width:92.5%"></div></div><b>92%</b></div>
+          <div class="bar"><span>Seguidores</span><div class="track"><div class="fill s" style="width:50%"></div></div><b>50%</b></div>
+        </div>
+        <div class="prow">
+          <div class="pl"><span>Reels</span><span>R$ 3,62 · 17 visitas · 2 seguidores</span></div>
+          <div class="bar"><span>Investido</span><div class="track"><div class="fill g" style="width:6.3%"></div></div><b>6%</b></div>
+          <div class="bar"><span>Seguidores</span><div class="track"><div class="fill s" style="width:50%"></div></div><b>50%</b></div>
+        </div>
+        <div class="prow">
+          <div class="pl"><span>Feed</span><span>R$ 0,70 · 4 visitas · 0 seguidores</span></div>
+          <div class="bar"><span>Investido</span><div class="track"><div class="fill g" style="width:1.2%"></div></div><b>1%</b></div>
+          <div class="bar"><span>Seguidores</span><div class="track"><div class="fill s" style="width:0%"></div></div><b>0%</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="intro">O Meta otimiza para visita ao perfil, e no Stories a visita sai mais barata (R$ 0,42 contra R$ 0,57 no Reels, na [03]). Por isso ele continua mandando a verba para lá, mesmo sem seguidor.</p>
+  </section>
+
+  <section class="sec" id="formato">
+    <div class="sec-label">O formato do anúncio pesa</div>
+    <h2>Anúncio feito a partir do post não converte no Stories</h2>
+    <p class="intro">Somando as duas campanhas de 25/11 a 07/12. O vídeo carregado do POST007 converte bem nos três posicionamentos; os anúncios feitos a partir do post só convertem no Reels e no Feed.</p>
+    <div class="fmt">
+      <div class="fcard">
+        <h3>A partir do post<small style="display:block;font-size:12px;font-weight:400;color:var(--cinza)">POST011 a POST016 e POST005 | POST IG</small></h3>
+        <div class="fvals num">
+          <div class="fv bad"><small>Stories</small><b>R$ 20,36</b><span>R$ 203,59 · 836 visitas · 10 seguidores</span></div>
+          <div class="fv good"><small>Reels + Feed</small><b>R$ 2,35</b><span>R$ 63,32 · 27 seguidores</span></div>
+        </div>
+      </div>
+      <div class="fcard">
+        <h3>Vídeo carregado<small style="display:block;font-size:12px;font-weight:400;color:var(--cinza)">POST007 original, o campeão</small></h3>
+        <div class="fvals num">
+          <div class="fv good"><small>Stories</small><b>R$ 2,00</b><span>R$ 36,06 · 40 visitas · 18 seguidores</span></div>
+          <div class="fv good"><small>Reels + Feed</small><b>R$ 2,18</b><span>R$ 128,72 · 76 visitas · 59 seguidores</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="criativos">
+    <div class="sec-label">Criativos depois dos ajustes</div>
+    <h2>Um anúncio leva a verba de cada campanha</h2>
+    <div class="ads">
+      <div class="pcard">
+        <h3>[03]<small>05 a 07/12</small></h3>
+        <ul class="alist num">
+          <li><span class="nm">POST013 · holding parte 3<small>"Uma holding pode fazer muito..."</small></span><span class="r v2">R$ 66,93</span><span class="r"><b>10 seg.</b>97% da verba</span></li>
+          <li><span class="nm">POST012 · holding parte 2<small>"Ter uma holding não é apenas..."</small></span><span class="r v2">R$ 1,52</span><span class="r"><b>4 seg.</b>2% da verba</span></li>
+          <li><span class="nm">POST011 · holding parte 1<small>"Você sabe por que tantas famílias..."</small></span><span class="r v2">R$ 0,67</span><span class="r"><b>0 seg.</b>1% da verba</span></li>
+          <li><span class="nm">POST014 · Heineken<small>Pausado desde 04/12</small></span><span class="r v2">—</span><span class="r"><b>pausado</b>&nbsp;</span></li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>[01]<small>05 a 07/12</small></h3>
+        <ul class="alist num">
+          <li><span class="nm">POST015 · Nintendo (a partir do post)<small>"Sucessão também é saber mudar..."</small></span><span class="r v2">R$ 56,22</span><span class="r"><b>3 seg.</b>98% da verba</span></li>
+          <li><span class="nm">POST016 · Copropriedade (a partir do post)<small>"A copropriedade pode parecer justa..."</small></span><span class="r v2">R$ 1,26</span><span class="r"><b>1 seg.</b>2% da verba</span></li>
+          <li><span class="nm">POST007 · original<small>R$ 2,14 por seguidor de 25/11 a 07/12</small></span><span class="r v2">R$ 0,00</span><span class="r"><b>sem verba</b>desde 04/12</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="intro">A série holding ainda não foi testada de verdade: o POST011 e o POST012 receberam R$ 2,19 juntos. Na [01], o POST007, que é o campeão, fica sem verba porque a visita dele é mais cara, mesmo sendo a que mais vira seguidor.</p>
+  </section>
+
+  <section class="sec" id="o-que-fazer">
+    <div class="sec-label">O que fazer</div>
+    <h2>Mexer na [01] hoje e usar como teste para a [03]</h2>
+    <ol class="plan">
+      <li>
+        <span class="when hoje">Hoje</span>
+        <div>
+          <h3>[01]: tirar o Stories dos posicionamentos</h3>
+          <p>Fica Feed, Reels, Explorar e Feed do perfil. A [01] dobrou de custo e 92% da verba foi para o Stories. O POST007 converte igual no Feed e no Reels, então não perde nada.</p>
+          <p>Se em 2 dias o POST015 continuar puxando a verba sem trazer seguidor, <strong>pausar o POST015</strong>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when esperar">Até 09–10/12</span>
+        <div>
+          <h3>[03]: não mexer agora</h3>
+          <p>Ela está melhorando e acabou de sair da revisão de 04/12; qualquer edição reinicia o aprendizado. Se a [01] sem Stories melhorar em 2 a 3 dias, <strong>aplicar o mesmo na [03]</strong>.</p>
+          <p>Custo de esperar: cerca de <strong>R$ 25 por dia</strong> vão para o Stories da [03] sem trazer seguidor.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when manter">Manter</span>
+        <div>
+          <h3>POST014 pausado</h3>
+          <p>Para a série holding receber verba. Reavaliar junto com a [03], em 09–10/12.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L50 33M90 27L65 59M90 73L65 59M50 96L65 59M50 96L35 59M10 73L35 59M10 27L35 59M10 27L50 33"/></g></svg>
+      <span class="mark"><b>BM</b><i></i><span>MÍDIAS</span></span>
+    </div>
+    <span>Dados do Meta Ads · conta Legado Oficial · 01 a 07/12/2026 (07/12 parcial) · formato do anúncio de 25/11 a 07/12</span>
+  </div>
+</footer>
+
+</body>
+</html>
