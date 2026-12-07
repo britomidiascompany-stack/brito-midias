@@ -72,6 +72,9 @@
     border-radius:100px;display:inline-block;border:1px solid var(--roxo-light);color:var(--roxo-dark)}
   .status-pill.solid{background:linear-gradient(90deg,var(--roxo),var(--roxo-dark));color:#fff;border-color:transparent}
   .ccard .entrar{margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo);font-weight:600}
+  .ccard .pill-inativo{border-color:var(--linha);color:var(--cinza)}
+  .grid:not(.so-inativos) .ccard.inativo{opacity:.5;filter:grayscale(1)}
+  .grid:not(.so-inativos) .ccard.inativo:hover{opacity:.9}
 
   .empty{text-align:center;padding:60px 20px;color:var(--cinza);font-size:14px}
 
@@ -523,7 +526,7 @@ const CLIENTES = [
   {
     id: "cevepe",
     nome: "CEVEPE",
-    status: "ativo",
+    status: "inativo",
     categorias: ["Negócios Locais"],
     skills: ["cevepe-trello-postagens"],
     funil: "Postagens Instagram (publicação automática via Trello)",
@@ -1180,7 +1183,7 @@ const CLIENTES = [
   {
     id: "brain-coffee",
     nome: "Brain Coffee Gourmet",
-    status: "ativo",
+    status: "inativo",
     categorias: ["Negócios Locais"],
     skills: [],
     funil: "",
@@ -1259,7 +1262,7 @@ const CLIENTES = [
   },
   {
     id: "armigh",
-    nome: "Armigh Empreendimentos",
+    nome: "Jardim Hípica",
     status: "ativo",
     categorias: ["Negócios Locais"],
     skills: [],
@@ -1615,7 +1618,7 @@ const CLIENTES = [
   {
     id: "jean-alessandro",
     nome: "Jean Alessandro",
-    status: "ativo",
+    status: "inativo",
     categorias: ["Infoprodutos"],
     skills: [],
     funil: "Captação de leads — Psicologia e Neurociência (avaliação/diagnóstico)",
@@ -1679,10 +1682,10 @@ function fieldValue(v){
 
 function cardHtml(c){
   return `
-  <button class="ccard" data-blob="${esc((c.nome+' '+c.skills.join(' ')+' '+c.contas.map(a=>a.label+a.id).join(' ')+' '+c.funil).toLowerCase())}" onclick="openClient('${c.id}')">
+  <button class="ccard${c.status === 'inativo' ? ' inativo' : ''}" data-blob="${esc((c.nome+' '+c.skills.join(' ')+' '+c.contas.map(a=>a.label+a.id).join(' ')+' '+c.funil).toLowerCase())}" onclick="openClient('${c.id}')">
     <div class="avatar">${esc(initials(c.nome))}</div>
     <h2>${esc(c.nome)}</h2>
-    <div class="tags" style="margin-bottom:2px">${(c.categorias||[]).map(cat => `<span class="status-pill">${esc(cat)}</span>`).join('')}</div>
+    <div class="tags" style="margin-bottom:2px">${(c.categorias||[]).map(cat => `<span class="status-pill">${esc(cat)}</span>`).join('')}${c.status === 'inativo' ? '<span class="status-pill pill-inativo">Inativo</span>' : ''}</div>
     <div class="entrar">Entrar no sistema →</div>
   </button>`;
 }
@@ -1949,7 +1952,8 @@ function renderGrid(){
     const blob = (c.nome+' '+c.skills.join(' ')+' '+c.contas.map(a=>a.label+a.id).join(' ')+' '+c.funil).toLowerCase();
     const matchQuery = !query || blob.includes(query);
     return matchNav && matchQuery;
-  });
+  }).sort((a, b) => (a.status === 'inativo') - (b.status === 'inativo'));
+  gridEl.classList.toggle('so-inativos', activeNav === 'inativos');
   gridEl.innerHTML = filtered.map(cardHtml).join('');
   emptyEl.style.display = filtered.length ? 'none' : 'block';
   countEl.textContent = `${filtered.length} cliente(s)`;
