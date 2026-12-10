@@ -115,6 +115,12 @@ footer .wrap{padding-block:22px;font-size:13px;color:var(--cinza);display:grid;g
   .finding{grid-template-columns:1fr}
   .item{grid-template-columns:1fr;gap:6px}
 }
+/* Link dos criativos */
+a.peca{color:var(--roxo-forte);text-decoration:underline;text-decoration-color:var(--roxo-claro);text-decoration-thickness:1px;text-underline-offset:3px}
+a.peca:hover{text-decoration-thickness:2px}
+a.peca:focus-visible{outline:2px solid var(--roxo);outline-offset:2px;border-radius:3px}
+td a.peca::after,.nm a.peca::after{content:"\00a0\2197";content:"\00a0\2197" / "";font-size:.85em}
+.lead a.peca{color:inherit}
 </style>
 </head>
 <body>
@@ -213,14 +219,14 @@ footer .wrap{padding-block:22px;font-size:13px;color:var(--cinza);display:grid;g
     <table>
       <thead><tr><th>Anúncio (vídeo)</th><th>Investimento</th><th>% da verba</th><th>Alcance</th><th>Cliques no link</th><th>Visitas à página</th><th>Custo por visita</th><th>Vídeo até 15s+</th></tr></thead>
       <tbody>
-        <tr class="hl"><td>ADV42 · Quase metade</td><td>R$ 126,76</td><td>50%</td><td>66.309</td><td>28</td><td>16</td><td>R$ 7,92</td><td>672</td></tr>
-        <tr><td>ADV45 · Lago particular</td><td>R$ 66,22</td><td>26%</td><td>38.436</td><td>17</td><td>4</td><td>R$ 16,55</td><td>323</td></tr>
-        <tr><td>ADV51 · Você quer que seus filhos</td><td>R$ 36,29</td><td>14%</td><td>23.049</td><td>7</td><td>2</td><td>R$ 18,14</td><td>186</td></tr>
-        <tr><td>ADV47 · 8 km de Viracopos</td><td>R$ 21,97</td><td>9%</td><td>12.881</td><td>4</td><td>3</td><td>R$ 7,32</td><td>140</td></tr>
+        <tr class="hl"><td><a class="peca" href="https://drive.google.com/file/d/1FdnWUMq2l9YxcRACn_tCwhGuleGtMJz3/view" target="_blank" rel="noopener">ADV42 · Quase metade</a></td><td>R$ 126,76</td><td>50%</td><td>66.309</td><td>28</td><td>16</td><td>R$ 7,92</td><td>672</td></tr>
+        <tr><td><a class="peca" href="https://drive.google.com/file/d/1WyoIqakQwN0HOtukaxfMEP_dUHTm7__Z/view" target="_blank" rel="noopener">ADV45 · Lago particular</a></td><td>R$ 66,22</td><td>26%</td><td>38.436</td><td>17</td><td>4</td><td>R$ 16,55</td><td>323</td></tr>
+        <tr><td><a class="peca" href="https://drive.google.com/file/d/18rIuPfyMrdFaml1c6-XsF7ohvpZmhOkp/view" target="_blank" rel="noopener">ADV51 · Você quer que seus filhos</a></td><td>R$ 36,29</td><td>14%</td><td>23.049</td><td>7</td><td>2</td><td>R$ 18,14</td><td>186</td></tr>
+        <tr><td><a class="peca" href="https://drive.google.com/file/d/1bIyfrfUZvR9mSkiU4Rhp89-1h4SxCgVt/view" target="_blank" rel="noopener">ADV47 · 8 km de Viracopos</a></td><td>R$ 21,97</td><td>9%</td><td>12.881</td><td>4</td><td>3</td><td>R$ 7,32</td><td>140</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="foot">"Quase metade" (45% vendidos) e "8 km de Viracopos" são os ângulos que mais levam ao site. Com público frio essa leitura vale pouco; refazer depois de corrigir o público.</p>
+  <p class="foot"><span class="nota-link">Clique no nome para abrir o vídeo no Drive, com uma conta que tenha acesso à pasta. </span><a class="peca" href="https://drive.google.com/file/d/1FdnWUMq2l9YxcRACn_tCwhGuleGtMJz3/view" target="_blank" rel="noopener">"Quase metade"</a> (45% vendidos) e <a class="peca" href="https://drive.google.com/file/d/1bIyfrfUZvR9mSkiU4Rhp89-1h4SxCgVt/view" target="_blank" rel="noopener">"8 km de Viracopos"</a> são os ângulos que mais levam ao site. Com público frio essa leitura vale pouco; refazer depois de corrigir o público.</p>
 </section>
 
 <section>
