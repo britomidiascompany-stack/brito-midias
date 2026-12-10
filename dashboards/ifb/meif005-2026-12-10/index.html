@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>IFB MEIF005 | Brito Mídias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap">
+<style>
+/* Layout: hero escuro Brito Mídias + coluna única (máx. 1000px); KPIs, gráficos e tabelas com rolagem própria */
+:root{
+ --roxo:#7C3AED; --roxo-forte:#5B21B6; --roxo-suave:#EDE9FE; --roxo-claro:#A78BFA;
+ --ink:#141018; --cinza:#5B5566; --linha:#E7E3EE; --bg:#FFFFFF; --bg-soft:#FAF9FC;
+ --ok:#0F7B4B; --ok-bg:#E7F6EE; --warn:#9A5B06; --warn-bg:#FDF3E1; --bad:#B42318; --bad-bg:#FDECEA;
+ --s5:#7C3AED; --s4:#f47230; --s-neutro:#B9B1C6; --z-ok:#3FA877; --z-warn:#E0A23A; --z-bad:#D0574C; --grid:#ECE8F2;
+ --hero-a:#0A0A0A; --hero-b:#17111F; --hero-c:#3B0F73; --hero-sub:rgba(255,255,255,.74);
+ --f:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --roxo:#A78BFA; --roxo-forte:#C4B5FD; --roxo-suave:#251A3D; --roxo-claro:#A78BFA;
+ --ink:#F2EEF8; --cinza:#A9A1B8; --linha:#2C2438; --bg:#0F0C14; --bg-soft:#17121F;
+ --ok:#5BD69A; --ok-bg:#0F2A1D; --warn:#F5B547; --warn-bg:#2E2210; --bad:#F7867B; --bad-bg:#2E1513;
+ --s5:#9887ef; --s4:#e76624; --s-neutro:#5A5168; --z-ok:#3C9C6E; --z-warn:#C98F2E; --z-bad:#C2544A; --grid:#241D2E;
+ color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --roxo:#A78BFA; --roxo-forte:#C4B5FD; --roxo-suave:#251A3D; --roxo-claro:#A78BFA;
+ --ink:#F2EEF8; --cinza:#A9A1B8; --linha:#2C2438; --bg:#0F0C14; --bg-soft:#17121F;
+ --ok:#5BD69A; --ok-bg:#0F2A1D; --warn:#F5B547; --warn-bg:#2E2210; --bad:#F7867B; --bad-bg:#2E1513;
+ --s5:#9887ef; --s4:#e76624; --s-neutro:#5A5168; --z-ok:#3C9C6E; --z-warn:#C98F2E; --z-bad:#C2544A; --grid:#241D2E;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding-top:env(safe-area-inset-top,0px);
+ background:radial-gradient(60% 80% at 100% 0%,rgba(124,58,237,.55),transparent 60%),linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 45%,var(--hero-c) 100%)}
+.hero::before{content:"";position:absolute;inset:0;
+ background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+ background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%)}
+.hero .wrap{position:relative;padding-block:36px 40px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-weight:800}.brand .bar{width:1px;height:16px;background:rgba(255,255,255,.5)}
+.brand .m{font-weight:300;letter-spacing:.22em}
+.hero h1{font-weight:800;letter-spacing:-.02em;line-height:1.15;font-size:clamp(25px,4.4vw,40px);margin:0;text-wrap:balance;max-width:26ch}
+.hero p{margin:0;color:var(--hero-sub);font-weight:300;max-width:68ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid rgba(167,139,250,.6);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero .eyebrow{color:var(--roxo-claro)}
+/* SEÇÕES */
+main .wrap{display:grid;gap:52px;padding-block:40px 60px}
+section{display:grid;gap:16px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo)}
+.eyebrow::before{content:"";width:34px;height:2px;background:currentColor;flex:none}
+h2{font-weight:800;letter-spacing:-.02em;font-size:clamp(21px,3vw,28px);line-height:1.2;margin:0;text-wrap:balance}
+h3{font-weight:700;font-size:16px;margin:0}
+p{margin:0;max-width:76ch}
+.muted{color:var(--cinza)} .small{font-size:13px}
+strong{font-weight:600}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.kpi{padding:16px 18px;display:grid;gap:4px;align-content:start;border-left:1px solid var(--linha);min-width:0}
+.kpi:first-child{border-left:0}
+.kpi .lab{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.kpi .ba{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.kpi .from{color:var(--cinza);font-size:15px;text-decoration:line-through;text-decoration-thickness:1px}
+.kpi .to{font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;line-height:1.15}
+.kpi .det{font-size:13px;color:var(--cinza)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.neu{background:var(--bg-soft);color:var(--cinza);border:1px solid var(--linha)}
+.verdict{border-left:3px solid var(--roxo);padding:2px 0 2px 16px;font-weight:600;font-size:17px;line-height:1.5;max-width:74ch}
+/* TABELAS */
+.tbl{overflow-x:auto;border:1px solid var(--linha);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-top:1px solid var(--linha);white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;background:var(--bg-soft);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza)}
+td.wrapc{white-space:normal;text-align:left;min-width:240px}
+tr.hl td{background:var(--roxo-suave);font-weight:600}
+.foot{font-size:13px;color:var(--cinza);max-width:86ch}
+/* GRÁFICOS */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart{border:1px solid var(--linha);border-radius:12px;padding:14px 14px 8px;display:grid;gap:6px;min-width:0;position:relative}
+.chart h3{font-size:14px}
+.chart .sub{font-size:12px;color:var(--cinza)}
+.chart .scroll{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:420px;height:auto}
+.chart svg text{fill:var(--cinza);font-family:var(--f);font-size:11px}
+.chart svg .grid{stroke:var(--grid);stroke-width:1}
+.chart svg .base{stroke:var(--linha);stroke-width:1}
+.chart svg .mark{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.chart svg .marklab{fill:var(--ink);font-weight:600}
+.chart svg .hit{fill:transparent;cursor:default}
+.chart svg .hit:hover{fill:var(--roxo-suave);opacity:.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--cinza)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);font-variant-numeric:tabular-nums;z-index:2}
+.wide{grid-column:1 / -1}
+/* AÇÕES */
+.todo{display:grid;gap:0;border-top:1px solid var(--linha)}
+.todo .it{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.todo .it .body{display:grid;gap:3px;min-width:0}
+.todo .it .body p{color:var(--cinza);font-size:14px}
+.todo .who{font-size:12px;font-weight:600;color:var(--roxo);letter-spacing:.04em;text-transform:uppercase}
+.agenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.day{border:1px solid var(--linha);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;background:var(--bg-soft);min-width:0}
+.day .d{font-weight:800;font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.day p{font-size:13px;color:var(--cinza)}
+footer{border-top:1px solid var(--linha);background:var(--bg-soft)}
+footer .wrap{padding-block:20px;font-size:12px;color:var(--cinza);display:grid;gap:6px}
+@media (max-width:780px){
+ .kpis{grid-template-columns:1fr 1fr}
+ .kpi:nth-child(3){border-left:0}
+ .kpi:nth-child(n+3){border-top:1px solid var(--linha)}
+ .charts{grid-template-columns:1fr}
+ .agenda{grid-template-columns:1fr 1fr}
+ .todo .it{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* MEIF005 */
+th.wl,td:has(>.chip){text-align:left}
+.kpi .to{font-variant-numeric:normal}
+h3.sep{margin-top:20px;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.chart svg.peq{min-width:260px}
+.chart svg .val{fill:var(--ink);font-weight:600;font-size:12px}
+.chart svg .hit:focus-visible{outline:2px solid var(--roxo);outline-offset:-2px}
+.regua{display:grid;gap:6px;padding-top:4px}
+.regua .marks{position:relative;height:42px}
+.regua .mk{position:absolute;bottom:4px;transform:translateX(-50%);font-size:13px;line-height:1.3;text-align:center;white-space:nowrap;padding-bottom:8px}
+.regua .mk b{display:block;font-weight:700}
+.regua .mk::after{content:"";position:absolute;left:50%;bottom:-2px;margin-left:-5px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+.regua .faixas{display:flex;gap:2px}
+.regua .f{height:12px;display:block;border-radius:3px}
+.regua .f:first-child{border-radius:100px 3px 3px 100px}.regua .f:last-child{border-radius:3px 100px 100px 3px}
+.f.ok{background:var(--z-ok)}.f.warn{background:var(--z-warn)}.f.bad{background:var(--z-bad)}
+.regua .cortes{position:relative;height:18px;font-size:12px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.regua .cortes span{position:absolute;transform:translateX(-50%)}.regua .cortes span:first-child{transform:none}
+.regras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.regras>div{display:grid;gap:6px;justify-items:start;align-content:start}
+.regras p{font-size:14px;color:var(--cinza)}
+.hb{display:grid;gap:8px;padding:6px 0 10px}
+.hb .l{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.hb .n{color:var(--cinza)}.hb .me .n{color:var(--ink);font-weight:700}
+.hb .b{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .b i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--s-neutro)}
+.hb .me .b i{background:var(--s5)}.hb .me .b span{font-weight:700}
+details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--roxo-forte);padding:4px 0}
+details .tbl{margin-top:8px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:100px;padding:3px;gap:2px;background:var(--bg-soft);max-width:100%}
+.seg button,.mais{font:600 12px/1.2 var(--f);color:var(--cinza);background:none;border:0;border-radius:100px;padding:8px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:linear-gradient(90deg,#7C3AED,#5B21B6);color:#fff}
+.seg button:focus-visible,.mais:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.ord{font-size:13px;color:var(--cinza);display:inline-flex;gap:8px;align-items:center}
+.ord select{font:600 13px var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--linha);border-radius:100px;padding:7px 12px}
+.res{font-size:14px;font-weight:600}
+.mais{border:1px solid var(--roxo-claro);color:var(--roxo-forte);justify-self:start;padding:9px 18px}
+#t-cri{min-width:800px}
+#t-cri th{white-space:normal;vertical-align:bottom}
+#t-cri td:first-child{white-space:normal;min-width:210px}
+#t-cri td:first-child b{font-weight:700}
+#t-cri .pc{text-align:left;min-width:120px}
+.pb{display:flex;align-items:center;gap:8px}.pb i{height:8px;border-radius:0 4px 4px 0;background:var(--s5);display:block;min-width:1px}
+.day .d{font-size:16px}
+.todo .it>.chip{align-self:start;justify-self:start}
+@media (max-width:780px){
+ .regras{grid-template-columns:1fr}
+ .agenda{grid-template-columns:1fr}
+ .seg{width:100%}.seg button{flex:1;padding:9px 8px}
+ .kpi .to{font-size:21px}
+ #t-cri{min-width:740px}#t-cri td:first-child{min-width:128px;font-size:13px}#t-cri th,#t-cri td{padding-inline:9px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L65 59M90 73L65 59M50 96L50 59M10 73L35 59M10 27L35 59"/></svg>
+      <b>BM</b><span class="bar"></span><span class="m">MÍDIAS</span>
+    </div>
+    <div class="eyebrow">IFB · Lançamento MEIF005 · primeira leitura</div>
+    <h1>Começo bom: ingresso a R$&nbsp;59, contra R$&nbsp;146 na edição anterior</h1>
+    <p>São só 41 horas no ar e 21 ingressos. O custo subiu depois do primeiro dia, então a recomendação é segurar a verba até segunda, 14/12, antes de aumentar.</p>
+    <div class="pills"><span class="pill">No ar desde 08/12, 18h38</span><span class="pill">Dados até 10/12, 12h10</span><span class="pill">Evento 30 e 31/01/2027</span><span class="pill">Uso interno</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+  <div class="eyebrow">Resumo</div>
+  <div class="kpis">
+    <div class="kpi"><span class="lab">Investimento</span><span class="to">R$&nbsp;1.239,95</span><span class="det">Com imposto. Na plataforma: R$&nbsp;1.089,30</span></div>
+    <div class="kpi"><span class="lab">Ingressos</span><span class="to">21</span><span class="det">Mais 2 order bumps de R$&nbsp;197</span></div>
+    <div class="kpi"><span class="lab">Custo por ingresso</span><span class="to">R$&nbsp;59,05</span><span class="det">MEIF004 inteiro: R$&nbsp;146,43</span></div>
+    <div class="kpi"><span class="lab">Faturamento</span><span class="to">R$&nbsp;1.385,68</span><span class="det">R$&nbsp;1,12 para cada R$&nbsp;1 investido</span></div>
+  </div>
+  <p class="verdict">A venda bruta já cobre a mídia. Depois das taxas da Hotmart e da coprodução, ainda não: voltam R$&nbsp;0,82 para cada R$&nbsp;1.</p>
+  <p class="foot">Todos os valores desta página incluem o imposto de 13,83% sobre a mídia. Ingressos e faturamento vêm da Hotmart.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Régua de verba</div>
+  <h2>Hoje o custo está na faixa de subir, mas com pouca folga</h2>
+  <div class="regua" role="img" aria-label="Régua do custo por ingresso: até R$&nbsp;66 pode subir, de R$&nbsp;66 a R$&nbsp;102 manter, acima de R$&nbsp;102 reduzir. O MEIF005 está em R$&nbsp;59 e o MEIF004 fechou em R$&nbsp;146.">
+    <div class="marks"><span class="mk" style="left:36.9%"><b>MEIF005</b> R$&nbsp;59</span><span class="mk" style="left:91.5%"><b>MEIF004</b> R$&nbsp;146</span></div>
+    <div class="faixas"><i class="f ok" style="width:41.25%"></i><i class="f warn" style="width:22.5%"></i><i class="f bad" style="width:36.25%"></i></div>
+    <div class="cortes"><span style="left:0">R$&nbsp;0</span><span style="left:41.25%">R$&nbsp;66</span><span style="left:63.75%">R$&nbsp;102</span></div>
+  </div>
+  <div class="regras">
+    <div><span class="chip ok">Até R$&nbsp;66 · subir 20%</span><p>É o que cada ingresso fatura hoje, com os bumps.</p></div>
+    <div><span class="chip warn">R$&nbsp;66 a R$&nbsp;102 · manter</span><p>R$&nbsp;102 foi o que cada ingresso rendeu no MEIF004, com bumps e upsell.</p></div>
+    <div><span class="chip bad">Acima de R$&nbsp;102 · reduzir</span><p>Se ficar 3 dias seguidos nessa faixa.</p></div>
+  </div>
+  <p class="foot">Régua proposta pela Brito Mídias, ainda sem aprovação.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Dia a dia</div>
+  <h2>O primeiro dia foi muito barato, e o segundo, caro</h2>
+  <div class="charts">
+    <div class="chart"><h3>Custo por ingresso</h3><span class="sub">10/12 parcial, até 12h10</span><div class="scroll"><svg id="c-custo" class="peq" role="img" aria-label="Custo por ingresso: R$&nbsp;20,95 em 08/12, R$&nbsp;79,91 em 09/12 e R$&nbsp;67,86 em 10/12 parcial"></svg></div></div>
+    <div class="chart"><h3>Custo por mil impressões (CPM)</h3><span class="sub">10/12 parcial, até 12h10</span><div class="scroll"><svg id="c-cpm" class="peq" role="img" aria-label="CPM: R$&nbsp;62,27 em 08/12, R$&nbsp;83,58 em 09/12 e R$&nbsp;95,48 em 10/12 parcial"></svg></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Dia</th><th>Investimento</th><th>Ingressos</th><th>Custo por ingresso</th><th>Faturamento</th><th>Retorno</th><th>CTR</th></tr></thead>
+    <tbody>
+      <tr><td>08/12, desde 18h38</td><td>R$&nbsp;125,71</td><td>6</td><td>R$&nbsp;20,95</td><td>R$&nbsp;479,00</td><td>3,81</td><td>3,96%</td></tr>
+      <tr><td>09/12</td><td>R$&nbsp;639,25</td><td>8</td><td>R$&nbsp;79,91</td><td>R$&nbsp;375,68</td><td>0,59</td><td>2,60%</td></tr>
+      <tr><td>10/12, até 12h10</td><td>R$&nbsp;474,99</td><td>7</td><td>R$&nbsp;67,86</td><td>R$&nbsp;531,00</td><td>1,12</td><td>2,77%</td></tr>
+      <tr class="hl"><td>Total</td><td>R$&nbsp;1.239,95</td><td>21</td><td>R$&nbsp;59,05</td><td>R$&nbsp;1.385,68</td><td>1,12</td><td>2,85%</td></tr>
+    </tbody></table></div>
+  <p class="foot">Em 09/12, às 10h41, a campanha [01] subiu de R$&nbsp;300 para R$&nbsp;500 por dia. Às 12h53 entrou a [02], com R$&nbsp;150. Os dias 08 e 10 têm um bump de R$&nbsp;197 cada, e isso puxa o retorno desses dias.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Comparação</div>
+  <h2>Por enquanto, o ingresso mais barato entre os lançamentos comparados</h2>
+  <div class="charts">
+    <div class="chart wide"><h3>Custo por ingresso em cada lançamento</h3><span class="sub">MEIF005 com 41 horas; os outros, lançamento inteiro</span><div id="c-lanc" class="hb"></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Etapa</th><th>MEIF005</th><th>MEIF004</th><th class="wl">Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>CPM</td><td>R$&nbsp;84,68</td><td>R$&nbsp;96,89</td><td class="wrapc">Mais barato no total, mas subindo a cada dia.</td></tr>
+      <tr><td>Clique no link (CTR)</td><td>2,85%</td><td>2,15%</td><td class="wrapc">Os anúncios chamam mais atenção.</td></tr>
+      <tr><td>Clique → página aberta</td><td>83,9%</td><td>72,0%</td><td class="wrapc">Menos gente desiste antes de a página abrir.</td></tr>
+      <tr><td>Página → checkout</td><td>10,9%</td><td>13,0%</td><td class="wrapc">Único ponto pior que na edição anterior.</td></tr>
+      <tr><td>Checkout → ingresso</td><td>55,3%</td><td>30,6%</td><td class="wrapc">Quem chega ao checkout compra bem mais.</td></tr>
+      <tr class="hl"><td>Página → ingresso</td><td>6,0%</td><td>4,0%</td><td class="wrapc">De cada 100 visitas, 6 viram ingresso.</td></tr>
+    </tbody></table></div>
+  <p class="foot">No MEIF004 as conversões usam as compras do pixel. No MEIF005, os ingressos da Hotmart.</p>
+
+  <h3 class="sep">O alerta do MEIF004: lá o começo também foi barato</h3>
+  <p class="muted">No segundo dia a verba subiu quase 4 vezes, e o custo por compra mais que dobrou. Ele só voltou à faixa de R$&nbsp;70 entre o 8º e o 10º dia, com menos verba e vídeos novos. É uma coincidência forte, não uma prova de causa.</p>
+  <div class="legend"><span><i style="background:var(--s5)"></i>MEIF005</span><span><i style="background:var(--s4)"></i>MEIF004</span></div>
+  <div class="charts">
+    <div class="chart"><h3>Custo por compra, por dia de campanha</h3><span class="sub">Compras do pixel, com bumps</span><div class="scroll"><svg id="c-d-custo" role="img" aria-label="Custo por compra nos dez primeiros dias: no MEIF004 vai de R$&nbsp;54 para R$&nbsp;179 no terceiro dia e volta a cerca de R$&nbsp;70 no oitavo. No MEIF005 foi R$&nbsp;18, R$&nbsp;80 e R$&nbsp;59."></svg></div></div>
+    <div class="chart"><h3>Investimento, por dia de campanha</h3><span class="sub">Com imposto</span><div class="scroll"><svg id="c-d-inv" role="img" aria-label="Investimento nos dez primeiros dias: no MEIF004 vai de R$&nbsp;1.035 para R$&nbsp;3.912 no segundo dia. No MEIF005 foi R$&nbsp;126, R$&nbsp;639 e R$&nbsp;475."></svg></div></div>
+  </div>
+  <details><summary>Ver os números dos dois gráficos</summary><div class="tbl"><table id="t-dias"><thead><tr><th>Dia de campanha</th><th>MEIF005 investimento</th><th>MEIF005 custo por compra</th><th>MEIF004 investimento</th><th>MEIF004 custo por compra</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+
+<section>
+  <div class="eyebrow">Campanhas e páginas</div>
+  <h2>Campanhas empatadas e página A na frente, ainda sem certeza</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Campanha</th><th>Verba por dia</th><th>Investimento</th><th>Ingressos</th><th>Bumps</th><th>Custo por ingresso</th></tr></thead>
+    <tbody>
+      <tr><td>[01] Público Advantage+</td><td>R$&nbsp;500</td><td>R$&nbsp;1.015,94</td><td>17</td><td>2</td><td>R$&nbsp;59,76</td></tr>
+      <tr><td>[02] Público quente do Instagram</td><td>R$&nbsp;150</td><td>R$&nbsp;224,01</td><td>4</td><td>0</td><td>R$&nbsp;56,00</td></tr>
+    </tbody></table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Página</th><th>Investimento</th><th>Visitas</th><th>Ingressos</th><th>Visita → ingresso</th><th>Bumps</th><th>Custo por ingresso</th></tr></thead>
+    <tbody>
+      <tr><td>Página A</td><td>R$&nbsp;625,10</td><td>188</td><td>13</td><td>6,9%</td><td>0</td><td>R$&nbsp;48,08</td></tr>
+      <tr><td>Página B</td><td>R$&nbsp;614,72</td><td>162</td><td>8</td><td>4,9%</td><td>2</td><td>R$&nbsp;76,84</td></tr>
+    </tbody></table></div>
+  <p class="foot">Uma diferença de conversão desse tamanho entre as páginas aparece por acaso em cerca de metade das vezes (p = 0,50). Ainda não dá para escolher. Os dois bumps vieram da página B.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Criativos</div>
+  <h2>Um criativo leva 29% da verba e vende mais caro que a média</h2>
+  <p class="muted">O ADI20 custa R$&nbsp;89 por ingresso. Todos os outros, juntos, custam R$&nbsp;52. São 26 imagens e 1 vídeo; no MEIF004, os vídeos fizeram 87% das compras.</p>
+  <div class="filtros">
+    <div class="seg" role="group" aria-label="Campanha" data-f="c"><button type="button" data-v="0" aria-pressed="true">Todas as campanhas</button><button type="button" data-v="1" aria-pressed="false">[01] Advantage+</button><button type="button" data-v="2" aria-pressed="false">[02] Quente</button></div>
+    <div class="seg" role="group" aria-label="Página" data-f="p"><button type="button" data-v="0" aria-pressed="true">Páginas A e B</button><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="false">B</button></div>
+    <label class="ord">Ordenar por <select id="ord"><option value="g">Investimento</option><option value="i">Ingressos</option><option value="k">Custo por ingresso</option></select></label>
+  </div>
+  <p class="res" id="res" aria-live="polite"></p>
+  <div class="tbl"><table id="t-cri"><thead><tr><th>Criativo</th><th>Investido</th><th>Custo por ingresso</th><th>Ingressos</th><th class="pc">% da verba</th><th>CTR</th><th>Visitas</th><th class="wl">Situação</th></tr></thead><tbody></tbody></table></div>
+  <button type="button" class="mais" id="mais"></button>
+  <p class="foot">"Pouco dado" = gastou menos de R$&nbsp;66, o equivalente a um ingresso; ainda não dá para julgar. Ingressos por criativo vêm do pixel, sem contar os bumps, e somam os mesmos 21 da Hotmart. A soma dos anúncios fica centavos abaixo do total das campanhas.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Vendas a recuperar e rastreamento</div>
+  <h2>Tem gente que chegou ao checkout e não pagou</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Ponto</th><th class="wl">Situação</th><th class="wl">Detalhe</th></tr></thead>
+    <tbody>
+      <tr><td>Carrinhos abandonados</td><td><span class="chip warn">19</span></td><td class="wrapc">Desde o início, sem descontar quem voltou e comprou. Cruzar com os compradores antes de chamar.</td></tr>
+      <tr><td>Pix gerado e não pago</td><td><span class="chip warn">4</span></td><td class="wrapc">Um deles é de 10/12, 11h04.</td></tr>
+      <tr><td>Cartão recusado</td><td><span class="chip warn">1</span></td><td class="wrapc">Em 09/12.</td></tr>
+      <tr><td>Pixel x Hotmart</td><td><span class="chip ok">Batendo</span></td><td class="wrapc">23 compras no pixel = 21 ingressos + 2 bumps. Por isso o custo por resultado do Gerenciador aparece menor que o custo por ingresso.</td></tr>
+      <tr><td>Origem da venda na Hotmart</td><td><span class="chip bad">Vazia</span></td><td class="wrapc">O campo SCK não chega preenchido. Hoje só o pixel diz de qual anúncio veio cada venda.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Próximos passos</div>
+  <h2>O que propomos fazer</h2>
+  <div class="todo">
+    <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Chamar quem não concluiu a compra</h3><p>19 carrinhos, 4 Pix e 1 cartão, por WhatsApp e e-mail.</p></div></div>
+    <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Colocar os vídeos que mais venderam no MEIF004</h3><p>ADV07 "Atende hoje" (174 compras) e ADV08 "Primeiro lote" (98). Conferir antes se citam data ou preço antigos.</p></div></div>
+    <div class="it"><span class="chip neu">Até 14/12</span><div class="body"><h3>Manter R$&nbsp;650 por dia</h3><p>Na segunda, se o custo por ingresso estiver até R$&nbsp;66, subir 20%, para R$&nbsp;780 por dia.</p></div></div>
+    <div class="it"><span class="chip neu">14/12</span><div class="body"><h3>Rever o ADI20 e as páginas</h3><p>Se o ADI20 seguir acima de R$&nbsp;66 por ingresso, pausar. Escolher a página só se a diferença se confirmar.</p></div></div>
+    <div class="it"><span class="chip neu">Corrigir</span><div class="body"><h3>Gravar a origem da venda na Hotmart</h3><p>Passar as UTMs da página para o checkout no campo SCK.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Para decidir</div>
+  <h2>O que precisa de definição</h2>
+  <div class="agenda">
+    <div class="day"><span class="d">Meta de ingressos</span><p>A planilha usa 1.000, provisória, igual ao MEIF004. Para chegar lá seriam cerca de 20 ingressos por dia até 29/01. Em 09/12 foram 8.</p></div>
+    <div class="day"><span class="d">Teto de verba</span><p>A R$&nbsp;650 por dia, a mídia chega a cerca de R$&nbsp;38,5 mil com imposto até 29/01.</p></div>
+    <div class="day"><span class="d">Virada do lote 1</span><p>Falta a data. No MEIF004, duas peças de virada tiveram os menores custos entre as que mais venderam.</p></div>
+    <div class="day"><span class="d">Upsell</span><p>No MEIF004 ele rendeu R$&nbsp;20 mil. No MEIF005 ainda não apareceu nenhuma venda.</p></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fontes: Gerenciador de Anúncios do Meta, Hotmart e planilhas dos lançamentos anteriores do IFB. Só números agregados, sem dados de compradores.</span>
+    <span>Retrato de 10/12/2026, 12h10. Esta página não atualiza sozinha. A venda em libras entrou por R$&nbsp;52, o valor em reais registrado pela Hotmart.</span>
+    <span>Brito Mídias · uso interno</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T=1.1383;
+  var brl=function(v,d){d=d==null?2:d;return "R$\u00a0"+v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})};
+  var pct=function(v,d){return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})+"%"};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function ns(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function nice(max,n){var raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+  function col(x,y,w,h,r){r=Math.min(r,w/2,h);return "M"+x+","+(y+h)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(y+h)+"Z"}
+  function bars(id,o){
+    var svg=document.getElementById(id),W=o.w||480,H=220,ml=o.ml||52,mr=8,mt=22,mb=28,iw=W-ml-mr,ih=H-mt-mb,n=o.labels.length,max=0;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    o.series.forEach(function(s){s.v.forEach(function(v){if(v>max)max=v})});
+    var st=nice(max,4),top=Math.ceil(max/st)*st,y=function(v){return mt+ih-v/top*ih};
+    for(var t=0;t<=top+1e-9;t+=st){
+      svg.appendChild(ns("line",{x1:ml,x2:W-mr,y1:y(t),y2:y(t),"class":t?"grid":"base"}));
+      var tx=ns("text",{x:ml-8,y:y(t)+4,"text-anchor":"end"});tx.textContent=brl(t,0);svg.appendChild(tx);
+    }
+    var band=iw/n,k=o.series.length,bw=Math.min(k===1?24:13,(band*.74-(k-1)*2)/k),gw=k*bw+(k-1)*2;
+    var box=svg.closest(".chart"),tip=el("div","tip");tip.hidden=true;box.appendChild(tip);
+    o.labels.forEach(function(lab,i){
+      var cx=ml+band*i+band/2;
+      o.series.forEach(function(s,j){
+        var v=s.v[i];if(v==null)return;
+        var x=cx-gw/2+j*(bw+2);
+        svg.appendChild(ns("path",{d:col(x,y(v),bw,mt+ih-y(v),4),style:"fill:"+s.c+(s.parcial===i?";opacity:.5":"")}));
+        if(o.rotulo){var r=ns("text",{x:cx,y:y(v)-7,"text-anchor":"middle","class":"val"});r.textContent=brl(v);svg.appendChild(r)}
+      });
+      var l=ns("text",{x:cx,y:H-9,"text-anchor":"middle"});l.textContent=lab;svg.appendChild(l);
+      var hit=ns("rect",{x:ml+band*i,y:mt,width:band,height:ih,"class":"hit",tabindex:0});
+      function on(){
+        tip.textContent="";tip.appendChild(el("strong",null,(o.pre||"")+lab));
+        o.series.forEach(function(s){if(s.v[i]!=null){tip.appendChild(el("br"));tip.appendChild(document.createTextNode((k>1?s.n+": ":"")+brl(s.v[i])+(s.parcial===i?" (parcial)":"")))}});
+        tip.hidden=false;
+        var a=svg.getBoundingClientRect(),b=box.getBoundingClientRect(),e=a.width/W,px=a.left-b.left+cx*e,m=tip.offsetWidth/2+4;
+        tip.style.left=Math.max(m,Math.min(b.width-m,px))+"px";tip.style.top=(a.top-b.top+mt*e-2)+"px";
+      }
+      function off(){tip.hidden=true}
+      hit.addEventListener("mouseenter",on);hit.addEventListener("focus",on);hit.addEventListener("click",on);
+      hit.addEventListener("mouseleave",off);hit.addEventListener("blur",off);
+      svg.appendChild(hit);
+    });
+  }
+  var d3=["08/12","09/12","10/12"];
+  bars("c-custo",{w:420,labels:d3,rotulo:1,series:[{n:"Custo",c:"var(--s5)",parcial:2,v:[20.95,79.91,67.86]}]});
+  bars("c-cpm",{w:420,labels:d3,rotulo:1,series:[{n:"CPM",c:"var(--s5)",parcial:2,v:[62.27,83.58,95.48]}]});
+
+  var lanc=[["MEIF005",59.05],["OPS001",81.33],["LPICT001",107.61],["ICV",109.59],["MEIF004",146.43]],hb=document.getElementById("c-lanc");
+  lanc.forEach(function(r,i){var l=el("div","l"+(i?"":" me"));l.appendChild(el("span","n",r[0]));var b=el("div","b"),z=el("i");z.style.width=(r[1]/146.43*78)+"%";b.appendChild(z);b.appendChild(el("span",null,brl(r[1])));l.appendChild(b);hb.appendChild(l)});
+
+  var g5=[110.44,561.58,417.28],p5=[7,8,8],g4=[909.42,3437.09,3148.25,3467.67,1777.47,3009.95,2130.73,2050.07,1683.76,1703.69],p4=[19,30,20,26,13,26,22,34,26,27];
+  var i5=g5.map(function(v){return v*T}),i4=g4.map(function(v){return v*T}),k5=i5.map(function(v,i){return v/p5[i]}),k4=i4.map(function(v,i){return v/p4[i]});
+  var dias=["1","2","3","4","5","6","7","8","9","10"];
+  bars("c-d-custo",{labels:dias,pre:"Dia ",series:[{n:"MEIF005",c:"var(--s5)",parcial:2,v:k5},{n:"MEIF004",c:"var(--s4)",v:k4}]});
+  bars("c-d-inv",{labels:dias,pre:"Dia ",ml:60,series:[{n:"MEIF005",c:"var(--s5)",parcial:2,v:i5},{n:"MEIF004",c:"var(--s4)",v:i4}]});
+  var td=document.querySelector("#t-dias tbody");
+  dias.forEach(function(d,i){var tr=el("tr");[d+(i===2?" (MEIF005 parcial)":""),i5[i]?brl(i5[i]):"–",k5[i]?brl(k5[i]):"–",brl(i4[i]),brl(k4[i])].forEach(function(x){tr.appendChild(el("td",null,x))});td.appendChild(tr)});
+
+  /* código, campanha, página, gasto, impressões, cliques, visitas, checkouts, ingressos, bumps */
+  var R=[["ADI01",1,"A",16.58,330,14,11,2,1,0],["ADI01",1,"B",26.08,447,14,13,1,1,0],["ADI01",2,"A",2.11,47,1,0,0,0,0],["ADI01",2,"B",5.41,118,2,2,0,0,0],["ADI02",1,"A",1.48,18,0,0,0,0,0],["ADI02",1,"B",0.62,14,0,0,0,0,0],["ADI02",2,"A",0.34,10,1,0,0,0,0],["ADI02",2,"B",0.88,10,0,0,0,0,0],["ADI03",1,"A",2.4,47,1,1,0,0,0],["ADI03",1,"B",9.45,136,4,4,0,0,0],["ADI03",2,"A",0.12,6,0,0,0,0,0],["ADI03",2,"B",0.7,8,0,0,0,0,0],["ADI04",1,"A",1.4,41,0,0,0,0,0],["ADI04",1,"B",1.68,20,1,1,0,0,0],["ADI04",2,"A",0.13,2,0,0,0,0,0],["ADI04",2,"B",0.18,9,0,0,0,0,0],["ADI05",1,"A",12.67,249,18,13,2,2,0],["ADI05",1,"B",0.46,5,0,0,0,0,0],["ADI05",2,"A",0.13,7,0,0,0,0,0],["ADI05",2,"B",2.25,14,0,0,0,0,0],["ADI06",1,"A",5.93,96,1,2,0,0,0],["ADI06",1,"B",4.96,81,1,0,0,0,0],["ADI06",2,"A",1.6,23,0,0,0,0,0],["ADI06",2,"B",3.77,32,2,2,0,0,0],["ADI07",1,"A",5.58,69,2,2,0,0,0],["ADI07",1,"B",164.43,1882,54,41,5,3,1],["ADI07",2,"A",13.4,174,4,4,2,1,0],["ADI07",2,"B",4.43,83,0,0,0,0,0],["ADI08",1,"A",1.49,25,1,1,0,0,0],["ADI08",1,"B",5.76,75,1,0,0,0,0],["ADI08",2,"A",2.0,30,1,1,1,1,0],["ADI08",2,"B",27.58,240,10,10,0,0,0],["ADI09",1,"A",1.08,3,0,0,0,0,0],["ADI09",1,"B",1.2,13,0,0,0,0,0],["ADI09",2,"A",0.03,5,0,0,0,0,0],["ADI09",2,"B",0.08,2,0,0,0,0,0],["ADI10",1,"A",0.78,15,0,0,0,0,0],["ADI10",1,"B",0.0,1,0,0,0,0,0],["ADI10",2,"A",0.0,0,0,0,0,0,0],["ADI10",2,"B",0.0,0,0,0,0,0,0],["ADI11",1,"A",13.92,169,8,8,1,1,0],["ADI11",1,"B",1.12,26,2,0,0,0,0],["ADI11",2,"A",7.87,71,5,5,1,1,0],["ADI11",2,"B",4.02,49,0,0,0,0,0],["ADI12",1,"A",30.09,548,12,10,2,0,0],["ADI12",1,"B",10.67,289,5,5,0,0,0],["ADI12",2,"A",4.02,97,1,1,0,0,0],["ADI12",2,"B",6.12,135,7,8,2,0,0],["ADI13",1,"A",7.84,142,2,3,0,0,0],["ADI13",1,"B",29.15,482,11,11,1,1,0],["ADI13",2,"A",6.96,126,3,1,0,0,0],["ADI13",2,"B",21.4,321,3,3,0,0,0],["ADI14",1,"A",1.34,20,1,0,0,0,0],["ADI14",1,"B",7.16,150,5,5,1,0,0],["ADI14",2,"A",7.14,127,2,1,0,0,0],["ADI14",2,"B",4.98,113,1,1,0,0,0],["ADI15",1,"A",5.33,94,3,3,0,0,0],["ADI15",1,"B",3.1,55,4,3,0,0,0],["ADI15",2,"A",4.63,90,4,1,0,0,0],["ADI15",2,"B",2.43,28,0,0,0,0,0],["ADI16",1,"A",7.9,95,1,1,0,0,0],["ADI16",1,"B",5.29,33,0,0,0,0,0],["ADI16",2,"A",5.13,52,2,2,1,0,0],["ADI16",2,"B",3.4,39,1,1,0,0,0],["ADI17",1,"A",0.66,17,0,0,0,0,0],["ADI17",1,"B",5.89,74,0,0,0,0,0],["ADI17",2,"A",1.29,11,0,0,0,0,0],["ADI17",2,"B",0.0,1,0,0,0,0,0],["ADI18",1,"A",1.3,27,2,1,0,0,0],["ADI18",1,"B",10.11,111,4,4,0,0,0],["ADI18",2,"A",1.01,18,0,0,0,0,0],["ADI18",2,"B",1.24,11,0,0,0,0,0],["ADI19",1,"A",4.06,71,2,3,1,1,0],["ADI19",1,"B",6.13,79,2,2,0,0,0],["ADI19",2,"A",0.11,9,0,0,0,0,0],["ADI19",2,"B",3.43,52,1,1,0,0,0],["ADI20",1,"A",277.45,3609,112,93,8,4,0],["ADI20",1,"B",30.06,333,11,7,2,0,0],["ADI20",2,"A",5.6,101,1,1,0,0,0],["ADI20",2,"B",1.1,17,0,0,0,0,0],["ADI21",1,"A",3.0,34,0,0,0,0,0],["ADI21",1,"B",2.56,46,1,1,0,0,0],["ADI21",2,"A",2.07,39,0,6,0,1,0],["ADI21",2,"B",17.61,201,10,7,1,0,0],["ADI22",1,"A",0.28,4,0,0,0,0,0],["ADI22",1,"B",0.74,21,1,0,0,0,0],["ADI22",2,"A",0.01,1,0,0,0,0,0],["ADI22",2,"B",0.0,0,0,0,0,0,0],["ADI23",1,"A",14.04,175,2,2,0,0,0],["ADI23",1,"B",40.26,457,7,7,1,2,1],["ADI23",2,"A",2.27,33,1,1,0,0,0],["ADI23",2,"B",3.63,45,1,0,0,0,0],["ADI24",1,"A",22.31,212,9,6,1,0,0],["ADI24",1,"B",14.99,187,7,5,0,0,0],["ADI24",2,"A",9.27,106,1,0,0,0,0],["ADI24",2,"B",2.58,33,0,0,0,0,0],["ADI25",1,"A",0.43,3,0,0,0,0,0],["ADI25",1,"B",0.43,5,0,0,0,0,0],["ADI25",2,"A",0.27,6,0,0,0,0,0],["ADI25",2,"B",0.09,7,0,0,0,0,0],["ADI26",1,"A",28.45,216,8,4,1,0,0],["ADI26",1,"B",10.67,162,4,5,0,0,0],["ADI26",2,"A",0.65,16,0,0,0,0,0],["ADI26",2,"B",0.84,21,0,0,0,0,0],["ADV01",1,"A",2.85,43,0,0,0,0,0],["ADV01",1,"B",28.85,282,14,13,1,1,0],["ADV01",2,"A",0.47,6,0,0,0,0,0],["ADV01",2,"B",0.0,0,0,0,0,0,0]];
+  var N={ADI01:"Bioquímica e biofísica",ADI02:"O básico já não é suficiente",ADI03:"Dois dias de imersão",ADI04:"Comece 2027",ADI05:"Comece 2027 V2",ADI06:"Comece 2027 saúde integrativa",ADI07:"Inflamação tema central",ADI08:"Inflamação tema central V2",ADI09:"Casos complexos",ADI10:"Seus casos estão mais complexos",ADI11:"Um convite",ADI12:"Bioquímica, imunologia e biofísica",ADI13:"Bioquímica, imunologia e biofísica V2",ADI14:"Atualização séria",ADI15:"Experiência de imersão",ADI16:"Dois dias para mudar seu olhar",ADI17:"Mais profundidade",ADI18:"Ir além dos sintomas",ADI19:"Fim de semana de aprofundamento",ADI20:"Por trás da inflamação crônica",ADI21:"Por trás da inflamação",ADI22:"Evoluir no consultório",ADI23:"Informação não é raciocínio clínico",ADI24:"Dois dias de imersão V2",ADI25:"O básico já não é suficiente V2",ADI26:"Inflamação tema central V3",ADV01:"Mecanismos inflamatórios (vídeo)"};
+  var F={c:"0",p:"0"},todos=false,ord=document.getElementById("ord"),tb=document.querySelector("#t-cri tbody"),mais=document.getElementById("mais"),res=document.getElementById("res");
+  function sit(a){
+    if(a.g<66)return["neu","Pouco dado"];
+    if(!a.i)return["bad","Sem venda"];
+    var k=a.g/a.i;return k<=66?["ok","Até R$ 66"]:k<=102?["warn","R$ 66 a R$ 102"]:["bad","Acima de R$ 102"];
+  }
+  function draw(){
+    var m={},tg=0,ti=0,tbp=0;
+    R.forEach(function(r){
+      if(F.c!=="0"&&String(r[1])!==F.c)return;if(F.p!=="0"&&r[2]!==F.p)return;
+      var a=m[r[0]]||(m[r[0]]={n:r[0],g:0,im:0,cl:0,v:0,i:0,b:0});
+      a.g+=r[3]*T;a.im+=r[4];a.cl+=r[5];a.v+=r[6];a.i+=r[8];a.b+=r[9];tg+=r[3]*T;ti+=r[8];tbp+=r[9];
+    });
+    var L=Object.keys(m).map(function(k){return m[k]}).filter(function(a){return a.im>0}),o=ord.value;
+    L.sort(function(a,b){return o==="i"?(b.i-a.i||b.g-a.g):o==="k"?((a.i?a.g/a.i:1e9)-(b.i?b.g/b.i:1e9)||b.g-a.g):b.g-a.g});
+    var mx=Math.max.apply(null,L.map(function(a){return a.g}));
+    tb.textContent="";
+    (todos?L:L.slice(0,10)).forEach(function(a){
+      var tr=el("tr"),c=el("td");c.appendChild(el("b",null,a.n));c.appendChild(document.createTextNode(" "+(N[a.n]||"")));tr.appendChild(c);
+      tr.appendChild(el("td",null,brl(a.g)));
+      tr.appendChild(el("td",null,a.i?brl(a.g/a.i):"–"));
+      tr.appendChild(el("td",null,a.i+(a.b?" + "+a.b+" bump"+(a.b>1?"s":""):"")));
+      var pc=el("td","pc"),pb=el("div","pb"),z=el("i");z.style.width=Math.max(1,a.g/mx*64)+"px";pb.appendChild(z);pb.appendChild(el("span",null,pct(a.g/tg*100,1)));pc.appendChild(pb);tr.appendChild(pc);
+      tr.appendChild(el("td",null,pct(a.cl/a.im*100,2)));tr.appendChild(el("td",null,String(a.v)));
+      var s=sit(a),ts=el("td");ts.appendChild(el("span","chip "+s[0],s[1]));tr.appendChild(ts);tb.appendChild(tr);
+    });
+    res.textContent="Nesta seleção: "+brl(tg)+" investidos, "+ti+" ingresso"+(ti===1?"":"s")+(tbp?" e "+tbp+" bumps":"")+(ti?", "+brl(tg/ti)+" por ingresso":"");
+    mais.hidden=L.length<=10;mais.textContent=todos?"Mostrar só os 10 primeiros":"Ver todos os "+L.length+" criativos";
+  }
+  document.querySelectorAll(".seg").forEach(function(s){s.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;F[s.dataset.f]=b.dataset.v;
+    s.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw();
+  })});
+  ord.addEventListener("change",draw);mais.addEventListener("click",function(){todos=!todos;draw()});draw();
+})();
+</script>
+</body>
+</html>
