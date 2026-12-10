@@ -126,6 +126,12 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--cinza);display:grid;g
  .todo .it{grid-template-columns:1fr;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Link dos criativos */
+a.peca{color:var(--roxo-forte);text-decoration:underline;text-decoration-color:var(--roxo-claro);text-decoration-thickness:1px;text-underline-offset:3px}
+a.peca:hover{text-decoration-thickness:2px}
+a.peca:focus-visible{outline:2px solid var(--roxo);outline-offset:2px;border-radius:3px}
+td a.peca::after,.nm a.peca::after{content:"\00a0\2197";content:"\00a0\2197" / "";font-size:.85em}
+.lead a.peca{color:inherit}
 </style>
 </head>
 <body>
@@ -206,14 +212,14 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--cinza);display:grid;g
     <table>
       <thead><tr><th>Anúncio · 05 a 07/12</th><th>Gasto</th><th>Pessoas</th><th>Taxa de clique</th><th>Visitas à página</th></tr></thead>
       <tbody>
-        <tr class="hl"><td>ADV47 · 8 km de Viracopos</td><td>R$ 6,00</td><td>363</td><td>1,54%</td><td>1</td></tr>
-        <tr><td>ADV45 · Lago particular</td><td>R$ 9,12</td><td>605</td><td>0,78%</td><td>1</td></tr>
-        <tr><td>ADV42 · Quase metade</td><td>R$ 9,67</td><td>643</td><td>0,66%</td><td>2</td></tr>
-        <tr><td>ADV51 · Você quer que seus filhos</td><td>R$ 14,24</td><td>846</td><td>0,27%</td><td>2</td></tr>
+        <tr class="hl"><td><a class="peca" href="https://drive.google.com/file/d/1bIyfrfUZvR9mSkiU4Rhp89-1h4SxCgVt/view" target="_blank" rel="noopener">ADV47 · 8 km de Viracopos</a></td><td>R$ 6,00</td><td>363</td><td>1,54%</td><td>1</td></tr>
+        <tr><td><a class="peca" href="https://drive.google.com/file/d/1WyoIqakQwN0HOtukaxfMEP_dUHTm7__Z/view" target="_blank" rel="noopener">ADV45 · Lago particular</a></td><td>R$ 9,12</td><td>605</td><td>0,78%</td><td>1</td></tr>
+        <tr><td><a class="peca" href="https://drive.google.com/file/d/1FdnWUMq2l9YxcRACn_tCwhGuleGtMJz3/view" target="_blank" rel="noopener">ADV42 · Quase metade</a></td><td>R$ 9,67</td><td>643</td><td>0,66%</td><td>2</td></tr>
+        <tr><td><a class="peca" href="https://drive.google.com/file/d/18rIuPfyMrdFaml1c6-XsF7ohvpZmhOkp/view" target="_blank" rel="noopener">ADV51 · Você quer que seus filhos</a></td><td>R$ 14,24</td><td>846</td><td>0,27%</td><td>2</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="foot">Saldo: se o saldo for só a recarga de R$ 500 de 16/11, restam cerca de R$ 148 úteis, que acabam perto de 17/12. Leitura dos anúncios ainda com pouco volume; refazer em 12/12.</p>
+  <p class="foot"><span class="nota-link">Clique no nome para abrir o vídeo no Drive, com uma conta que tenha acesso à pasta. </span>Saldo: se o saldo for só a recarga de R$ 500 de 16/11, restam cerca de R$ 148 úteis, que acabam perto de 17/12. Leitura dos anúncios ainda com pouco volume; refazer em 12/12.</p>
 </section>
 
 <section>
