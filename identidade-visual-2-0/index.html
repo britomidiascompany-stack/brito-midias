@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Identidade Visual 2.0 · Brito Mídias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="bm-2.0.css">
+<style>
+/* Só a diagramação deste manual. O sistema está em bm-2.0.css. */
+.w{max-width:1120px;margin:0 auto;padding:0 max(4vw,18px)}
+.topo{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-bottom:34px}
+.tema{display:flex;gap:6px}
+.capa .bm-h1{font-size:clamp(36px,6vw,68px);max-width:14ch}
+.capa p.lead{font-size:18px;max-width:58ch;margin:0}
+.capa .bm-hero{padding:34px 0 56px}
+main section{padding:64px 0 0}
+main section:last-of-type{padding-bottom:72px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.num{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--marca);margin-bottom:10px;display:block}
+.muda li{margin:0 0 10px;color:var(--sec)}.muda b{color:var(--ink);font-weight:600}
+.cor{border-radius:14px;overflow:hidden;box-shadow:var(--anel),var(--brilho)}
+.cor div{height:86px}.cor p{margin:0;padding:10px 12px;font-size:13px;background:var(--superficie)}.cor p b{display:block;font-weight:600}.cor code{font-size:12px;color:var(--sec)}
+.logo-box{display:grid;place-items:center;min-height:170px;border-radius:var(--r-card);padding:24px}
+.logo-box img{max-width:85%;max-height:90px}
+.escuro{background:radial-gradient(500px 240px at 80% -20%,rgba(124,58,237,.55),transparent 62%),linear-gradient(160deg,var(--hero-1),var(--hero-2) 50%,var(--hero-3));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.claro{background:#fff;box-shadow:0 0 0 1px #E4DEEE}
+.legenda{font-size:13px;color:var(--sec);margin:8px 2px 0}
+.tipo-linha{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.tipo-linha code{font-size:12.5px;color:var(--sec)}
+pre{margin:0;overflow:auto;font-size:12.5px;line-height:1.55;padding:16px 18px;border-radius:14px;background:light-dark(#fff,rgba(0,0,0,.35));box-shadow:var(--anel),var(--brilho)}
+.linha-flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mini-painel{border-radius:var(--r-card);overflow:hidden;box-shadow:var(--anel),var(--sombra2)}
+.mini-painel .bm-hero{padding:16px 20px}
+.mini-painel .corpo{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px;background:var(--bg)}
+@media(max-width:700px){.mini-painel .corpo{grid-template-columns:1fr}}
+.funil{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}
+.funil .bm-etapa{height:92px;font-size:12px}.funil .bm-etapa b{font-size:18px;font-weight:600;letter-spacing:-.03em}
+.barras .l{display:grid;grid-template-columns:70px 1fr 50px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.faz,.nfaz{border-radius:var(--r-card);padding:18px 20px}
+.faz{box-shadow:0 0 0 1px light-dark(#BFE5CC,rgba(110,231,160,.25));background:light-dark(#F3FBF6,rgba(16,185,129,.06))}
+.nfaz{box-shadow:0 0 0 1px light-dark(#F3C6D2,rgba(251,113,133,.25));background:light-dark(#FDF4F7,rgba(244,63,94,.06))}
+.faz ul,.nfaz ul{margin:8px 0 0;padding-left:18px;font-size:14.5px;color:var(--sec)}
+footer{background:#0B0810;color:#B9AED3;padding:30px 0;font-size:14px;border-top:1px solid rgba(255,255,255,.07)}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+@media print{.tema{display:none}.bm-degrade{background:none;-webkit-text-fill-color:#fff;color:#fff}.bm-card,.mini-painel,.g2,.g3,.g4,.cor{break-inside:avoid}main section{break-inside:avoid-page;padding-top:36px}.capa .bm-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body class="bm-luz">
+
+<header class="capa">
+ <div class="bm-hero"><div class="w">
+  <div class="topo">
+   <div class="bm-marca"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/></svg><b>BM</b><i></i><span>MÍDIAS</span></div>
+   <div class="tema" role="group" aria-label="Tema do manual"><button class="bm-btn pilula" data-t="light">Claro</button><button class="bm-btn pilula" data-t="dark">Escuro</button><button class="bm-btn pilula" data-t="">Sistema</button></div>
+  </div>
+  <span class="bm-eyebrow">Manual de identidade · versão 2.0</span>
+  <h1 class="bm-h1 bm-degrade">A mesma marca, com mais profundidade.</h1>
+  <p class="lead">A 2.0 mantém o roxo, a Poppins e o símbolo da Brito Mídias, e traz a linguagem criada no Painel do Aulão: superfícies de vidro, luz de fundo, modo escuro e uma versão compacta para painéis.</p>
+ </div></div>
+</header>
+
+<main class="w">
+
+<section class="bm-secao bm-sobe">
+ <span class="num">01 · O QUE MUDOU</span>
+ <h2 class="bm-h2">Da 1.0 para a 2.0</h2>
+ <p class="bm-sub">O que define a marca ficou. O que mudou é o acabamento.</p>
+ <div class="g2">
+  <div class="bm-card"><h3 class="bm-h3">Continua igual</h3><ul class="muda">
+   <li><b>Roxo #7C3AED</b> como cor da marca</li><li><b>Poppins</b> como fonte única</li><li><b>Símbolo wireframe</b> e assinatura BM | MÍDIAS</li><li><b>Cabeçalho escuro</b> com brilho roxo</li><li><b>Tom de voz</b> direto e com dados</li></ul></div>
+  <div class="bm-card destaque"><h3 class="bm-h3">Novo na 2.0</h3><ul class="muda">
+   <li><b>Vidro:</b> peças com contorno de 1px, luz na borda de cima e sombra suave, no lugar da borda chapada</li>
+   <li><b>Luz de fundo:</b> dois focos roxos e uma grade fina que some nas bordas</li>
+   <li><b>Pílula de rótulo</b> acima do título e <b>título em degradê</b> no cabeçalho</li>
+   <li><b>Modo escuro</b> completo, com as mesmas peças</li>
+   <li><b>Versão compacta</b> para painéis e <b>números tabulares</b></li></ul></div>
+ </div>
+</section>
+
+<section class="bm-secao">
+ <span class="num">02 · LOGO</span>
+ <h2 class="bm-h2">O logo</h2>
+ <p class="bm-sub">Na 2.0 entram versões em SVG com fundo transparente, prontas para fundo escuro e claro.</p>
+ <div class="g3">
+  <div><div class="logo-box escuro"><img src="svg/lockup-branco.svg" alt="Logo BM Mídias branco"></div><p class="legenda"><b>svg/lockup-branco.svg</b> · fundos escuros e cabeçalho</p></div>
+  <div><div class="logo-box claro"><img src="svg/lockup-escuro.svg" alt="Logo BM Mídias escuro"></div><p class="legenda"><b>svg/lockup-escuro.svg</b> · fundos claros</p></div>
+  <div><div class="logo-box escuro"><div class="bm-marca"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/></svg><b>BM</b><i></i><span>MÍDIAS</span></div></div><p class="legenda"><b>.bm-marca</b> · marca em pílula de vidro, no canto do cabeçalho</p></div>
+ </div>
+ <div class="g3" style="margin-top:16px">
+  <div class="logo-box escuro" style="min-height:120px"><img src="svg/simbolo-branco.svg" alt="Símbolo branco" style="height:64px"></div>
+  <div class="logo-box claro" style="min-height:120px"><img src="svg/simbolo-escuro.svg" alt="Símbolo escuro" style="height:64px"></div>
+  <div class="logo-box claro" style="min-height:120px"><img src="svg/simbolo-roxo.svg" alt="Símbolo roxo" style="height:64px"></div>
+ </div>
+ <p class="legenda">Só o símbolo: <b>svg/simbolo-branco.svg</b>, <b>simbolo-escuro.svg</b> e <b>simbolo-roxo.svg</b>. Os arquivos da 1.0 continuam em png/ e svg/.</p>
+</section>
+
+<section class="bm-secao">
+ <span class="num">03 · CORES</span>
+ <h2 class="bm-h2">Paleta</h2>
+ <p class="bm-sub">O roxo continua no centro. A 2.0 ganha dois tons de degradê (500 e 700) e uma cor de apoio para segunda série de dados.</p>
+ <div class="g4">
+  <div class="cor"><div style="background:#7C3AED"></div><p><b>Roxo</b><code>#7C3AED · principal</code></p></div>
+  <div class="cor"><div style="background:linear-gradient(180deg,#8B5CF6,#6D28D9)"></div><p><b>Roxo 500 → 700</b><code>#8B5CF6 → #6D28D9 · botão, ativo</code></p></div>
+  <div class="cor"><div style="background:#5B21B6"></div><p><b>Roxo escuro</b><code>#5B21B6 · texto roxo</code></p></div>
+  <div class="cor"><div style="background:#3B0F73"></div><p><b>Roxo profundo</b><code>#3B0F73 · fundos</code></p></div>
+  <div class="cor"><div style="background:#A78BFA"></div><p><b>Roxo claro</b><code>#A78BFA · detalhe no escuro</code></p></div>
+  <div class="cor"><div style="background:#DDD6FE"></div><p><b>Lilás</b><code>#C4B5FD · #DDD6FE · brilhos</code></p></div>
+  <div class="cor"><div style="background:#EDE9FE"></div><p><b>Lavanda</b><code>#EDE9FE · fundo leve</code></p></div>
+  <div class="cor"><div style="background:linear-gradient(90deg,#E76624,#FDBA74)"></div><p><b>Laranja de apoio</b><code>#E76624 → #FDBA74 · 2ª série</code></p></div>
+ </div>
+ <h3 class="bm-h3" style="margin-top:30px">Neutros nos dois temas</h3>
+ <div class="g4">
+  <div class="cor"><div style="background:linear-gradient(90deg,#F7F5FB 50%,#07050B 50%)"></div><p><b>Fundo</b><code>#F7F5FB · #07050B</code></p></div>
+  <div class="cor"><div style="background:linear-gradient(90deg,#FFFFFF 50%,#120E19 50%)"></div><p><b>Superfície</b><code>#FFFFFF · #120E19</code></p></div>
+  <div class="cor"><div style="background:linear-gradient(90deg,#141018 50%,#F3F0F8 50%)"></div><p><b>Texto</b><code>#141018 · #F3F0F8</code></p></div>
+  <div class="cor"><div style="background:linear-gradient(90deg,#5B5566 50%,#A39BB3 50%)"></div><p><b>Texto secundário</b><code>#5B5566 · #A39BB3</code></p></div>
+ </div>
+ <p class="legenda">Cabeçalho, sempre escuro: <b>#08060C → #110C19 → #22103F</b> com dois focos roxos. Laranja só aparece quando existe uma segunda série para comparar (ex.: orgânico x pago), nunca como cor de marca.</p>
+</section>
+
+<section class="bm-secao">
+ <span class="num">04 · LUZ E SUPERFÍCIE</span>
+ <h2 class="bm-h2">Vidro, anel, brilho e sombra</h2>
+ <p class="bm-sub">É a principal mudança da 2.0. Toda peça é feita de quatro camadas, sem borda chapada.</p>
+ <div class="g4">
+  <div class="bm-card"><span class="bm-rotulo">1 · Vidro</span><p class="bm-sub" style="margin:8px 0 0">Fundo em degradê vertical bem sutil</p></div>
+  <div class="bm-card"><span class="bm-rotulo">2 · Anel</span><p class="bm-sub" style="margin:8px 0 0">Contorno de 1px feito com sombra</p></div>
+  <div class="bm-card"><span class="bm-rotulo">3 · Brilho</span><p class="bm-sub" style="margin:8px 0 0">Luz de 1px na borda de cima</p></div>
+  <div class="bm-card destaque"><span class="bm-rotulo">4 · Destaque</span><p class="bm-sub" style="margin:8px 0 0">Anel roxo e halo, para o card escolhido</p></div>
+ </div>
+ <pre style="margin-top:16px">background: linear-gradient(180deg, var(--v1), var(--v2));          /* vidro  */
+box-shadow: 0 0 0 1px var(--ca),                                  /* anel   */
+            inset 0 1px 0 var(--cb),                              /* brilho */
+            0 8px 28px var(--cs);                                 /* sombra */
+border-radius: 18px;</pre>
+</section>
+
+<section class="bm-secao">
+ <span class="num">05 · TIPOGRAFIA</span>
+ <h2 class="bm-h2">Poppins, mais justa</h2>
+ <p class="bm-sub">Títulos ficam um pouco mais leves (700 no lugar de 800) e mais fechados. Números sempre tabulares.</p>
+ <div class="bm-card">
+  <div class="tipo-linha"><span class="bm-h1" style="margin:0">Título principal</span><code>700 · 30–52px · -0.035em · degradê no escuro</code></div>
+  <div class="tipo-linha"><span class="bm-h2" style="margin:0">Título de seção</span><code>600 · 20–26px · -0.02em · traço acima</code></div>
+  <div class="tipo-linha"><span class="bm-h3" style="margin:0">Subtítulo</span><code>600 · 16px</code></div>
+  <div class="tipo-linha"><span>Corpo de texto, leitura confortável.</span><code>400 · 15–16px · 1.6</code></div>
+  <div class="tipo-linha"><span class="bm-rotulo">Rótulo de campo</span><code>600 · 11.5px · MAIÚSCULAS · 0.08em</code></div>
+  <div class="tipo-linha"><span class="bm-kpi"><b style="margin:0">R$ 1.250,00</b></span><code>600 · -0.03em · tabular</code></div>
+ </div>
+</section>
+
+<section class="bm-secao">
+ <span class="num">06 · COMPONENTES</span>
+ <h2 class="bm-h2">As peças</h2>
+ <p class="bm-sub">Todas prontas em bm-2.0.css, com o mesmo nome de classe.</p>
+ <div class="g2">
+  <div class="bm-card"><span class="bm-rotulo">Botões e etiquetas</span>
+   <div class="linha-flex" style="margin-top:14px"><button class="bm-btn principal">Principal</button><button class="bm-btn">Secundário</button><button class="bm-btn pilula">Pílula</button><a class="bm-tag" href="#">Abrir criativo ↗</a></div>
+   <p class="legenda">.bm-btn · .bm-btn.principal · .bm-btn.pilula · .bm-tag</p></div>
+  <div class="bm-card"><span class="bm-rotulo">Campo</span>
+   <div class="linha-flex" style="margin-top:14px"><label style="flex:1"><span class="bm-rotulo" style="display:block;margin-bottom:4px">Público</span><select class="bm-campo" style="width:100%"><option>Todos</option><option>Frio</option><option>Quente</option></select></label></div>
+   <p class="legenda">.bm-campo com .bm-rotulo em cima</p></div>
+ </div>
+ <div class="g4" style="margin-top:16px">
+  <div class="bm-card bm-kpi"><small>Investimento</small><b>R$ 1.250,00</b></div>
+  <div class="bm-card bm-kpi"><small>Leads no Meta</small><b>830</b></div>
+  <div class="bm-card bm-kpi destaque"><small>Custo por lead</small><b>R$ 1,51</b></div>
+  <div class="bm-card bm-kpi"><small>% na comunidade</small><b>58,4%</b></div>
+ </div>
+ <p class="legenda">.bm-card.bm-kpi · o terceiro usa .destaque (um por tela, no número que mais importa)</p>
+ <div class="g2" style="margin-top:16px">
+  <div class="bm-card"><span class="bm-rotulo">Funil</span>
+   <div class="funil"><div class="bm-etapa" style="--c:#4C1D95"><span>Impressões</span><b>32.400</b></div><div class="bm-etapa" style="--c:#5B21B6"><span>Cliques</span><b>1.420</b></div><div class="bm-etapa" style="--c:#6D28D9"><span>Visitas</span><b>1.180</b></div><div class="bm-etapa" style="--c:#7C3AED"><span>Leads</span><b>830</b></div></div></div>
+  <div class="bm-card barras"><span class="bm-rotulo">Barras</span>
+   <div style="margin-top:12px"><div class="l"><span>Anúncios</span><span class="bm-barra" style="width:92%"></span><b>830</b></div><div class="l"><span>Orgânico</span><span class="bm-barra apoio" style="width:72%"></span><b>610</b></div></div>
+   <p class="legenda">.bm-barra · .bm-barra.apoio (2ª série)</p></div>
+ </div>
+ <div class="bm-card" style="margin-top:16px;padding:8px 10px"><table class="bm-tabela"><thead><tr><th>Criativo</th><th>Investimento</th><th>Leads</th><th>Custo por lead</th></tr></thead><tbody>
+  <tr class="on"><td>ADV01_CAMPANHA_CAP_CRIATIVO A_0.30<br><a class="bm-tag" href="#" style="margin-top:4px">Abrir criativo ↗</a></td><td>R$ 240,00</td><td>150</td><td>R$ 1,60</td></tr>
+  <tr><td>ADV02_CAMPANHA_CAP_CRIATIVO B_0.20</td><td>R$ 130,00</td><td>100</td><td>R$ 1,30</td></tr>
+  <tr><td>ADV03_CAMPANHA_CAP_CRIATIVO C_0.45</td><td>R$ 90,00</td><td>75</td><td>R$ 1,20</td></tr></tbody></table></div>
+ <div class="bm-aviso" style="margin-top:16px">.bm-aviso · para observações e avisos dentro do conteúdo, no tom roxo do destaque.</div>
+</section>
+
+<section class="bm-secao">
+ <span class="num">07 · LAYOUT</span>
+ <h2 class="bm-h2">Como as peças se encaixam</h2>
+ <p class="bm-sub">Painel: cabeçalho escuro, filtros em barra de vidro, menu lateral de visões e conteúdo ao lado. Página: cabeçalho escuro, seções no fundo com luz e rodapé escuro.</p>
+ <div class="mini-painel">
+  <div class="bm-hero"><span class="bm-eyebrow" style="margin-bottom:6px">Painel de resultados</span><div class="bm-h2 bm-degrade" style="margin:0">Nome do projeto</div></div>
+  <div class="bm-barra-vidro" style="padding:10px 16px;display:flex;gap:10px"><span class="bm-btn" style="min-height:34px">Todo o período</span><span class="bm-btn" style="min-height:34px">Público: Todos</span><span class="bm-btn pilula" style="min-height:34px">Limpar filtros</span></div>
+  <div class="corpo"><nav class="bm-menu" aria-label="Exemplo"><a aria-current="page">Visão completa</a><a>Resultado geral</a><a>Anúncios</a><a>Orgânico</a></nav>
+   <div class="g3"><div class="bm-card bm-kpi"><small>Cadastros</small><b>1.440</b></div><div class="bm-card bm-kpi destaque"><small>Custo por lead</small><b>R$ 1,51</b></div><div class="bm-card bm-kpi"><small>Na comunidade</small><b>841</b></div></div></div>
+ </div>
+ <p class="legenda">Painéis usam a <b>versão compacta</b> (classe .bm-compacto no body): raios 14px, cards e textos menores, para o principal caber na primeira tela.</p>
+</section>
+
+<section class="bm-secao">
+ <span class="num">08 · MOVIMENTO</span>
+ <h2 class="bm-h2">Pouco e suave</h2>
+ <p class="bm-sub">Seções entram subindo 10px em 0,5s (.bm-sobe), uma após a outra com 60ms de intervalo. Passar o mouse muda contorno e fundo em 0,2s. Nada pisca nem pula, e tudo para quando a pessoa pede menos movimento no sistema.</p>
+</section>
+
+<section class="bm-secao">
+ <span class="num">09 · REGRAS</span>
+ <h2 class="bm-h2">Faça e não faça</h2>
+ <div class="g2">
+  <div class="faz"><b>Faça</b><ul><li>Um card .destaque por tela, no número principal</li><li>Laranja só para comparar uma segunda série</li><li>Cabeçalho sempre escuro, nos dois temas</li><li>Números com tabular-nums e moeda R$</li><li>Testar a peça no claro e no escuro</li></ul></div>
+  <div class="nfaz"><b>Não faça</b><ul><li>Borda chapada de 1px no lugar do anel</li><li>Sombras pesadas ou coloridas fora do botão principal</li><li>Degradê no texto fora do cabeçalho escuro</li><li>Laranja como cor de marca</li><li>Distorcer o logo ou trocar a fonte da assinatura</li></ul></div>
+ </div>
+</section>
+
+<section class="bm-secao">
+ <span class="num">10 · TOM DE VOZ</span>
+ <h2 class="bm-h2">Igual à 1.0</h2>
+ <p class="bm-sub">Direto, com dados e com o próximo passo. Toda afirmação traz número, período e fonte. Português do Brasil, sem travessão nos textos para o público.</p>
+</section>
+
+</main>
+
+<footer><div class="w"><div class="bm-marca"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/></svg><b>BM</b><i></i><span>MÍDIAS</span></div><span>Identidade Visual 2.0 · Dezembro 2026 · rafael@britomidias.com.br</span></div></footer>
+
+<script>
+document.querySelectorAll('.tema button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme});
+</script>
+</body>
+</html>
