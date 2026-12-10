@@ -171,6 +171,11 @@ details .tbl{margin-top:8px}
 #t-cri .pc{text-align:left;min-width:120px}
 .pb{display:flex;align-items:center;gap:8px}.pb i{height:8px;border-radius:0 4px 4px 0;background:var(--s5);display:block;min-width:1px}
 .day .d{font-size:16px}
+a.peca{color:var(--roxo-forte);font-weight:600;text-decoration:underline;text-decoration-color:var(--roxo-claro);text-underline-offset:3px;text-decoration-thickness:1px}
+a.peca::after{content:"\00a0\2197";content:"\00a0\2197" / "";font-size:.85em}
+a.peca:hover{text-decoration-thickness:2px}
+a.peca:focus-visible{outline:2px solid var(--roxo);outline-offset:2px;border-radius:3px}
+#t-cri a.peca{font-weight:400}
 .todo .it>.chip{align-self:start;justify-self:start}
 @media (max-width:780px){
  .regras{grid-template-columns:1fr}
@@ -294,7 +299,7 @@ details .tbl{margin-top:8px}
 <section>
   <div class="eyebrow">Criativos</div>
   <h2>Um criativo leva 29% da verba e vende mais caro que a média</h2>
-  <p class="muted">O ADI20 custa R$&nbsp;89 por ingresso. Todos os outros, juntos, custam R$&nbsp;52. São 26 imagens e 1 vídeo; no MEIF004, os vídeos fizeram 87% das compras.</p>
+  <p class="muted">O <a class="peca" href="https://drive.google.com/file/d/1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn/view" target="_blank" rel="noopener">ADI20</a> custa R$&nbsp;89 por ingresso. Todos os outros, juntos, custam R$&nbsp;52. São 26 imagens e 1 <a class="peca" href="https://drive.google.com/file/d/1dghpIB74sq3FxKaB9mZKMJffpy7IF8Mc/view" target="_blank" rel="noopener">vídeo</a>; no MEIF004, os vídeos fizeram 87% das compras.</p>
   <div class="filtros">
     <div class="seg" role="group" aria-label="Campanha" data-f="c"><button type="button" data-v="0" aria-pressed="true">Todas as campanhas</button><button type="button" data-v="1" aria-pressed="false">[01] Advantage+</button><button type="button" data-v="2" aria-pressed="false">[02] Quente</button></div>
     <div class="seg" role="group" aria-label="Página" data-f="p"><button type="button" data-v="0" aria-pressed="true">Páginas A e B</button><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="false">B</button></div>
@@ -303,6 +308,7 @@ details .tbl{margin-top:8px}
   <p class="res" id="res" aria-live="polite"></p>
   <div class="tbl"><table id="t-cri"><thead><tr><th>Criativo</th><th>Investido</th><th>Custo por ingresso</th><th>Ingressos</th><th class="pc">% da verba</th><th>CTR</th><th>Visitas</th><th class="wl">Situação</th></tr></thead><tbody></tbody></table></div>
   <button type="button" class="mais" id="mais"></button>
+  <p class="foot">Clique no nome para abrir a peça no Drive. As do MEIF005 pedem uma conta com acesso ao Drive do IFB.</p>
   <p class="foot">"Pouco dado" = gastou menos de R$&nbsp;66, o equivalente a um ingresso; ainda não dá para julgar. Ingressos por criativo vêm do pixel, sem contar os bumps, e somam os mesmos 21 da Hotmart. A soma dos anúncios fica centavos abaixo do total das campanhas.</p>
 </section>
 
@@ -325,9 +331,9 @@ details .tbl{margin-top:8px}
   <h2>O que propomos fazer</h2>
   <div class="todo">
     <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Chamar quem não concluiu a compra</h3><p>19 carrinhos, 4 Pix e 1 cartão, por WhatsApp e e-mail.</p></div></div>
-    <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Colocar os vídeos que mais venderam no MEIF004</h3><p>ADV07 "Atende hoje" (174 compras) e ADV08 "Primeiro lote" (98). Conferir antes se citam data ou preço antigos.</p></div></div>
+    <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Colocar os vídeos que mais venderam no MEIF004</h3><p><a class="peca" href="https://drive.google.com/file/d/1NQu1Wak2rwViaACcEFa5cQ08qFJ8dDNW/view" target="_blank" rel="noopener">ADV07 "Atende hoje"</a> (174 compras) e <a class="peca" href="https://drive.google.com/file/d/15Vv5uZPy9AXkfoYchRl2msFgluT7PNqM/view" target="_blank" rel="noopener">ADV08 "Primeiro lote"</a> (98). Conferir antes se citam data ou preço antigos.</p></div></div>
     <div class="it"><span class="chip neu">Até 14/12</span><div class="body"><h3>Manter R$&nbsp;650 por dia</h3><p>Na segunda, se o custo por ingresso estiver até R$&nbsp;66, subir 20%, para R$&nbsp;780 por dia.</p></div></div>
-    <div class="it"><span class="chip neu">14/12</span><div class="body"><h3>Rever o ADI20 e as páginas</h3><p>Se o ADI20 seguir acima de R$&nbsp;66 por ingresso, pausar. Escolher a página só se a diferença se confirmar.</p></div></div>
+    <div class="it"><span class="chip neu">14/12</span><div class="body"><h3>Rever o ADI20 e as páginas</h3><p>Se o <a class="peca" href="https://drive.google.com/file/d/1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn/view" target="_blank" rel="noopener">ADI20</a> seguir acima de R$&nbsp;66 por ingresso, pausar. Escolher a página só se a diferença se confirmar.</p></div></div>
     <div class="it"><span class="chip neu">Corrigir</span><div class="body"><h3>Gravar a origem da venda na Hotmart</h3><p>Passar as UTMs da página para o checkout no campo SCK.</p></div></div>
   </div>
 </section>
@@ -338,7 +344,7 @@ details .tbl{margin-top:8px}
   <div class="agenda">
     <div class="day"><span class="d">Meta de ingressos</span><p>A planilha usa 1.000, provisória, igual ao MEIF004. Para chegar lá seriam cerca de 20 ingressos por dia até 29/01. Em 09/12 foram 8.</p></div>
     <div class="day"><span class="d">Teto de verba</span><p>A R$&nbsp;650 por dia, a mídia chega a cerca de R$&nbsp;38,5 mil com imposto até 29/01.</p></div>
-    <div class="day"><span class="d">Virada do lote 1</span><p>Falta a data. No MEIF004, duas peças de virada tiveram os menores custos entre as que mais venderam.</p></div>
+    <div class="day"><span class="d">Virada do lote 1</span><p>Falta a data. No MEIF004, duas peças de virada tiveram os menores custos entre as que mais venderam: <a class="peca" href="https://drive.google.com/file/d/1b5UKIlDLs5cZloeLeGvwfDme9MYosQAq/view" target="_blank" rel="noopener">AD03</a> e <a class="peca" href="https://drive.google.com/file/d/1lzIlsJn_Rz6AkZrWLPXy32bGetbZP-2_/view" target="_blank" rel="noopener">AD04</a>.</p></div>
     <div class="day"><span class="d">Upsell</span><p>No MEIF004 ele rendeu R$&nbsp;20 mil. No MEIF005 ainda não apareceu nenhuma venda.</p></div>
   </div>
 </section>
@@ -415,6 +421,8 @@ details .tbl{margin-top:8px}
   /* código, campanha, página, gasto, impressões, cliques, visitas, checkouts, ingressos, bumps */
   var R=[["ADI01",1,"A",16.58,330,14,11,2,1,0],["ADI01",1,"B",26.08,447,14,13,1,1,0],["ADI01",2,"A",2.11,47,1,0,0,0,0],["ADI01",2,"B",5.41,118,2,2,0,0,0],["ADI02",1,"A",1.48,18,0,0,0,0,0],["ADI02",1,"B",0.62,14,0,0,0,0,0],["ADI02",2,"A",0.34,10,1,0,0,0,0],["ADI02",2,"B",0.88,10,0,0,0,0,0],["ADI03",1,"A",2.4,47,1,1,0,0,0],["ADI03",1,"B",9.45,136,4,4,0,0,0],["ADI03",2,"A",0.12,6,0,0,0,0,0],["ADI03",2,"B",0.7,8,0,0,0,0,0],["ADI04",1,"A",1.4,41,0,0,0,0,0],["ADI04",1,"B",1.68,20,1,1,0,0,0],["ADI04",2,"A",0.13,2,0,0,0,0,0],["ADI04",2,"B",0.18,9,0,0,0,0,0],["ADI05",1,"A",12.67,249,18,13,2,2,0],["ADI05",1,"B",0.46,5,0,0,0,0,0],["ADI05",2,"A",0.13,7,0,0,0,0,0],["ADI05",2,"B",2.25,14,0,0,0,0,0],["ADI06",1,"A",5.93,96,1,2,0,0,0],["ADI06",1,"B",4.96,81,1,0,0,0,0],["ADI06",2,"A",1.6,23,0,0,0,0,0],["ADI06",2,"B",3.77,32,2,2,0,0,0],["ADI07",1,"A",5.58,69,2,2,0,0,0],["ADI07",1,"B",164.43,1882,54,41,5,3,1],["ADI07",2,"A",13.4,174,4,4,2,1,0],["ADI07",2,"B",4.43,83,0,0,0,0,0],["ADI08",1,"A",1.49,25,1,1,0,0,0],["ADI08",1,"B",5.76,75,1,0,0,0,0],["ADI08",2,"A",2.0,30,1,1,1,1,0],["ADI08",2,"B",27.58,240,10,10,0,0,0],["ADI09",1,"A",1.08,3,0,0,0,0,0],["ADI09",1,"B",1.2,13,0,0,0,0,0],["ADI09",2,"A",0.03,5,0,0,0,0,0],["ADI09",2,"B",0.08,2,0,0,0,0,0],["ADI10",1,"A",0.78,15,0,0,0,0,0],["ADI10",1,"B",0.0,1,0,0,0,0,0],["ADI10",2,"A",0.0,0,0,0,0,0,0],["ADI10",2,"B",0.0,0,0,0,0,0,0],["ADI11",1,"A",13.92,169,8,8,1,1,0],["ADI11",1,"B",1.12,26,2,0,0,0,0],["ADI11",2,"A",7.87,71,5,5,1,1,0],["ADI11",2,"B",4.02,49,0,0,0,0,0],["ADI12",1,"A",30.09,548,12,10,2,0,0],["ADI12",1,"B",10.67,289,5,5,0,0,0],["ADI12",2,"A",4.02,97,1,1,0,0,0],["ADI12",2,"B",6.12,135,7,8,2,0,0],["ADI13",1,"A",7.84,142,2,3,0,0,0],["ADI13",1,"B",29.15,482,11,11,1,1,0],["ADI13",2,"A",6.96,126,3,1,0,0,0],["ADI13",2,"B",21.4,321,3,3,0,0,0],["ADI14",1,"A",1.34,20,1,0,0,0,0],["ADI14",1,"B",7.16,150,5,5,1,0,0],["ADI14",2,"A",7.14,127,2,1,0,0,0],["ADI14",2,"B",4.98,113,1,1,0,0,0],["ADI15",1,"A",5.33,94,3,3,0,0,0],["ADI15",1,"B",3.1,55,4,3,0,0,0],["ADI15",2,"A",4.63,90,4,1,0,0,0],["ADI15",2,"B",2.43,28,0,0,0,0,0],["ADI16",1,"A",7.9,95,1,1,0,0,0],["ADI16",1,"B",5.29,33,0,0,0,0,0],["ADI16",2,"A",5.13,52,2,2,1,0,0],["ADI16",2,"B",3.4,39,1,1,0,0,0],["ADI17",1,"A",0.66,17,0,0,0,0,0],["ADI17",1,"B",5.89,74,0,0,0,0,0],["ADI17",2,"A",1.29,11,0,0,0,0,0],["ADI17",2,"B",0.0,1,0,0,0,0,0],["ADI18",1,"A",1.3,27,2,1,0,0,0],["ADI18",1,"B",10.11,111,4,4,0,0,0],["ADI18",2,"A",1.01,18,0,0,0,0,0],["ADI18",2,"B",1.24,11,0,0,0,0,0],["ADI19",1,"A",4.06,71,2,3,1,1,0],["ADI19",1,"B",6.13,79,2,2,0,0,0],["ADI19",2,"A",0.11,9,0,0,0,0,0],["ADI19",2,"B",3.43,52,1,1,0,0,0],["ADI20",1,"A",277.45,3609,112,93,8,4,0],["ADI20",1,"B",30.06,333,11,7,2,0,0],["ADI20",2,"A",5.6,101,1,1,0,0,0],["ADI20",2,"B",1.1,17,0,0,0,0,0],["ADI21",1,"A",3.0,34,0,0,0,0,0],["ADI21",1,"B",2.56,46,1,1,0,0,0],["ADI21",2,"A",2.07,39,0,6,0,1,0],["ADI21",2,"B",17.61,201,10,7,1,0,0],["ADI22",1,"A",0.28,4,0,0,0,0,0],["ADI22",1,"B",0.74,21,1,0,0,0,0],["ADI22",2,"A",0.01,1,0,0,0,0,0],["ADI22",2,"B",0.0,0,0,0,0,0,0],["ADI23",1,"A",14.04,175,2,2,0,0,0],["ADI23",1,"B",40.26,457,7,7,1,2,1],["ADI23",2,"A",2.27,33,1,1,0,0,0],["ADI23",2,"B",3.63,45,1,0,0,0,0],["ADI24",1,"A",22.31,212,9,6,1,0,0],["ADI24",1,"B",14.99,187,7,5,0,0,0],["ADI24",2,"A",9.27,106,1,0,0,0,0],["ADI24",2,"B",2.58,33,0,0,0,0,0],["ADI25",1,"A",0.43,3,0,0,0,0,0],["ADI25",1,"B",0.43,5,0,0,0,0,0],["ADI25",2,"A",0.27,6,0,0,0,0,0],["ADI25",2,"B",0.09,7,0,0,0,0,0],["ADI26",1,"A",28.45,216,8,4,1,0,0],["ADI26",1,"B",10.67,162,4,5,0,0,0],["ADI26",2,"A",0.65,16,0,0,0,0,0],["ADI26",2,"B",0.84,21,0,0,0,0,0],["ADV01",1,"A",2.85,43,0,0,0,0,0],["ADV01",1,"B",28.85,282,14,13,1,1,0],["ADV01",2,"A",0.47,6,0,0,0,0,0],["ADV01",2,"B",0.0,0,0,0,0,0,0]];
   var N={ADI01:"Bioquímica e biofísica",ADI02:"O básico já não é suficiente",ADI03:"Dois dias de imersão",ADI04:"Comece 2027",ADI05:"Comece 2027 V2",ADI06:"Comece 2027 saúde integrativa",ADI07:"Inflamação tema central",ADI08:"Inflamação tema central V2",ADI09:"Casos complexos",ADI10:"Seus casos estão mais complexos",ADI11:"Um convite",ADI12:"Bioquímica, imunologia e biofísica",ADI13:"Bioquímica, imunologia e biofísica V2",ADI14:"Atualização séria",ADI15:"Experiência de imersão",ADI16:"Dois dias para mudar seu olhar",ADI17:"Mais profundidade",ADI18:"Ir além dos sintomas",ADI19:"Fim de semana de aprofundamento",ADI20:"Por trás da inflamação crônica",ADI21:"Por trás da inflamação",ADI22:"Evoluir no consultório",ADI23:"Informação não é raciocínio clínico",ADI24:"Dois dias de imersão V2",ADI25:"O básico já não é suficiente V2",ADI26:"Inflamação tema central V3",ADV01:"Mecanismos inflamatórios (vídeo)"};
+  /* arquivo de cada criativo no Drive */
+  var L0={"ADV01":"1dghpIB74sq3FxKaB9mZKMJffpy7IF8Mc","ADI01":"1wojzBF07wWcrDWuhbmCeTFYIjuysjsfL","ADI02":"1aq3-gAZv8q73hZoMe5Ip_Jy7q4ptoiNS","ADI03":"1UR63Ahma_4Fam1x72sn4HLyIOM4MdASv","ADI04":"1mpi8itKexstLHsz39w1WuEDN5IjXgXXF","ADI05":"1LWgjdAO8J2pEsCuLa__JLLRGUZiz8tf-","ADI06":"1-S5GidvL0dc8d4UYXIfNFFZUDqTBTC1G","ADI07":"11knHo__fPXCbErHSl7tkNIsOvJKL0_eO","ADI08":"1WRZQsr-X4DdDIngJX1PjPSCip1HzZVvK","ADI09":"18JeqW1RGGjZlhAWTuYudaWRG69pbqCcO","ADI10":"1tXdOCCzZThtWVMkDudDo3fpL1nWpZ_NI","ADI11":"1QyBQ2YL_MoDW2AQkCgGBGDxBAbxB1EIO","ADI12":"1mCOi3SzbUSSCLhjq47tWwyynIa206bUY","ADI13":"1VfrrnnUFJWGJ708by5kFf2XEoAPJRigu","ADI14":"1kX5lwFs8aWls_2zfccg5ey-ePe1fim3x","ADI15":"1-zWqxmdmwa8MqAqCFQ8B40QjHvK5k14o","ADI16":"1hO5AUE0cCRFbIcSDmlRQpDaEzmTxIW75","ADI17":"1j_Gpu4cNoj8X1BV0Txgl43afv5yU4mKR","ADI18":"1JIuHxucq5AXDpk6xqme8afksEmO_fPU8","ADI19":"1_4BMnaJ5M7N7GApqBOWKjq-P1v4X0Bh0","ADI20":"1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn","ADI21":"1Yy8t21oxxud3fLVq9hOaoMufLnC_wMq0","ADI22":"1yqriURkMD0ixevQVahuEZuVye0KaNgZm","ADI23":"1KNQuAxA20VUlsBEZ_3qOavwDRlSQuaZ-","ADI24":"1Wq2GeCNhgtMy1qa-6SlpkMSv-nXRd9zO","ADI25":"1mWTbOecB1_43LF761NuogC8at8H3DN8n","ADI26":"1JfsSk0DNT5W9LDXIqOQe6diFH_p5Khzo"};
   var F={c:"0",p:"0"},todos=false,ord=document.getElementById("ord"),tb=document.querySelector("#t-cri tbody"),mais=document.getElementById("mais"),res=document.getElementById("res");
   function sit(a){
     if(a.g<66)return["neu","Pouco dado"];
@@ -433,7 +441,7 @@ details .tbl{margin-top:8px}
     var mx=Math.max.apply(null,L.map(function(a){return a.g}));
     tb.textContent="";
     (todos?L:L.slice(0,10)).forEach(function(a){
-      var tr=el("tr"),c=el("td");c.appendChild(el("b",null,a.n));c.appendChild(document.createTextNode(" "+(N[a.n]||"")));tr.appendChild(c);
+      var tr=el("tr"),c=el("td"),k=el("a","peca");k.href="https://drive.google.com/file/d/"+L0[a.n]+"/view";k.target="_blank";k.rel="noopener";k.appendChild(el("b",null,a.n));k.appendChild(document.createTextNode(" "+(N[a.n]||"")));c.appendChild(k);tr.appendChild(c);
       tr.appendChild(el("td",null,brl(a.g)));
       tr.appendChild(el("td",null,a.i?brl(a.g/a.i):"–"));
       tr.appendChild(el("td",null,a.i+(a.b?" + "+a.b+" bump"+(a.b>1?"s":""):"")));
