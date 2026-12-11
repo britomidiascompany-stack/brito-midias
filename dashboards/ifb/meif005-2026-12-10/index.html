@@ -184,6 +184,47 @@ a.peca:focus-visible{outline:2px solid var(--roxo);outline-offset:2px;border-rad
  .kpi .to{font-size:21px}
  #t-cri{min-width:740px}#t-cri td:first-child{min-width:128px;font-size:13px}#t-cri th,#t-cri td{padding-inline:9px}
 }
+/* ACOMPANHAMENTO DIÁRIO */
+[hidden]{display:none!important}
+.periodo{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha);box-shadow:0 6px 18px -14px rgba(20,16,24,.35)}
+.periodo .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+.datas{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
+.datas label{font-size:13px;color:var(--cinza);display:inline-flex;gap:6px;align-items:center}
+.datas input{font:600 13px var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--linha);border-radius:100px;padding:6px 10px;color-scheme:inherit}
+.datas input:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.datas.on input{border-color:var(--roxo);box-shadow:0 0 0 1px var(--roxo)}
+.cmp{font-size:13px;color:var(--cinza);max-width:none}
+.cmp b{color:var(--ink);font-weight:600}
+.aviso{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--linha)}
+.aviso .wrap{padding-block:10px;font-size:14px;font-weight:600}
+.kpi .to{font-variant-numeric:tabular-nums}
+.kpi .dl{margin-top:2px}
+.chip .ar{font-size:10px}
+#t-comp td:nth-child(5),#t-comp th:nth-child(5){text-align:left}
+#t-comp td:last-child{color:var(--cinza)}
+.rolar{max-height:460px;overflow:auto}
+.rolar thead th{position:sticky;top:0;z-index:1}
+tfoot td{font-weight:700;background:var(--bg-soft)}
+tr.hoje td{color:var(--cinza)}
+.chart svg.larga{min-width:640px}
+.chart svg .sel{fill:var(--s5)}
+.chart svg .fora{fill:var(--s-neutro)}
+.chart svg .parcial{opacity:.5}
+.chart svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart svg .pt{stroke:var(--bg);stroke-width:2}
+.chart svg .cross{stroke:var(--cinza);stroke-width:1;stroke-dasharray:3 3}
+.chart svg .lab5{font-weight:700}
+.hb .l{grid-template-columns:96px minmax(0,1fr)}
+.vazio{border:1px dashed var(--linha);border-radius:12px;padding:18px;color:var(--cinza);font-size:14px}
+td .sem{color:var(--cinza);font-size:12px;margin-left:4px}
+@media (max-width:780px){
+ .periodo .wrap{gap:8px}
+ #pre{width:100%}
+ .datas{width:100%;justify-content:space-between}
+ .datas label{flex:1}.datas input{flex:1;min-width:0}
+ .cmp{width:100%}
+}
+@media (max-width:780px){.periodo{position:static;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -194,159 +235,119 @@ a.peca:focus-visible{outline:2px solid var(--roxo);outline-offset:2px;border-rad
       <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4L50 33M90 27L65 59M90 73L65 59M50 96L50 59M10 73L35 59M10 27L35 59"/></svg>
       <b>BM</b><span class="bar"></span><span class="m">MÍDIAS</span>
     </div>
-    <div class="eyebrow">IFB · Lançamento MEIF005 · primeira leitura</div>
-    <h1>Começo bom: ingresso a R$&nbsp;59, contra R$&nbsp;146 na edição anterior</h1>
-    <p>São só 41 horas no ar e 21 ingressos. O custo subiu depois do primeiro dia, então a recomendação é segurar a verba até segunda, 14/12, antes de aumentar.</p>
-    <div class="pills"><span class="pill">No ar desde 08/12, 18h38</span><span class="pill">Dados até 10/12, 12h10</span><span class="pill">Evento 30 e 31/01/2027</span><span class="pill">Uso interno</span></div>
+    <div class="eyebrow">IFB · Lançamento MEIF005 · acompanhamento diário</div>
+    <h1 id="h-tit">Carregando os dados de hoje…</h1>
+    <p id="h-sub">Os números vêm da planilha do lançamento e da Hotmart. Leva alguns segundos.</p>
+    <div class="pills" id="h-pills"><span class="pill">No ar desde 08/12, 18h38</span><span class="pill" id="p-atual">Carregando…</span><span class="pill">Atualiza todo dia às 11h</span><span class="pill">Evento 30 e 31/01/2027</span><span class="pill">Uso interno</span></div>
   </div>
 </header>
 
-<main>
+<div class="periodo" id="periodo" hidden>
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Período" id="pre">
+      <button type="button" data-p="hoje" aria-pressed="false">Hoje</button>
+      <button type="button" data-p="ontem" aria-pressed="false">Ontem</button>
+      <button type="button" data-p="3d" aria-pressed="false">3 dias</button>
+      <button type="button" data-p="7d" aria-pressed="false">7 dias</button>
+      <button type="button" data-p="tudo" aria-pressed="true">Tudo</button>
+    </div>
+    <div class="datas">
+      <label>De <input type="date" id="de"></label>
+      <label>até <input type="date" id="ate"></label>
+    </div>
+    <p class="cmp" id="cmp" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" hidden><div class="wrap" id="aviso-txt"></div></div>
+
+<main id="conteudo" hidden>
 <div class="wrap">
 
 <section>
-  <div class="eyebrow">Resumo</div>
-  <div class="kpis">
-    <div class="kpi"><span class="lab">Investimento</span><span class="to">R$&nbsp;1.239,95</span><span class="det">Com imposto. Na plataforma: R$&nbsp;1.089,30</span></div>
-    <div class="kpi"><span class="lab">Ingressos</span><span class="to">21</span><span class="det">Mais 2 order bumps de R$&nbsp;197</span></div>
-    <div class="kpi"><span class="lab">Custo por ingresso</span><span class="to">R$&nbsp;59,05</span><span class="det">MEIF004 inteiro: R$&nbsp;146,43</span></div>
-    <div class="kpi"><span class="lab">Faturamento</span><span class="to">R$&nbsp;1.385,68</span><span class="det">R$&nbsp;1,12 para cada R$&nbsp;1 investido</span></div>
-  </div>
-  <p class="verdict">A venda bruta já cobre a mídia. Depois das taxas da Hotmart e da coprodução, ainda não: voltam R$&nbsp;0,82 para cada R$&nbsp;1.</p>
-  <p class="foot">Todos os valores desta página incluem o imposto de 13,83% sobre a mídia. Ingressos e faturamento vêm da Hotmart.</p>
+  <div class="eyebrow">Resumo do período</div>
+  <h2 id="r-tit"></h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="foot">Todos os valores incluem o imposto de <span id="r-imp">13,83%</span> sobre a mídia. Ingressos e faturamento vêm da Hotmart, pela data em que o pagamento foi aprovado, já sem reembolsos. As setas comparam com o período anterior de mesmo tamanho.</p>
+</section>
+
+<section>
+  <div class="eyebrow">O que melhorou e o que piorou</div>
+  <h2 id="c-tit"></h2>
+  <p class="verdict" id="c-resumo"></p>
+  <div class="tbl"><table id="t-comp"><thead><tr><th>Métrica</th><th id="c-h1">Período</th><th id="c-h2">Anterior</th><th>Variação</th><th class="wl">Leitura</th><th>MEIF004 inteiro</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot" id="c-nota"></p>
 </section>
 
 <section>
   <div class="eyebrow">Régua de verba</div>
-  <h2>Hoje o custo está na faixa de subir, mas com pouca folga</h2>
-  <div class="regua" role="img" aria-label="Régua do custo por ingresso: até R$&nbsp;66 pode subir, de R$&nbsp;66 a R$&nbsp;102 manter, acima de R$&nbsp;102 reduzir. O MEIF005 está em R$&nbsp;59 e o MEIF004 fechou em R$&nbsp;146.">
-    <div class="marks"><span class="mk" style="left:36.9%"><b>MEIF005</b> R$&nbsp;59</span><span class="mk" style="left:91.5%"><b>MEIF004</b> R$&nbsp;146</span></div>
-    <div class="faixas"><i class="f ok" style="width:41.25%"></i><i class="f warn" style="width:22.5%"></i><i class="f bad" style="width:36.25%"></i></div>
-    <div class="cortes"><span style="left:0">R$&nbsp;0</span><span style="left:41.25%">R$&nbsp;66</span><span style="left:63.75%">R$&nbsp;102</span></div>
+  <h2 id="g-tit"></h2>
+  <div class="regua" aria-hidden="true">
+    <div class="marks" id="g-marks"></div>
+    <div class="faixas" id="g-faixas"><span class="f ok"></span><span class="f warn"></span><span class="f bad"></span></div>
+    <div class="cortes" id="g-cortes"></div>
   </div>
   <div class="regras">
-    <div><span class="chip ok">Até R$&nbsp;66 · subir 20%</span><p>É o que cada ingresso fatura hoje, com os bumps.</p></div>
-    <div><span class="chip warn">R$&nbsp;66 a R$&nbsp;102 · manter</span><p>R$&nbsp;102 foi o que cada ingresso rendeu no MEIF004, com bumps e upsell.</p></div>
-    <div><span class="chip bad">Acima de R$&nbsp;102 · reduzir</span><p>Se ficar 3 dias seguidos nessa faixa.</p></div>
+    <div><span class="chip ok" id="g-r1"></span><p id="g-p1"></p></div>
+    <div><span class="chip warn" id="g-r2"></span><p>R$&nbsp;102 foi o que cada ingresso rendeu no MEIF004, com bumps e upsell.</p></div>
+    <div><span class="chip bad">Acima de R$&nbsp;102 · reduzir</span><p>Se ficar 3 dias seguidos nessa faixa. A tabela do dia a dia mostra a faixa de cada dia.</p></div>
   </div>
-  <p class="foot">Régua proposta pela Brito Mídias, ainda sem aprovação.</p>
+  <p class="foot">Régua proposta pela Brito Mídias, ainda sem aprovação. O marcador usa o custo por ingresso do período escolhido.</p>
 </section>
 
 <section>
   <div class="eyebrow">Dia a dia</div>
-  <h2>O primeiro dia foi muito barato, e o segundo, caro</h2>
+  <h2 id="d-tit"></h2>
   <div class="charts">
-    <div class="chart"><h3>Custo por ingresso</h3><span class="sub">10/12 parcial, até 12h10</span><div class="scroll"><svg id="c-custo" class="peq" role="img" aria-label="Custo por ingresso: R$&nbsp;20,95 em 08/12, R$&nbsp;79,91 em 09/12 e R$&nbsp;67,86 em 10/12 parcial"></svg></div></div>
-    <div class="chart"><h3>Custo por mil impressões (CPM)</h3><span class="sub">10/12 parcial, até 12h10</span><div class="scroll"><svg id="c-cpm" class="peq" role="img" aria-label="CPM: R$&nbsp;62,27 em 08/12, R$&nbsp;83,58 em 09/12 e R$&nbsp;95,48 em 10/12 parcial"></svg></div></div>
+    <div class="chart"><h3>Investimento por dia</h3><div class="sub">Com imposto. Em roxo, os dias do período escolhido.</div><div class="scroll"><svg id="c-inv" role="img" aria-label="Investimento por dia"></svg></div></div>
+    <div class="chart"><h3>Custo por ingresso por dia</h3><div class="sub">Dia sem ingresso fica sem barra.</div><div class="scroll"><svg id="c-custo" role="img" aria-label="Custo por ingresso por dia"></svg></div></div>
   </div>
-  <div class="tbl"><table>
-    <thead><tr><th>Dia</th><th>Investimento</th><th>Ingressos</th><th>Custo por ingresso</th><th>Faturamento</th><th>Retorno</th><th>CTR</th></tr></thead>
-    <tbody>
-      <tr><td>08/12, desde 18h38</td><td>R$&nbsp;125,71</td><td>6</td><td>R$&nbsp;20,95</td><td>R$&nbsp;479,00</td><td>3,81</td><td>3,96%</td></tr>
-      <tr><td>09/12</td><td>R$&nbsp;639,25</td><td>8</td><td>R$&nbsp;79,91</td><td>R$&nbsp;375,68</td><td>0,59</td><td>2,60%</td></tr>
-      <tr><td>10/12, até 12h10</td><td>R$&nbsp;474,99</td><td>7</td><td>R$&nbsp;67,86</td><td>R$&nbsp;531,00</td><td>1,12</td><td>2,77%</td></tr>
-      <tr class="hl"><td>Total</td><td>R$&nbsp;1.239,95</td><td>21</td><td>R$&nbsp;59,05</td><td>R$&nbsp;1.385,68</td><td>1,12</td><td>2,85%</td></tr>
-    </tbody></table></div>
-  <p class="foot">Em 09/12, às 10h41, a campanha [01] subiu de R$&nbsp;300 para R$&nbsp;500 por dia. Às 12h53 entrou a [02], com R$&nbsp;150. Os dias 08 e 10 têm um bump de R$&nbsp;197 cada, e isso puxa o retorno desses dias.</p>
+  <div class="tbl rolar"><table id="t-dias"><thead><tr><th>Dia</th><th>Investimento</th><th>Ingressos</th><th>Custo por ingresso</th><th>Faturamento</th><th>Retorno</th><th>CTR</th><th class="wl">Faixa da régua</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <p class="foot" id="d-nota"></p>
 </section>
 
 <section>
-  <div class="eyebrow">Comparação</div>
-  <h2>Por enquanto, o ingresso mais barato entre os lançamentos comparados</h2>
+  <div class="eyebrow">Comparação com outros lançamentos</div>
+  <h2 id="m-tit"></h2>
   <div class="charts">
-    <div class="chart wide"><h3>Custo por ingresso em cada lançamento</h3><span class="sub">MEIF005 com 41 horas; os outros, lançamento inteiro</span><div id="c-lanc" class="hb"></div></div>
+    <div class="chart wide"><h3>Custo por compra, por dia de campanha</h3><div class="sub">Compras do pixel, com bumps, e investimento com imposto. Dia 1 do MEIF005 = 08/12, que começou às 18h38. O dia de hoje fica de fora porque está pela metade. O gráfico mostra uma semana à frente do MEIF005, para comparar o que vem.</div>
+      <div class="legend"><span><i style="background:var(--s5)"></i>MEIF005</span><span><i style="background:var(--s4)"></i>MEIF004</span></div>
+      <div class="scroll"><svg id="c-m4" class="larga" role="img" aria-label="Custo por compra por dia de campanha, MEIF005 e MEIF004"></svg></div></div>
+    <div class="chart wide"><h3>Custo por ingresso em cada lançamento</h3><div class="sub">MEIF005 desde o início; os outros, lançamento inteiro.</div><div class="hb" id="c-lanc"></div></div>
   </div>
-  <div class="tbl"><table>
-    <thead><tr><th>Etapa</th><th>MEIF005</th><th>MEIF004</th><th class="wl">Leitura</th></tr></thead>
-    <tbody>
-      <tr><td>CPM</td><td>R$&nbsp;84,68</td><td>R$&nbsp;96,89</td><td class="wrapc">Mais barato no total, mas subindo a cada dia.</td></tr>
-      <tr><td>Clique no link (CTR)</td><td>2,85%</td><td>2,15%</td><td class="wrapc">Os anúncios chamam mais atenção.</td></tr>
-      <tr><td>Clique → página aberta</td><td>83,9%</td><td>72,0%</td><td class="wrapc">Menos gente desiste antes de a página abrir.</td></tr>
-      <tr><td>Página → checkout</td><td>10,9%</td><td>13,0%</td><td class="wrapc">Único ponto pior que na edição anterior.</td></tr>
-      <tr><td>Checkout → ingresso</td><td>55,3%</td><td>30,6%</td><td class="wrapc">Quem chega ao checkout compra bem mais.</td></tr>
-      <tr class="hl"><td>Página → ingresso</td><td>6,0%</td><td>4,0%</td><td class="wrapc">De cada 100 visitas, 6 viram ingresso.</td></tr>
-    </tbody></table></div>
-  <p class="foot">No MEIF004 as conversões usam as compras do pixel. No MEIF005, os ingressos da Hotmart.</p>
-
-  <h3 class="sep">O alerta do MEIF004: lá o começo também foi barato</h3>
-  <p class="muted">No segundo dia a verba subiu quase 4 vezes, e o custo por compra mais que dobrou. Ele só voltou à faixa de R$&nbsp;70 entre o 8º e o 10º dia, com menos verba e vídeos novos. É uma coincidência forte, não uma prova de causa.</p>
-  <div class="legend"><span><i style="background:var(--s5)"></i>MEIF005</span><span><i style="background:var(--s4)"></i>MEIF004</span></div>
-  <div class="charts">
-    <div class="chart"><h3>Custo por compra, por dia de campanha</h3><span class="sub">Compras do pixel, com bumps</span><div class="scroll"><svg id="c-d-custo" role="img" aria-label="Custo por compra nos dez primeiros dias: no MEIF004 vai de R$&nbsp;54 para R$&nbsp;179 no terceiro dia e volta a cerca de R$&nbsp;70 no oitavo. No MEIF005 foi R$&nbsp;18, R$&nbsp;80 e R$&nbsp;59."></svg></div></div>
-    <div class="chart"><h3>Investimento, por dia de campanha</h3><span class="sub">Com imposto</span><div class="scroll"><svg id="c-d-inv" role="img" aria-label="Investimento nos dez primeiros dias: no MEIF004 vai de R$&nbsp;1.035 para R$&nbsp;3.912 no segundo dia. No MEIF005 foi R$&nbsp;126, R$&nbsp;639 e R$&nbsp;475."></svg></div></div>
-  </div>
-  <details><summary>Ver os números dos dois gráficos</summary><div class="tbl"><table id="t-dias"><thead><tr><th>Dia de campanha</th><th>MEIF005 investimento</th><th>MEIF005 custo por compra</th><th>MEIF004 investimento</th><th>MEIF004 custo por compra</th></tr></thead><tbody></tbody></table></div></details>
+  <details><summary>Ver os números por dia de campanha</summary>
+    <div class="tbl"><table id="t-m4"><thead><tr><th>Dia de campanha</th><th>MEIF005 investimento</th><th>MEIF005 custo por compra</th><th>MEIF004 investimento</th><th>MEIF004 custo por compra</th></tr></thead><tbody></tbody></table></div>
+  </details>
 </section>
 
 <section>
   <div class="eyebrow">Campanhas e páginas</div>
-  <h2>Campanhas empatadas e página A na frente, ainda sem certeza</h2>
-  <div class="tbl"><table>
-    <thead><tr><th>Campanha</th><th>Verba por dia</th><th>Investimento</th><th>Ingressos</th><th>Bumps</th><th>Custo por ingresso</th></tr></thead>
-    <tbody>
-      <tr><td>[01] Público Advantage+</td><td>R$&nbsp;500</td><td>R$&nbsp;1.015,94</td><td>17</td><td>2</td><td>R$&nbsp;59,76</td></tr>
-      <tr><td>[02] Público quente do Instagram</td><td>R$&nbsp;150</td><td>R$&nbsp;224,01</td><td>4</td><td>0</td><td>R$&nbsp;56,00</td></tr>
-    </tbody></table></div>
-  <div class="tbl"><table>
-    <thead><tr><th>Página</th><th>Investimento</th><th>Visitas</th><th>Ingressos</th><th>Visita → ingresso</th><th>Bumps</th><th>Custo por ingresso</th></tr></thead>
-    <tbody>
-      <tr><td>Página A</td><td>R$&nbsp;625,10</td><td>188</td><td>13</td><td>6,9%</td><td>0</td><td>R$&nbsp;48,08</td></tr>
-      <tr><td>Página B</td><td>R$&nbsp;614,72</td><td>162</td><td>8</td><td>4,9%</td><td>2</td><td>R$&nbsp;76,84</td></tr>
-    </tbody></table></div>
-  <p class="foot">Uma diferença de conversão desse tamanho entre as páginas aparece por acaso em cerca de metade das vezes (p = 0,50). Ainda não dá para escolher. Os dois bumps vieram da página B.</p>
+  <h2 id="p-tit"></h2>
+  <div class="tbl"><table id="t-camp"><thead><tr><th>Campanha</th><th>Investimento</th><th>% da verba</th><th>Ingressos</th><th>Bumps</th><th>Custo por ingresso</th><th>CTR</th></tr></thead><tbody></tbody></table></div>
+  <div class="tbl"><table id="t-pag"><thead><tr><th>Página</th><th>Investimento</th><th>Visitas</th><th>Ingressos</th><th>Visita → ingresso</th><th>Bumps</th><th>Custo por ingresso</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot" id="p-nota"></p>
 </section>
 
 <section>
   <div class="eyebrow">Criativos</div>
-  <h2>Um criativo leva 29% da verba e vende mais caro que a média</h2>
-  <p class="muted">O <a class="peca" href="https://drive.google.com/file/d/1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn/view" target="_blank" rel="noopener">ADI20</a> custa R$&nbsp;89 por ingresso. Todos os outros, juntos, custam R$&nbsp;52. São 26 imagens e 1 <a class="peca" href="https://drive.google.com/file/d/1dghpIB74sq3FxKaB9mZKMJffpy7IF8Mc/view" target="_blank" rel="noopener">vídeo</a>; no MEIF004, os vídeos fizeram 87% das compras.</p>
+  <h2 id="k-tit"></h2>
+  <p class="muted" id="k-sub"></p>
   <div class="filtros">
-    <div class="seg" role="group" aria-label="Campanha" data-f="c"><button type="button" data-v="0" aria-pressed="true">Todas as campanhas</button><button type="button" data-v="1" aria-pressed="false">[01] Advantage+</button><button type="button" data-v="2" aria-pressed="false">[02] Quente</button></div>
-    <div class="seg" role="group" aria-label="Página" data-f="p"><button type="button" data-v="0" aria-pressed="true">Páginas A e B</button><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="false">B</button></div>
+    <div class="seg" role="group" aria-label="Campanha" data-f="c" id="f-camp"></div>
+    <div class="seg" role="group" aria-label="Página" data-f="p" id="f-pag"></div>
     <label class="ord">Ordenar por <select id="ord"><option value="g">Investimento</option><option value="i">Ingressos</option><option value="k">Custo por ingresso</option></select></label>
   </div>
   <p class="res" id="res" aria-live="polite"></p>
   <div class="tbl"><table id="t-cri"><thead><tr><th>Criativo</th><th>Investido</th><th>Custo por ingresso</th><th>Ingressos</th><th class="pc">% da verba</th><th>CTR</th><th>Visitas</th><th class="wl">Situação</th></tr></thead><tbody></tbody></table></div>
   <button type="button" class="mais" id="mais"></button>
-  <p class="foot">Clique no nome para abrir a peça no Drive. As do MEIF005 pedem uma conta com acesso ao Drive do IFB.</p>
-  <p class="foot">"Pouco dado" = gastou menos de R$&nbsp;66, o equivalente a um ingresso; ainda não dá para julgar. Ingressos por criativo vêm do pixel, sem contar os bumps, e somam os mesmos 21 da Hotmart. A soma dos anúncios fica centavos abaixo do total das campanhas.</p>
+  <p class="foot">Clique no nome para abrir a peça no Drive. Os links vêm da aba CRIATIVOS da planilha e pedem uma conta com acesso ao Drive do IFB.<span id="k-falta"></span></p>
+  <p class="foot" id="k-nota"></p>
 </section>
 
 <section>
   <div class="eyebrow">Vendas a recuperar e rastreamento</div>
-  <h2>Tem gente que chegou ao checkout e não pagou</h2>
-  <div class="tbl"><table>
-    <thead><tr><th>Ponto</th><th class="wl">Situação</th><th class="wl">Detalhe</th></tr></thead>
-    <tbody>
-      <tr><td>Carrinhos abandonados</td><td><span class="chip warn">19</span></td><td class="wrapc">Desde o início, sem descontar quem voltou e comprou. Cruzar com os compradores antes de chamar.</td></tr>
-      <tr><td>Pix gerado e não pago</td><td><span class="chip warn">4</span></td><td class="wrapc">Um deles é de 10/12, 11h04.</td></tr>
-      <tr><td>Cartão recusado</td><td><span class="chip warn">1</span></td><td class="wrapc">Em 09/12.</td></tr>
-      <tr><td>Pixel x Hotmart</td><td><span class="chip ok">Batendo</span></td><td class="wrapc">23 compras no pixel = 21 ingressos + 2 bumps. Por isso o custo por resultado do Gerenciador aparece menor que o custo por ingresso.</td></tr>
-      <tr><td>Origem da venda na Hotmart</td><td><span class="chip bad">Vazia</span></td><td class="wrapc">O campo SCK não chega preenchido. Hoje só o pixel diz de qual anúncio veio cada venda.</td></tr>
-    </tbody></table></div>
-</section>
-
-<section>
-  <div class="eyebrow">Próximos passos</div>
-  <h2>O que propomos fazer</h2>
-  <div class="todo">
-    <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Chamar quem não concluiu a compra</h3><p>19 carrinhos, 4 Pix e 1 cartão, por WhatsApp e e-mail.</p></div></div>
-    <div class="it"><span class="chip bad">Agora</span><div class="body"><h3>Colocar os vídeos que mais venderam no MEIF004</h3><p><a class="peca" href="https://drive.google.com/file/d/1NQu1Wak2rwViaACcEFa5cQ08qFJ8dDNW/view" target="_blank" rel="noopener">ADV07 "Atende hoje"</a> (174 compras) e <a class="peca" href="https://drive.google.com/file/d/15Vv5uZPy9AXkfoYchRl2msFgluT7PNqM/view" target="_blank" rel="noopener">ADV08 "Primeiro lote"</a> (98). Conferir antes se citam data ou preço antigos.</p></div></div>
-    <div class="it"><span class="chip neu">Até 14/12</span><div class="body"><h3>Manter R$&nbsp;650 por dia</h3><p>Na segunda, se o custo por ingresso estiver até R$&nbsp;66, subir 20%, para R$&nbsp;780 por dia.</p></div></div>
-    <div class="it"><span class="chip neu">14/12</span><div class="body"><h3>Rever o ADI20 e as páginas</h3><p>Se o <a class="peca" href="https://drive.google.com/file/d/1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn/view" target="_blank" rel="noopener">ADI20</a> seguir acima de R$&nbsp;66 por ingresso, pausar. Escolher a página só se a diferença se confirmar.</p></div></div>
-    <div class="it"><span class="chip neu">Corrigir</span><div class="body"><h3>Gravar a origem da venda na Hotmart</h3><p>Passar as UTMs da página para o checkout no campo SCK.</p></div></div>
-  </div>
-</section>
-
-<section>
-  <div class="eyebrow">Para decidir</div>
-  <h2>O que precisa de definição</h2>
-  <div class="agenda">
-    <div class="day"><span class="d">Meta de ingressos</span><p>A planilha usa 1.000, provisória, igual ao MEIF004. Para chegar lá seriam cerca de 20 ingressos por dia até 29/01. Em 09/12 foram 8.</p></div>
-    <div class="day"><span class="d">Teto de verba</span><p>A R$&nbsp;650 por dia, a mídia chega a cerca de R$&nbsp;38,5 mil com imposto até 29/01.</p></div>
-    <div class="day"><span class="d">Virada do lote 1</span><p>Falta a data. No MEIF004, duas peças de virada tiveram os menores custos entre as que mais venderam: <a class="peca" href="https://drive.google.com/file/d/1b5UKIlDLs5cZloeLeGvwfDme9MYosQAq/view" target="_blank" rel="noopener">AD03</a> e <a class="peca" href="https://drive.google.com/file/d/1lzIlsJn_Rz6AkZrWLPXy32bGetbZP-2_/view" target="_blank" rel="noopener">AD04</a>.</p></div>
-    <div class="day"><span class="d">Upsell</span><p>No MEIF004 ele rendeu R$&nbsp;20 mil. No MEIF005 ainda não apareceu nenhuma venda.</p></div>
-  </div>
+  <h2 id="v-tit"></h2>
+  <div class="tbl"><table id="t-rec"><thead><tr><th>Ponto</th><th class="wl">No período</th><th class="wl">Detalhe</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 </div>
@@ -354,109 +355,394 @@ a.peca:focus-visible{outline:2px solid var(--roxo);outline-offset:2px;border-rad
 
 <footer>
   <div class="wrap">
-    <span>Fontes: Gerenciador de Anúncios do Meta, Hotmart e planilhas dos lançamentos anteriores do IFB. Só números agregados, sem dados de compradores.</span>
-    <span>Retrato de 10/12/2026, 12h10. Esta página não atualiza sozinha. A venda em libras entrou por R$&nbsp;52, o valor em reais registrado pela Hotmart.</span>
+    <span>Fontes: Meta Ads (aba META da planilha do lançamento, alimentada pelo Stract) e Hotmart (webhook). Só números agregados, sem dados de compradores.</span>
+    <span id="f-atual">Atualiza sozinho todo dia às 11h, horário de Brasília.</span>
+    <span>A primeira leitura, de 10/12, continua em <a class="peca" href="leitura-2026-12-10.html">outra página</a>.</span>
     <span>Brito Mídias · uso interno</span>
   </div>
 </footer>
 
 <script>
 (function(){
-  var T=1.1383;
-  var brl=function(v,d){d=d==null?2:d;return "R$\u00a0"+v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})};
-  var pct=function(v,d){return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})+"%"};
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function ns(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);return e}
-  function nice(max,n){var raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
-  function col(x,y,w,h,r){r=Math.min(r,w/2,h);return "M"+x+","+(y+h)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(y+h)+"Z"}
-  function bars(id,o){
-    var svg=document.getElementById(id),W=o.w||480,H=220,ml=o.ml||52,mr=8,mt=22,mb=28,iw=W-ml-mr,ih=H-mt-mb,n=o.labels.length,max=0;
-    svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    o.series.forEach(function(s){s.v.forEach(function(v){if(v>max)max=v})});
-    var st=nice(max,4),top=Math.ceil(max/st)*st,y=function(v){return mt+ih-v/top*ih};
-    for(var t=0;t<=top+1e-9;t+=st){
-      svg.appendChild(ns("line",{x1:ml,x2:W-mr,y1:y(t),y2:y(t),"class":t?"grid":"base"}));
-      var tx=ns("text",{x:ml-8,y:y(t)+4,"text-anchor":"end"});tx.textContent=brl(t,0);svg.appendChild(tx);
-    }
-    var band=iw/n,k=o.series.length,bw=Math.min(k===1?24:13,(band*.74-(k-1)*2)/k),gw=k*bw+(k-1)*2;
-    var box=svg.closest(".chart"),tip=el("div","tip");tip.hidden=true;box.appendChild(tip);
-    o.labels.forEach(function(lab,i){
-      var cx=ml+band*i+band/2;
-      o.series.forEach(function(s,j){
-        var v=s.v[i];if(v==null)return;
-        var x=cx-gw/2+j*(bw+2);
-        svg.appendChild(ns("path",{d:col(x,y(v),bw,mt+ih-y(v),4),style:"fill:"+s.c+(s.parcial===i?";opacity:.5":"")}));
-        if(o.rotulo){var r=ns("text",{x:cx,y:y(v)-7,"text-anchor":"middle","class":"val"});r.textContent=brl(v);svg.appendChild(r)}
-      });
-      var l=ns("text",{x:cx,y:H-9,"text-anchor":"middle"});l.textContent=lab;svg.appendChild(l);
-      var hit=ns("rect",{x:ml+band*i,y:mt,width:band,height:ih,"class":"hit",tabindex:0});
-      function on(){
-        tip.textContent="";tip.appendChild(el("strong",null,(o.pre||"")+lab));
-        o.series.forEach(function(s){if(s.v[i]!=null){tip.appendChild(el("br"));tip.appendChild(document.createTextNode((k>1?s.n+": ":"")+brl(s.v[i])+(s.parcial===i?" (parcial)":"")))}});
-        tip.hidden=false;
-        var a=svg.getBoundingClientRect(),b=box.getBoundingClientRect(),e=a.width/W,px=a.left-b.left+cx*e,m=tip.offsetWidth/2+4;
-        tip.style.left=Math.max(m,Math.min(b.width-m,px))+"px";tip.style.top=(a.top-b.top+mt*e-2)+"px";
-      }
-      function off(){tip.hidden=true}
-      hit.addEventListener("mouseenter",on);hit.addEventListener("focus",on);hit.addEventListener("click",on);
-      hit.addEventListener("mouseleave",off);hit.addEventListener("blur",off);
-      svg.appendChild(hit);
-    });
-  }
-  var d3=["08/12","09/12","10/12"];
-  bars("c-custo",{w:420,labels:d3,rotulo:1,series:[{n:"Custo",c:"var(--s5)",parcial:2,v:[20.95,79.91,67.86]}]});
-  bars("c-cpm",{w:420,labels:d3,rotulo:1,series:[{n:"CPM",c:"var(--s5)",parcial:2,v:[62.27,83.58,95.48]}]});
+"use strict";
+/* Endereço do retrato diário (app da Web do Apps Script na planilha do MEIF005) */
+var URL_DADOS="https://script.google.com/macros/s/AKfycby_RbV7DSbDkdnDTbPs39gqFod6UtCsJ2p6UkH7qsYNHTaH1-40jbTaeoUl_u5MystvWg/exec";
+/* Retrato embutido: só aparece se a busca falhar */
+var RESERVA={"v":1,"gerado":"2026-12-11T12:27:24-03:00","cfg":{"inicio":"2026-12-08","fim":"2027-01-29","verba":650,"imposto":0.1383,"ticket":47,"produto":"9075207"},"ads":[["52573849445394","ADI01","01","P-ADVANTAGE","A","ADI01_MEIF005_CP_BIOQUIMICA E BIOFISICA"],["52573849539794","ADI03","01","P-ADVANTAGE","A","ADI03_MEIF005_CP_DOIS DIAS DE IMERSAO"],["52573849543994","ADI04","01","P-ADVANTAGE","A","ADI04_MEIF005_CP_COMECE 2027"],["52573849671994","ADI05","01","P-ADVANTAGE","A","ADI05_MEIF005_CP_COMECE 2027 V2"],["52573849852794","ADI06","01","P-ADVANTAGE","A","ADI06_MEIF005_CP_COMECE 2027 SAUDE INTEGRATIVA"],["52573849860594","ADI07","01","P-ADVANTAGE","A","ADI07_MEIF005_CP_INFLAMACAO TEMA CENTRAL"],["52573850014794","ADI10","01","P-ADVANTAGE","A","ADI10_MEIF005_CP_SEUS CASOS ESTAO MAIS COMPLEXOS"],["52573850028394","ADI11","01","P-ADVANTAGE","A","ADI11_MEIF005_CP_UM CONVITE"],["52573850040194","ADI12","01","P-ADVANTAGE","A","ADI12_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA"],["52573850045394","ADI13","01","P-ADVANTAGE","A","ADI13_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA V2"],["52573850147394","ADI15","01","P-ADVANTAGE","A","ADI15_MEIF005_CP_EXPERIENCIA DE IMERSAO"],["52573850272394","ADI18","01","P-ADVANTAGE","A","ADI18_MEIF005_CP_IR ALEM DOS SINTOMAS"],["52573850282194","ADI20","01","P-ADVANTAGE","A","ADI20_MEIF005_CP_POR TRAS DA INFLAMACAO CRONICA"],["52573850288794","ADI21","01","P-ADVANTAGE","A","ADI21_MEIF005_CP_POR TRAS DA INFLAMACAO"],["52573850359994","ADI22","01","P-ADVANTAGE","A","ADI22_MEIF005_CP_EVOLUIR NO CONSULTORIO"],["52573850362594","ADI23","01","P-ADVANTAGE","A","ADI23_MEIF005_CP_INFORMACAO NAO E RACIOCINIO CLINICO"],["52573856172194","ADI24","01","P-ADVANTAGE","A","ADI24_MEIF005_CP_DOIS DIAS DE IMERSAO V2"],["52573856175394","ADI25","01","P-ADVANTAGE","A","ADI25_MEIF005_CP_O BASICO JA NAO E SUFICIENTE V2"],["52573856179594","ADI26","01","P-ADVANTAGE","A","ADI26_MEIF005_CP_INFLAMACAO TEMA CENTRAL V3"],["52573849328594","ADV01","01","P-ADVANTAGE","A","ADV01_MEIF005_CP_MECANISMOS INFLAMATORIOS_0.35"],["52573849737394","ADI01","01","P-ADVANTAGE","B","ADI01_MEIF005_CP_BIOQUIMICA E BIOFISICA"],["52573849744994","ADI02","01","P-ADVANTAGE","B","ADI02_MEIF005_CP_O BASICO JA NAO E SUFICIENTE"],["52573849801394","ADI03","01","P-ADVANTAGE","B","ADI03_MEIF005_CP_DOIS DIAS DE IMERSAO"],["52573849931194","ADI04","01","P-ADVANTAGE","B","ADI04_MEIF005_CP_COMECE 2027"],["52573849935394","ADI05","01","P-ADVANTAGE","B","ADI05_MEIF005_CP_COMECE 2027 V2"],["52573849943994","ADI06","01","P-ADVANTAGE","B","ADI06_MEIF005_CP_COMECE 2027 SAUDE INTEGRATIVA"],["52573849946594","ADI07","01","P-ADVANTAGE","B","ADI07_MEIF005_CP_INFLAMACAO TEMA CENTRAL"],["52573850068794","ADI08","01","P-ADVANTAGE","B","ADI08_MEIF005_CP_INFLAMACAO TEMA CENTRAL V2"],["52573850082194","ADI11","01","P-ADVANTAGE","B","ADI11_MEIF005_CP_UM CONVITE"],["52573850184594","ADI12","01","P-ADVANTAGE","B","ADI12_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA"],["52573850187194","ADI13","01","P-ADVANTAGE","B","ADI13_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA V2"],["52573850189594","ADI14","01","P-ADVANTAGE","B","ADI14_MEIF005_CP_ATUALIZACAO SERIA"],["52573850190994","ADI15","01","P-ADVANTAGE","B","ADI15_MEIF005_CP_EXPERIENCIA DE IMERSAO"],["52573850328394","ADI18","01","P-ADVANTAGE","B","ADI18_MEIF005_CP_IR ALEM DOS SINTOMAS"],["52573850334194","ADI19","01","P-ADVANTAGE","B","ADI19_MEIF005_CP_FIM DE SEMANA DE APROFUNDAMENTO"],["52573850409994","ADI20","01","P-ADVANTAGE","B","ADI20_MEIF005_CP_POR TRAS DA INFLAMACAO CRONICA"],["52573850410594","ADI21","01","P-ADVANTAGE","B","ADI21_MEIF005_CP_POR TRAS DA INFLAMACAO"],["52573850420194","ADI23","01","P-ADVANTAGE","B","ADI23_MEIF005_CP_INFORMACAO NAO E RACIOCINIO CLINICO"],["52573856185194","ADI24","01","P-ADVANTAGE","B","ADI24_MEIF005_CP_DOIS DIAS DE IMERSAO V2"],["52573856202994","ADI25","01","P-ADVANTAGE","B","ADI25_MEIF005_CP_O BASICO JA NAO E SUFICIENTE V2"],["52573856219194","ADI26","01","P-ADVANTAGE","B","ADI26_MEIF005_CP_INFLAMACAO TEMA CENTRAL V3"],["52573849718194","ADV01","01","P-ADVANTAGE","B","ADV01_MEIF005_CP_MECANISMOS INFLAMATORIOS_0.35"],["52573849527594","ADI02","01","P-ADVANTAGE","A","ADI02_MEIF005_CP_O BASICO JA NAO E SUFICIENTE"],["52573849861594","ADI08","01","P-ADVANTAGE","A","ADI08_MEIF005_CP_INFLAMACAO TEMA CENTRAL V2"],["52573849869594","ADI09","01","P-ADVANTAGE","A","ADI09_MEIF005_CP_CASOS COMPLEXOS"],["52573850142594","ADI14","01","P-ADVANTAGE","A","ADI14_MEIF005_CP_ATUALIZACAO SERIA"],["52573850153194","ADI16","01","P-ADVANTAGE","A","ADI16_MEIF005_CP_DOIS DIAS PARA MUDAR SEU OLHAR"],["52573850158394","ADI17","01","P-ADVANTAGE","A","ADI17_MEIF005_CP_MAIS PROFUNDIDADE"],["52573850276394","ADI19","01","P-ADVANTAGE","A","ADI19_MEIF005_CP_FIM DE SEMANA DE APROFUNDAMENTO"],["52573850070994","ADI09","01","P-ADVANTAGE","B","ADI09_MEIF005_CP_CASOS COMPLEXOS"],["52573850317994","ADI16","01","P-ADVANTAGE","B","ADI16_MEIF005_CP_DOIS DIAS PARA MUDAR SEU OLHAR"],["52573850321794","ADI17","01","P-ADVANTAGE","B","ADI17_MEIF005_CP_MAIS PROFUNDIDADE"],["52573850411394","ADI22","01","P-ADVANTAGE","B","ADI22_MEIF005_CP_EVOLUIR NO CONSULTORIO"],["52574116942794","ADI01","02","QUENTE","A","ADI01_MEIF005_CP_BIOQUIMICA E BIOFISICA"],["52574116944194","ADI02","02","QUENTE","A","ADI02_MEIF005_CP_O BASICO JA NAO E SUFICIENTE"],["52574116944794","ADI03","02","QUENTE","A","ADI03_MEIF005_CP_DOIS DIAS DE IMERSAO"],["52574116951394","ADI04","02","QUENTE","A","ADI04_MEIF005_CP_COMECE 2027"],["52574116954394","ADI06","02","QUENTE","A","ADI06_MEIF005_CP_COMECE 2027 SAUDE INTEGRATIVA"],["52574116965594","ADI07","02","QUENTE","A","ADI07_MEIF005_CP_INFLAMACAO TEMA CENTRAL"],["52574116967594","ADI08","02","QUENTE","A","ADI08_MEIF005_CP_INFLAMACAO TEMA CENTRAL V2"],["52574117042794","ADI09","02","QUENTE","A","ADI09_MEIF005_CP_CASOS COMPLEXOS"],["52574117045994","ADI11","02","QUENTE","A","ADI11_MEIF005_CP_UM CONVITE"],["52574117052194","ADI12","02","QUENTE","A","ADI12_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA"],["52574117056994","ADI13","02","QUENTE","A","ADI13_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA V2"],["52574117062594","ADI15","02","QUENTE","A","ADI15_MEIF005_CP_EXPERIENCIA DE IMERSAO"],["52574117064994","ADI16","02","QUENTE","A","ADI16_MEIF005_CP_DOIS DIAS PARA MUDAR SEU OLHAR"],["52574117070994","ADI17","02","QUENTE","A","ADI17_MEIF005_CP_MAIS PROFUNDIDADE"],["52574117388594","ADI18","02","QUENTE","A","ADI18_MEIF005_CP_IR ALEM DOS SINTOMAS"],["52574117391594","ADI19","02","QUENTE","A","ADI19_MEIF005_CP_FIM DE SEMANA DE APROFUNDAMENTO"],["52574117398394","ADI20","02","QUENTE","A","ADI20_MEIF005_CP_POR TRAS DA INFLAMACAO CRONICA"],["52574117400794","ADI21","02","QUENTE","A","ADI21_MEIF005_CP_POR TRAS DA INFLAMACAO"],["52574117406394","ADI22","02","QUENTE","A","ADI22_MEIF005_CP_EVOLUIR NO CONSULTORIO"],["52574117408994","ADI23","02","QUENTE","A","ADI23_MEIF005_CP_INFORMACAO NAO E RACIOCINIO CLINICO"],["52574117416394","ADI24","02","QUENTE","A","ADI24_MEIF005_CP_DOIS DIAS DE IMERSAO V2"],["52574117434194","ADI25","02","QUENTE","A","ADI25_MEIF005_CP_O BASICO JA NAO E SUFICIENTE V2"],["52574117440794","ADI26","02","QUENTE","A","ADI26_MEIF005_CP_INFLAMACAO TEMA CENTRAL V3"],["52574116942394","ADV01","02","QUENTE","A","ADV01_MEIF005_CP_MECANISMOS INFLAMATORIOS_0.35"],["52574116967794","ADI01","02","QUENTE","B","ADI01_MEIF005_CP_BIOQUIMICA E BIOFISICA"],["52574116970794","ADI02","02","QUENTE","B","ADI02_MEIF005_CP_O BASICO JA NAO E SUFICIENTE"],["52574116973594","ADI03","02","QUENTE","B","ADI03_MEIF005_CP_DOIS DIAS DE IMERSAO"],["52574116974194","ADI04","02","QUENTE","B","ADI04_MEIF005_CP_COMECE 2027"],["52574116975394","ADI05","02","QUENTE","B","ADI05_MEIF005_CP_COMECE 2027 V2"],["52574116976794","ADI06","02","QUENTE","B","ADI06_MEIF005_CP_COMECE 2027 SAUDE INTEGRATIVA"],["52574116977194","ADI07","02","QUENTE","B","ADI07_MEIF005_CP_INFLAMACAO TEMA CENTRAL"],["52574116980394","ADI08","02","QUENTE","B","ADI08_MEIF005_CP_INFLAMACAO TEMA CENTRAL V2"],["52574117051794","ADI09","02","QUENTE","B","ADI09_MEIF005_CP_CASOS COMPLEXOS"],["52574117057794","ADI11","02","QUENTE","B","ADI11_MEIF005_CP_UM CONVITE"],["52574117060594","ADI12","02","QUENTE","B","ADI12_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA"],["52574117063594","ADI13","02","QUENTE","B","ADI13_MEIF005_CP_BIOQUIMICA IMUNOLOGIA BIOFISICA V2"],["52574117070194","ADI14","02","QUENTE","B","ADI14_MEIF005_CP_ATUALIZACAO SERIA"],["52574117075994","ADI15","02","QUENTE","B","ADI15_MEIF005_CP_EXPERIENCIA DE IMERSAO"],["52574117081194","ADI16","02","QUENTE","B","ADI16_MEIF005_CP_DOIS DIAS PARA MUDAR SEU OLHAR"],["52574117262194","ADI18","02","QUENTE","B","ADI18_MEIF005_CP_IR ALEM DOS SINTOMAS"],["52574117265794","ADI19","02","QUENTE","B","ADI19_MEIF005_CP_FIM DE SEMANA DE APROFUNDAMENTO"],["52574117268794","ADI20","02","QUENTE","B","ADI20_MEIF005_CP_POR TRAS DA INFLAMACAO CRONICA"],["52574117272994","ADI21","02","QUENTE","B","ADI21_MEIF005_CP_POR TRAS DA INFLAMACAO"],["52574117282194","ADI23","02","QUENTE","B","ADI23_MEIF005_CP_INFORMACAO NAO E RACIOCINIO CLINICO"],["52574117285794","ADI24","02","QUENTE","B","ADI24_MEIF005_CP_DOIS DIAS DE IMERSAO V2"],["52574117287394","ADI25","02","QUENTE","B","ADI25_MEIF005_CP_O BASICO JA NAO E SUFICIENTE V2"],["52574117296794","ADI26","02","QUENTE","B","ADI26_MEIF005_CP_INFLAMACAO TEMA CENTRAL V3"],["52574116952994","ADI05","02","QUENTE","A","ADI05_MEIF005_CP_COMECE 2027 V2"],["52574117057994","ADI14","02","QUENTE","A","ADI14_MEIF005_CP_ATUALIZACAO SERIA"],["52574116966394","ADV01","02","QUENTE","B","ADV01_MEIF005_CP_MECANISMOS INFLAMATORIOS_0.35"]],"m":[[0,0,1.54,34,5,3,0,0,0,0],[0,1,2.23,44,1,1,0,0,0,0],[0,2,0.53,24,0,0,0,0,0,0],[0,3,10.7,225,17,12,2,2,68.78,0],[0,4,0.79,20,1,1,0,0,0,0],[0,5,3.89,50,1,1,0,0,0,0],[0,6,0.36,5,0,0,0,0,0,0],[0,7,2.24,38,3,3,1,1,34.39,0],[0,8,11.72,223,8,6,1,0,0,0],[0,9,2.35,69,1,1,0,0,0,0],[0,10,0.03,1,0,0,0,0,0,0],[0,11,0.63,15,2,1,0,0,0,0],[0,12,5.36,106,1,1,0,0,0,0],[0,13,0.08,4,0,0,0,0,0,0],[0,14,0.19,3,0,0,0,0,0,0],[0,15,0.71,10,0,0,0,0,0,0],[0,16,3.1,39,1,1,0,0,0,0],[0,17,0.39,1,0,0,0,0,0,0],[0,18,2.95,30,1,1,0,0,0,0],[0,19,0.47,13,0,0,0,0,0,7],[0,20,23.76,401,13,11,1,1,34.39,0],[0,21,0.03,4,0,0,0,0,0,0],[0,22,3.1,51,2,2,0,0,0,0],[0,23,0.06,3,0,0,0,0,0,0],[0,24,0.46,5,0,0,0,0,0,0],[0,25,0.13,6,0,0,0,0,0,0],[0,26,3.95,63,4,3,2,2,181.09,0],[0,27,1.74,37,0,0,0,0,0,0],[0,28,0.97,21,1,0,0,0,0,0],[0,29,0.93,39,0,0,0,0,0,0],[0,30,0.77,14,0,0,0,0,0,0],[0,31,1.41,47,2,1,1,0,0,0],[0,32,2.67,47,4,3,0,0,0,0],[0,33,0.96,24,0,0,0,0,0,0],[0,34,0.81,12,0,0,0,0,0,0],[0,35,3,54,2,1,1,0,0,0],[0,36,0.66,12,0,0,0,0,0,0],[0,37,0.41,4,0,0,0,0,0,0],[0,38,3.61,44,3,3,0,0,0,0],[0,39,0.43,5,0,0,0,0,0,0],[0,40,4.13,71,2,2,0,0,0,0],[0,41,6.19,98,5,3,1,1,34.39,39],[1,0,9.99,184,7,5,2,1,34.39,0],[1,42,1.47,16,0,0,0,0,0,0],[1,1,0.17,3,0,0,0,0,0,0],[1,2,0.87,17,0,0,0,0,0,0],[1,3,1.97,24,1,1,0,0,0,0],[1,4,5.12,73,0,1,0,0,0,0],[1,5,1.69,19,1,1,0,0,0,0],[1,43,1.17,17,1,1,0,0,0,0],[1,44,1.05,2,0,0,0,0,0,0],[1,6,0.42,10,0,0,0,0,0,0],[1,7,8.32,90,4,5,0,0,0,0],[1,8,11.49,186,2,2,1,0,0,0],[1,9,5.26,66,1,2,0,0,0,0],[1,45,1.34,20,1,0,0,0,0,0],[1,10,5.3,93,3,3,0,0,0,0],[1,46,7.22,81,1,1,0,0,0,0],[1,47,0.66,17,0,0,0,0,0,0],[1,11,0.48,8,0,0,0,0,0,0],[1,48,3.67,65,2,3,1,1,34.39,0],[1,12,138.79,1834,57,49,3,2,68.78,0],[1,13,2.92,30,0,0,0,0,0,0],[1,14,0.09,1,0,0,0,0,0,0],[1,15,8.95,99,2,2,0,0,0,0],[1,16,15.32,125,5,4,0,0,0,0],[1,18,19.49,159,7,2,1,0,0,0],[1,19,1.34,13,0,0,0,0,0,6],[1,20,2.32,46,1,2,0,0,0,0],[1,21,0.59,10,0,0,0,0,0,0],[1,22,6.28,83,2,2,0,0,0,0],[1,23,1.59,16,1,1,0,0,0,0],[1,25,4.66,75,1,0,0,0,0,0],[1,26,56.32,631,16,10,1,0,0,0],[1,27,3.65,34,1,0,0,0,0,0],[1,49,0.99,8,0,0,0,0,0,0],[1,28,0.15,5,1,0,0,0,0,0],[1,29,8.47,217,4,4,0,0,0,0],[1,30,23.06,387,10,9,1,1,34.39,0],[1,31,5.75,103,3,4,0,0,0,0],[1,32,0.28,6,0,0,0,0,0,0],[1,50,4.88,29,0,0,0,0,0,0],[1,51,5.89,74,0,0,0,0,0,0],[1,33,5.05,67,4,4,0,0,0,0],[1,34,5.32,67,2,2,0,0,0,0],[1,35,12,152,4,4,1,0,0,0],[1,36,1.9,34,1,1,0,0,0,0],[1,52,0.74,21,1,0,0,0,0,0],[1,37,31.63,377,6,6,0,1,34.16,0],[1,38,7.03,94,4,2,0,0,0,0],[1,40,4.54,79,2,3,0,0,0,0],[1,41,5.58,46,4,5,0,0,0,25],[1,53,1.72,29,1,0,0,0,0,0],[1,54,0.18,6,0,0,0,0,0,0],[1,55,0.12,6,0,0,0,0,0,0],[1,56,0.13,2,0,0,0,0,0,0],[1,57,1.09,10,0,0,0,0,0,0],[1,58,1.75,37,1,1,0,0,0,0],[1,59,0.48,12,0,0,0,0,0,0],[1,60,0.03,5,0,0,0,0,0,0],[1,61,7.38,68,3,3,1,1,34.39,0],[1,62,3.51,90,1,1,0,0,0,0],[1,63,4.83,113,2,1,0,0,0,0],[1,64,4.61,89,4,1,0,0,0,0],[1,65,5.13,52,2,2,1,0,0,0],[1,66,0.07,2,0,0,0,0,0,0],[1,67,0.66,14,0,0,0,0,0,0],[1,68,0.11,9,0,0,0,0,0,0],[1,69,5.6,100,1,1,0,0,0,0],[1,70,2.07,39,0,6,0,1,34.39,0],[1,71,0.01,1,0,0,0,0,0,0],[1,72,1.68,18,1,1,0,0,0,0],[1,73,3.28,30,0,0,0,0,0,0],[1,74,0.27,6,0,0,0,0,0,0],[1,75,0.56,11,0,0,0,0,0,0],[1,76,0.47,6,0,0,0,0,0,2],[1,77,2.37,52,1,1,0,0,0,0],[1,78,0.56,5,0,0,0,0,0,0],[1,79,0.67,7,0,0,0,0,0,0],[1,80,0.06,3,0,0,0,0,0,0],[1,81,2.25,14,0,0,0,0,0,0],[1,82,2.74,18,2,2,0,0,0,0],[1,83,4.41,81,0,0,0,0,0,0],[1,84,0.96,24,2,2,0,0,0,0],[1,85,0.08,1,0,0,0,0,0,0],[1,86,4.02,49,0,0,0,0,0,0],[1,87,4.82,123,6,6,1,0,0,0],[1,88,21.38,320,3,3,0,0,0,0],[1,89,5.26,114,1,1,0,0,0,0],[1,90,2.43,28,0,0,0,0,0,0],[1,91,0.13,2,0,0,0,0,0,0],[1,92,1.24,11,0,0,0,0,0,0],[1,93,0.17,2,0,0,0,0,0,0],[1,94,0.67,10,0,0,0,0,0,0],[1,95,4.81,55,4,2,1,0,0,0],[1,96,1.17,21,1,0,0,0,0,0],[1,97,2.58,33,0,0,0,0,0,0],[1,98,0.07,6,0,0,0,0,0,0],[1,99,0.06,3,0,0,0,0,0,0],[2,0,14.3,268,6,6,1,0,0,0],[2,42,0.07,2,0,0,0,0,0,0],[2,1,0.09,6,0,0,0,0,0,0],[2,2,0.44,18,0,0,0,0,0,0],[2,4,0.37,9,0,0,0,0,0,0],[2,43,0.32,8,0,0,0,0,0,0],[2,44,0.08,2,0,0,0,0,0,0],[2,7,3.83,49,1,0,0,0,0,0],[2,8,7.05,146,2,2,0,0,0,0],[2,9,0.23,7,0,0,0,0,0,0],[2,10,0.29,8,0,0,0,0,0,0],[2,46,0.96,18,2,1,0,0,0,0],[2,47,0.04,2,0,0,0,0,0,0],[2,11,0.19,4,0,0,0,0,0,0],[2,48,2.48,49,1,1,0,0,0,0],[2,12,174.14,2350,71,56,5,2,68.78,0],[2,13,0.41,7,2,0,0,0,0,0],[2,15,4.46,68,0,0,0,0,0,0],[2,16,4.65,62,3,1,1,0,0,0],[2,17,0.12,5,0,0,0,0,0,0],[2,18,8.29,43,1,2,0,0,0,0],[2,19,8.25,111,5,4,0,0,0,48],[2,20,1.57,28,0,0,0,0,0,0],[2,22,0.08,3,0,0,0,0,0,0],[2,23,0.43,8,0,0,0,0,0,0],[2,24,1.7,34,0,0,0,0,0,0],[2,25,0.19,2,0,0,0,0,0,0],[2,26,220.17,2853,62,47,5,4,137.56,0],[2,27,0.44,6,0,0,0,0,0,0],[2,49,0.21,5,0,0,0,0,0,0],[2,29,1.42,39,1,1,0,0,0,0],[2,30,7.43,138,3,4,0,0,0,0],[2,32,4.12,25,0,0,0,0,0,0],[2,50,1.81,21,2,0,0,0,0,0],[2,33,4.11,21,0,0,0,0,0,0],[2,34,0.51,8,0,0,0,0,0,0],[2,35,18.26,193,6,3,0,0,0,0],[2,36,0.46,6,0,0,0,0,0,0],[2,37,9.3,84,1,1,1,2,181.09,0],[2,38,4.54,56,1,0,0,0,0,0],[2,39,0.28,2,0,0,0,0,0,0],[2,40,2.08,13,0,0,0,0,0,0],[2,41,52.04,480,19,17,6,3,103.17,207],[2,53,1.97,63,0,0,0,0,0,0],[2,54,0.28,10,1,1,0,0,0,0],[2,100,0.3,16,0,0,0,0,0,0],[2,57,0.77,19,0,0,0,0,0,0],[2,58,19.46,262,7,6,2,1,34.39,0],[2,59,1.52,18,1,1,1,1,32.65,0],[2,61,1.63,22,3,3,0,0,0,0],[2,62,0.51,7,0,0,0,0,0,0],[2,63,2.13,13,1,0,0,0,0,0],[2,101,7.18,130,2,1,0,0,0,0],[2,64,0.02,1,0,0,0,0,0,0],[2,66,1.25,10,0,0,0,0,0,0],[2,67,1.98,48,0,0,0,0,0,0],[2,71,0.4,4,0,0,0,0,0,0],[2,72,1.35,29,0,0,0,0,0,0],[2,73,9.14,134,1,0,0,0,0,0],[2,75,2.24,60,1,1,0,0,0,0],[2,76,0.05,3,0,0,0,0,0,2],[2,77,12.97,274,10,8,0,0,0,0],[2,78,0.51,13,0,0,0,0,0,0],[2,79,0.03,1,0,0,0,0,0,0],[2,80,2.68,89,2,0,0,0,0,0],[2,82,2.46,25,0,0,0,0,0,0],[2,83,0.21,5,1,1,0,0,0,0],[2,84,41.23,417,9,9,0,0,0,0],[2,85,0.31,4,0,0,0,0,0,0],[2,87,1.3,12,1,2,1,0,0,0],[2,88,0.02,1,0,0,0,0,0,0],[2,91,3.27,37,1,1,0,0,0,0],[2,93,7.32,112,2,2,0,0,0,0],[2,94,0.44,8,0,0,0,0,0,0],[2,95,20.86,267,9,8,0,0,0,0],[2,96,2.51,27,0,0,0,0,0,0],[2,98,0.02,1,0,0,0,0,0,0],[2,99,2.54,42,1,1,0,0,0,0],[2,102,0.04,2,0,0,0,0,0,1],[3,0,2.58,64,2,2,0,0,0,0],[3,3,0.46,9,0,0,0,0,0,0],[3,7,2.06,24,2,2,0,0,0,0],[3,8,0.45,8,0,0,0,0,0,0],[3,9,2.13,47,0,0,0,0,0,0],[3,45,0.01,1,0,0,0,0,0,0],[3,10,1.02,7,0,0,0,0,0,0],[3,46,0.43,15,0,0,0,0,0,0],[3,12,30.39,501,14,10,1,0,0,0],[3,14,0.18,3,0,0,0,0,0,0],[3,15,0.14,5,0,0,0,0,0,0],[3,16,0.12,4,4,1,0,0,0,0],[3,18,0.32,4,0,0,0,0,0,0],[3,20,1.97,45,0,0,0,0,0,0],[3,24,0.71,17,0,0,0,0,0,0],[3,26,15.5,252,6,0,0,0,0,0],[3,27,0.07,2,0,0,0,0,0,0],[3,34,0.08,4,0,0,0,0,0,0],[3,35,2.98,72,2,1,0,0,0,0],[3,37,1.44,17,1,0,0,0,0,0],[3,41,78.75,611,23,15,1,0,0,239],[3,53,0.21,11,0,0,0,0,0,0],[3,54,0.01,2,0,0,0,0,0,0],[3,56,0.27,11,0,0,0,0,0,0],[3,100,0.47,8,0,0,0,0,0,0],[3,57,0.15,5,0,0,0,0,0,0],[3,58,12.63,244,9,6,0,0,0,0],[3,72,0.78,16,0,0,0,0,0,0],[3,75,0.49,13,0,0,0,0,0,0],[3,76,0.34,4,0,0,0,0,0,2],[3,77,0.01,1,0,0,0,0,0,0],[3,80,0.18,9,1,1,0,0,0,0],[3,82,0.23,7,0,0,0,0,0,0],[3,83,1.17,19,0,0,0,0,0,0],[3,90,1.05,32,0,0,0,0,0,0],[3,92,0.01,1,0,0,0,0,0,0],[3,102,0.04,1,0,0,0,0,0,1]],"cri":{"ADV01":"https://drive.google.com/file/d/1dghpIB74sq3FxKaB9mZKMJffpy7IF8Mc/view","ADI01":"https://drive.google.com/file/d/1wojzBF07wWcrDWuhbmCeTFYIjuysjsfL/view","ADI02":"https://drive.google.com/file/d/1aq3-gAZv8q73hZoMe5Ip_Jy7q4ptoiNS/view","ADI03":"https://drive.google.com/file/d/1UR63Ahma_4Fam1x72sn4HLyIOM4MdASv/view","ADI04":"https://drive.google.com/file/d/1mpi8itKexstLHsz39w1WuEDN5IjXgXXF/view","ADI05":"https://drive.google.com/file/d/1LWgjdAO8J2pEsCuLa__JLLRGUZiz8tf-/view","ADI06":"https://drive.google.com/file/d/1-S5GidvL0dc8d4UYXIfNFFZUDqTBTC1G/view","ADI07":"https://drive.google.com/file/d/11knHo__fPXCbErHSl7tkNIsOvJKL0_eO/view","ADI08":"https://drive.google.com/file/d/1WRZQsr-X4DdDIngJX1PjPSCip1HzZVvK/view","ADI09":"https://drive.google.com/file/d/18JeqW1RGGjZlhAWTuYudaWRG69pbqCcO/view","ADI10":"https://drive.google.com/file/d/1tXdOCCzZThtWVMkDudDo3fpL1nWpZ_NI/view","ADI11":"https://drive.google.com/file/d/1QyBQ2YL_MoDW2AQkCgGBGDxBAbxB1EIO/view","ADI12":"https://drive.google.com/file/d/1mCOi3SzbUSSCLhjq47tWwyynIa206bUY/view","ADI13":"https://drive.google.com/file/d/1VfrrnnUFJWGJ708by5kFf2XEoAPJRigu/view","ADI14":"https://drive.google.com/file/d/1kX5lwFs8aWls_2zfccg5ey-ePe1fim3x/view","ADI15":"https://drive.google.com/file/d/1-zWqxmdmwa8MqAqCFQ8B40QjHvK5k14o/view","ADI16":"https://drive.google.com/file/d/1hO5AUE0cCRFbIcSDmlRQpDaEzmTxIW75/view","ADI17":"https://drive.google.com/file/d/1j_Gpu4cNoj8X1BV0Txgl43afv5yU4mKR/view","ADI18":"https://drive.google.com/file/d/1JIuHxucq5AXDpk6xqme8afksEmO_fPU8/view","ADI19":"https://drive.google.com/file/d/1_4BMnaJ5M7N7GApqBOWKjq-P1v4X0Bh0/view","ADI20":"https://drive.google.com/file/d/1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn/view","ADI21":"https://drive.google.com/file/d/1Yy8t21oxxud3fLVq9hOaoMufLnC_wMq0/view","ADI22":"https://drive.google.com/file/d/1yqriURkMD0ixevQVahuEZuVye0KaNgZm/view","ADI23":"https://drive.google.com/file/d/1KNQuAxA20VUlsBEZ_3qOavwDRlSQuaZ-/view","ADI24":"https://drive.google.com/file/d/1Wq2GeCNhgtMy1qa-6SlpkMSv-nXRd9zO/view","ADI25":"https://drive.google.com/file/d/1mWTbOecB1_43LF761NuogC8at8H3DN8n/view","ADI26":"https://drive.google.com/file/d/1JfsSk0DNT5W9LDXIqOQe6diFH_p5Khzo/view"},"h":[[-1,"OUT_OF_SHOPPING_CART",0,1796745694,0,0,0,"",0],[0,"BILLET_PRINTED",0,1796767102,0,1796767090,47,"PIX",0],[0,"APPROVED",0,1796767137,1796767126,1796767090,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796773381,0,0,0,"",0],[1,"BILLET_PRINTED",0,1796774652,0,1796774638,47,"PIX",0],[2,"BILLET_PRINTED",1,1796774652,0,1796774638,197,"PIX",0],[1,"APPROVED",0,1796774793,1796774782,1796774638,47,"PIX",0],[2,"APPROVED",1,1796774794,1796774783,1796774638,197,"PIX",0],[3,"BILLET_PRINTED",0,1796776019,0,1796776007,47,"PIX",0],[4,"BILLET_PRINTED",0,1796776031,0,1796776018,47,"PIX",0],[3,"APPROVED",0,1796776075,1796776064,1796776007,47,"PIX",0],[4,"APPROVED",0,1796776114,1796776103,1796776018,47,"PIX",0],[5,"BILLET_PRINTED",0,1796776855,0,1796776843,47,"PIX",0],[6,"BILLET_PRINTED",0,1796777178,0,1796777166,47,"PIX",0],[6,"APPROVED",0,1796777260,1796777249,1796777166,47,"PIX",0],[7,"BILLET_PRINTED",0,1796780718,0,1796780705,47,"PIX",0],[7,"APPROVED",0,1796780783,1796780772,1796780705,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796785939,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796786137,0,0,0,"",0],[8,"BILLET_PRINTED",0,1796819814,0,1796819802,47,"PIX",0],[8,"APPROVED",0,1796819848,1796819837,1796819802,47,"PIX",0],[9,"BILLET_PRINTED",0,1796820680,0,1796820667,47,"PIX",0],[9,"APPROVED",0,1796820752,1796820740,1796820667,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796821503,0,0,0,"",0],[10,"BILLET_PRINTED",0,1796827135,0,1796827123,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796836036,0,0,0,"",0],[11,"BILLET_PRINTED",0,1796839063,0,1796839050,47,"PIX",0],[12,"BILLET_PRINTED",0,1796839618,0,1796839605,47,"PIX",0],[12,"APPROVED",0,1796839677,1796839666,1796839605,47,"PIX",0],[13,"BILLET_PRINTED",0,1796844910,0,1796844898,47,"PIX",0],[13,"APPROVED",0,1796844988,1796844977,1796844898,47,"PIX",0],[14,"BILLET_PRINTED",0,1796847629,0,1796847617,47,"PIX",0],[14,"APPROVED",0,1796847689,1796847678,1796847617,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796851036,0,0,0,"",0],[15,"CANCELED",0,1796851065,0,1796851050,46.68,"CREDIT_CARD",0],[-1,"OUT_OF_SHOPPING_CART",0,1796853337,0,0,0,"",0],[16,"APPROVED",0,1796853890,1796853879,1796853877,46.68,"CREDIT_CARD",0],[17,"BILLET_PRINTED",0,1796854955,0,1796854943,47,"PIX",0],[17,"APPROVED",0,1796855027,1796855016,1796854943,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796855892,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796857330,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796859583,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796865160,0,0,0,"",0],[18,"BILLET_PRINTED",0,1796867170,0,1796867157,47,"PIX",0],[18,"APPROVED",0,1796867197,1796867186,1796867157,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796867558,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796867803,0,0,0,"",0],[19,"BILLET_PRINTED",0,1796871892,0,1796871879,47,"PIX",0],[19,"APPROVED",0,1796871951,1796871940,1796871879,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796881559,0,0,0,"",0],[20,"BILLET_PRINTED",0,1796892318,0,1796892306,47,"PIX",0],[20,"APPROVED",0,1796892390,1796892379,1796892306,47,"PIX",0],[21,"APPROVED",0,1796894173,1796894161,1796894155,52,"CREDIT_CARD",0],[22,"BILLET_PRINTED",0,1796895026,0,1796895013,47,"PIX",0],[22,"APPROVED",0,1796895065,1796895054,1796895013,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796895072,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796895371,0,0,0,"",0],[23,"BILLET_PRINTED",0,1796900901,0,1796900888,47,"PIX",0],[23,"APPROVED",0,1796901007,1796900997,1796900888,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796901441,0,0,0,"",0],[24,"BILLET_PRINTED",0,1796905920,0,1796905904,47,"PIX",0],[25,"BILLET_PRINTED",1,1796905921,0,1796905904,197,"PIX",0],[25,"APPROVED",1,1796908645,1796908634,1796905904,197,"PIX",0],[24,"APPROVED",0,1796908647,1796908634,1796905904,47,"PIX",0],[26,"BILLET_PRINTED",0,1796908898,0,1796908886,47,"PIX",0],[26,"APPROVED",0,1796908932,1796908921,1796908886,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796910754,0,0,0,"",0],[27,"BILLET_PRINTED",0,1796911497,0,1796911485,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796912461,0,0,0,"",0],[28,"BILLET_PRINTED",0,1796915703,0,1796915691,47,"PIX",0],[28,"APPROVED",0,1796915787,1796915776,1796915691,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796928442,0,0,0,"",0],[29,"BILLET_PRINTED",0,1796946806,0,1796946793,47,"PIX",0],[30,"BILLET_PRINTED",0,1796947423,0,1796947410,47,"PIX",0],[30,"APPROVED",0,1796947523,1796947513,1796947410,47,"PIX",0],[31,"BILLET_PRINTED",0,1796947711,0,1796947699,47,"PIX",0],[32,"BILLET_PRINTED",0,1796948813,0,1796948799,47,"PIX",0],[32,"APPROVED",0,1796948868,1796948857,1796948799,47,"PIX",0],[33,"BILLET_PRINTED",0,1796948924,0,1796948911,47,"PIX",0],[33,"APPROVED",0,1796948983,1796948968,1796948911,47,"PIX",0],[5,"EXPIRED",0,1796949893,0,1796776843,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796950396,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796953422,0,0,0,"",0],[34,"BILLET_PRINTED",0,1796956390,0,1796956377,47,"PIX",0],[34,"APPROVED",0,1796956432,1796956421,1796956377,47,"PIX",0],[-1,"OUT_OF_SHOPPING_CART",0,1796987155,0,0,0,"",0],[-1,"OUT_OF_SHOPPING_CART",0,1796992814,0,0,0,"",0]]};
 
-  var lanc=[["MEIF005",59.05],["OPS001",81.33],["LPICT001",107.61],["ICV",109.59],["MEIF004",146.43]],hb=document.getElementById("c-lanc");
-  lanc.forEach(function(r,i){var l=el("div","l"+(i?"":" me"));l.appendChild(el("span","n",r[0]));var b=el("div","b"),z=el("i");z.style.width=(r[1]/146.43*78)+"%";b.appendChild(z);b.appendChild(el("span",null,brl(r[1])));l.appendChild(b);hb.appendChild(l)});
+/* Referências fixas */
+var M4={g:[909.36,3435.81,3148.25,3467.67,1777.47,3009.95,2130.73,2050.07,1683.76,1703.69,1784.14,1636.28,3631.71,3332.67,3360.49,3111.3,2796.61,2783.36,2544.6,2711.23,3578.48,2590.47,1049.26,733.82,2309.34,1899.32,1909.48,1889.92,4170.51,6773.34,3605.38,2913.61,5308.88,4959.6,5763.57,4386.16,2160.2,989.33],p:[19,30,20,26,13,26,22,34,25,26,28,12,48,30,30,33,23,19,16,8,19,8,3,4,8,11,20,14,19,26,11,11,19,29,31,12,14,5]};           /* MEIF004 por dia de campanha: investimento sem imposto e compras do pixel */
+var REF4={cpm:96.89,ctr:2.15,con:72.0,pchk:13.0,chki:30.6,custo:146.43};
+var LANC=[["OPS001",81.33],["LPICT001",107.61],["ICV",109.59],["MEIF004",146.43]];
+var TETO=102;                           /* o que cada ingresso rendeu no MEIF004 */
+var PI=34.39,PB=146.70;                 /* valor que o pixel registra: ingresso e bump */
+var NOMES={ADI01:"Bioquímica e biofísica",ADI02:"O básico já não é suficiente",ADI03:"Dois dias de imersão",ADI04:"Comece 2027",ADI05:"Comece 2027 V2",ADI06:"Comece 2027 saúde integrativa",ADI07:"Inflamação tema central",ADI08:"Inflamação tema central V2",ADI09:"Casos complexos",ADI10:"Seus casos estão mais complexos",ADI11:"Um convite",ADI12:"Bioquímica, imunologia e biofísica",ADI13:"Bioquímica, imunologia e biofísica V2",ADI14:"Atualização séria",ADI15:"Experiência de imersão",ADI16:"Dois dias para mudar seu olhar",ADI17:"Mais profundidade",ADI18:"Ir além dos sintomas",ADI19:"Fim de semana de aprofundamento",ADI20:"Por trás da inflamação crônica",ADI21:"Por trás da inflamação",ADI22:"Evoluir no consultório",ADI23:"Informação não é raciocínio clínico",ADI24:"Dois dias de imersão V2",ADI25:"O básico já não é suficiente V2",ADI26:"Inflamação tema central V3",ADV01:"Mecanismos inflamatórios (vídeo)"};
+var PUBLICOS={"P-ADVANTAGE":"Público Advantage+",QUENTE:"Público quente do Instagram"},CURTO={"P-ADVANTAGE":"Advantage+",QUENTE:"Quente"};
 
-  var g5=[110.44,561.58,417.28],p5=[7,8,8],g4=[909.42,3437.09,3148.25,3467.67,1777.47,3009.95,2130.73,2050.07,1683.76,1703.69],p4=[19,30,20,26,13,26,22,34,26,27];
-  var i5=g5.map(function(v){return v*T}),i4=g4.map(function(v){return v*T}),k5=i5.map(function(v,i){return v/p5[i]}),k4=i4.map(function(v,i){return v/p4[i]});
-  var dias=["1","2","3","4","5","6","7","8","9","10"];
-  bars("c-d-custo",{labels:dias,pre:"Dia ",series:[{n:"MEIF005",c:"var(--s5)",parcial:2,v:k5},{n:"MEIF004",c:"var(--s4)",v:k4}]});
-  bars("c-d-inv",{labels:dias,pre:"Dia ",ml:60,series:[{n:"MEIF005",c:"var(--s5)",parcial:2,v:i5},{n:"MEIF004",c:"var(--s4)",v:i4}]});
-  var td=document.querySelector("#t-dias tbody");
-  dias.forEach(function(d,i){var tr=el("tr");[d+(i===2?" (MEIF005 parcial)":""),i5[i]?brl(i5[i]):"–",k5[i]?brl(k5[i]):"–",brl(i4[i]),brl(k4[i])].forEach(function(x){tr.appendChild(el("td",null,x))});td.appendChild(tr)});
+/* ---------- formatação ---------- */
+function fmt(v,d){return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function brl(v,d){return v==null||!isFinite(v)?"–":"R$ "+fmt(v,d==null?2:d)}
+function pct(v,d){return v==null||!isFinite(v)?"–":fmt(v,d==null?1:d)+"%"}
+function int(v){return fmt(v,0)}
+function x2(v){return v==null||!isFinite(v)?"–":fmt(v,2)}
+function pl(n,s,p){return int(n)+" "+(n===1?s:p)}
+function dm(iso){return iso.slice(8,10)+"/"+iso.slice(5,7)}
+function addD(iso,n){var d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function nD(a,b){return Math.round((Date.parse(b+"T12:00:00Z")-Date.parse(a+"T12:00:00Z"))/864e5)+1}
+function diaBR(s){return new Date((s-10800)*1000).toISOString().slice(0,10)}
+function faixa(de,ate){return de===ate?dm(de):dm(de)+" a "+dm(ate)}
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ns(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function nice(max,n){if(!(max>0))return 1;var raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+function colp(x,y,w,h,r){r=Math.min(r,w/2,h);return "M"+x+","+(y+h)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(y+h)+"Z"}
+function td(tr,x,c){var e=el("td",c||null,x);tr.appendChild(e);return e}
+function chip(cls,txt){return el("span","chip "+cls,txt)}
 
-  /* código, campanha, página, gasto, impressões, cliques, visitas, checkouts, ingressos, bumps */
-  var R=[["ADI01",1,"A",16.58,330,14,11,2,1,0],["ADI01",1,"B",26.08,447,14,13,1,1,0],["ADI01",2,"A",2.11,47,1,0,0,0,0],["ADI01",2,"B",5.41,118,2,2,0,0,0],["ADI02",1,"A",1.48,18,0,0,0,0,0],["ADI02",1,"B",0.62,14,0,0,0,0,0],["ADI02",2,"A",0.34,10,1,0,0,0,0],["ADI02",2,"B",0.88,10,0,0,0,0,0],["ADI03",1,"A",2.4,47,1,1,0,0,0],["ADI03",1,"B",9.45,136,4,4,0,0,0],["ADI03",2,"A",0.12,6,0,0,0,0,0],["ADI03",2,"B",0.7,8,0,0,0,0,0],["ADI04",1,"A",1.4,41,0,0,0,0,0],["ADI04",1,"B",1.68,20,1,1,0,0,0],["ADI04",2,"A",0.13,2,0,0,0,0,0],["ADI04",2,"B",0.18,9,0,0,0,0,0],["ADI05",1,"A",12.67,249,18,13,2,2,0],["ADI05",1,"B",0.46,5,0,0,0,0,0],["ADI05",2,"A",0.13,7,0,0,0,0,0],["ADI05",2,"B",2.25,14,0,0,0,0,0],["ADI06",1,"A",5.93,96,1,2,0,0,0],["ADI06",1,"B",4.96,81,1,0,0,0,0],["ADI06",2,"A",1.6,23,0,0,0,0,0],["ADI06",2,"B",3.77,32,2,2,0,0,0],["ADI07",1,"A",5.58,69,2,2,0,0,0],["ADI07",1,"B",164.43,1882,54,41,5,3,1],["ADI07",2,"A",13.4,174,4,4,2,1,0],["ADI07",2,"B",4.43,83,0,0,0,0,0],["ADI08",1,"A",1.49,25,1,1,0,0,0],["ADI08",1,"B",5.76,75,1,0,0,0,0],["ADI08",2,"A",2.0,30,1,1,1,1,0],["ADI08",2,"B",27.58,240,10,10,0,0,0],["ADI09",1,"A",1.08,3,0,0,0,0,0],["ADI09",1,"B",1.2,13,0,0,0,0,0],["ADI09",2,"A",0.03,5,0,0,0,0,0],["ADI09",2,"B",0.08,2,0,0,0,0,0],["ADI10",1,"A",0.78,15,0,0,0,0,0],["ADI10",1,"B",0.0,1,0,0,0,0,0],["ADI10",2,"A",0.0,0,0,0,0,0,0],["ADI10",2,"B",0.0,0,0,0,0,0,0],["ADI11",1,"A",13.92,169,8,8,1,1,0],["ADI11",1,"B",1.12,26,2,0,0,0,0],["ADI11",2,"A",7.87,71,5,5,1,1,0],["ADI11",2,"B",4.02,49,0,0,0,0,0],["ADI12",1,"A",30.09,548,12,10,2,0,0],["ADI12",1,"B",10.67,289,5,5,0,0,0],["ADI12",2,"A",4.02,97,1,1,0,0,0],["ADI12",2,"B",6.12,135,7,8,2,0,0],["ADI13",1,"A",7.84,142,2,3,0,0,0],["ADI13",1,"B",29.15,482,11,11,1,1,0],["ADI13",2,"A",6.96,126,3,1,0,0,0],["ADI13",2,"B",21.4,321,3,3,0,0,0],["ADI14",1,"A",1.34,20,1,0,0,0,0],["ADI14",1,"B",7.16,150,5,5,1,0,0],["ADI14",2,"A",7.14,127,2,1,0,0,0],["ADI14",2,"B",4.98,113,1,1,0,0,0],["ADI15",1,"A",5.33,94,3,3,0,0,0],["ADI15",1,"B",3.1,55,4,3,0,0,0],["ADI15",2,"A",4.63,90,4,1,0,0,0],["ADI15",2,"B",2.43,28,0,0,0,0,0],["ADI16",1,"A",7.9,95,1,1,0,0,0],["ADI16",1,"B",5.29,33,0,0,0,0,0],["ADI16",2,"A",5.13,52,2,2,1,0,0],["ADI16",2,"B",3.4,39,1,1,0,0,0],["ADI17",1,"A",0.66,17,0,0,0,0,0],["ADI17",1,"B",5.89,74,0,0,0,0,0],["ADI17",2,"A",1.29,11,0,0,0,0,0],["ADI17",2,"B",0.0,1,0,0,0,0,0],["ADI18",1,"A",1.3,27,2,1,0,0,0],["ADI18",1,"B",10.11,111,4,4,0,0,0],["ADI18",2,"A",1.01,18,0,0,0,0,0],["ADI18",2,"B",1.24,11,0,0,0,0,0],["ADI19",1,"A",4.06,71,2,3,1,1,0],["ADI19",1,"B",6.13,79,2,2,0,0,0],["ADI19",2,"A",0.11,9,0,0,0,0,0],["ADI19",2,"B",3.43,52,1,1,0,0,0],["ADI20",1,"A",277.45,3609,112,93,8,4,0],["ADI20",1,"B",30.06,333,11,7,2,0,0],["ADI20",2,"A",5.6,101,1,1,0,0,0],["ADI20",2,"B",1.1,17,0,0,0,0,0],["ADI21",1,"A",3.0,34,0,0,0,0,0],["ADI21",1,"B",2.56,46,1,1,0,0,0],["ADI21",2,"A",2.07,39,0,6,0,1,0],["ADI21",2,"B",17.61,201,10,7,1,0,0],["ADI22",1,"A",0.28,4,0,0,0,0,0],["ADI22",1,"B",0.74,21,1,0,0,0,0],["ADI22",2,"A",0.01,1,0,0,0,0,0],["ADI22",2,"B",0.0,0,0,0,0,0,0],["ADI23",1,"A",14.04,175,2,2,0,0,0],["ADI23",1,"B",40.26,457,7,7,1,2,1],["ADI23",2,"A",2.27,33,1,1,0,0,0],["ADI23",2,"B",3.63,45,1,0,0,0,0],["ADI24",1,"A",22.31,212,9,6,1,0,0],["ADI24",1,"B",14.99,187,7,5,0,0,0],["ADI24",2,"A",9.27,106,1,0,0,0,0],["ADI24",2,"B",2.58,33,0,0,0,0,0],["ADI25",1,"A",0.43,3,0,0,0,0,0],["ADI25",1,"B",0.43,5,0,0,0,0,0],["ADI25",2,"A",0.27,6,0,0,0,0,0],["ADI25",2,"B",0.09,7,0,0,0,0,0],["ADI26",1,"A",28.45,216,8,4,1,0,0],["ADI26",1,"B",10.67,162,4,5,0,0,0],["ADI26",2,"A",0.65,16,0,0,0,0,0],["ADI26",2,"B",0.84,21,0,0,0,0,0],["ADV01",1,"A",2.85,43,0,0,0,0,0],["ADV01",1,"B",28.85,282,14,13,1,1,0],["ADV01",2,"A",0.47,6,0,0,0,0,0],["ADV01",2,"B",0.0,0,0,0,0,0,0]];
-  var N={ADI01:"Bioquímica e biofísica",ADI02:"O básico já não é suficiente",ADI03:"Dois dias de imersão",ADI04:"Comece 2027",ADI05:"Comece 2027 V2",ADI06:"Comece 2027 saúde integrativa",ADI07:"Inflamação tema central",ADI08:"Inflamação tema central V2",ADI09:"Casos complexos",ADI10:"Seus casos estão mais complexos",ADI11:"Um convite",ADI12:"Bioquímica, imunologia e biofísica",ADI13:"Bioquímica, imunologia e biofísica V2",ADI14:"Atualização séria",ADI15:"Experiência de imersão",ADI16:"Dois dias para mudar seu olhar",ADI17:"Mais profundidade",ADI18:"Ir além dos sintomas",ADI19:"Fim de semana de aprofundamento",ADI20:"Por trás da inflamação crônica",ADI21:"Por trás da inflamação",ADI22:"Evoluir no consultório",ADI23:"Informação não é raciocínio clínico",ADI24:"Dois dias de imersão V2",ADI25:"O básico já não é suficiente V2",ADI26:"Inflamação tema central V3",ADV01:"Mecanismos inflamatórios (vídeo)"};
-  /* arquivo de cada criativo no Drive */
-  var L0={"ADV01":"1dghpIB74sq3FxKaB9mZKMJffpy7IF8Mc","ADI01":"1wojzBF07wWcrDWuhbmCeTFYIjuysjsfL","ADI02":"1aq3-gAZv8q73hZoMe5Ip_Jy7q4ptoiNS","ADI03":"1UR63Ahma_4Fam1x72sn4HLyIOM4MdASv","ADI04":"1mpi8itKexstLHsz39w1WuEDN5IjXgXXF","ADI05":"1LWgjdAO8J2pEsCuLa__JLLRGUZiz8tf-","ADI06":"1-S5GidvL0dc8d4UYXIfNFFZUDqTBTC1G","ADI07":"11knHo__fPXCbErHSl7tkNIsOvJKL0_eO","ADI08":"1WRZQsr-X4DdDIngJX1PjPSCip1HzZVvK","ADI09":"18JeqW1RGGjZlhAWTuYudaWRG69pbqCcO","ADI10":"1tXdOCCzZThtWVMkDudDo3fpL1nWpZ_NI","ADI11":"1QyBQ2YL_MoDW2AQkCgGBGDxBAbxB1EIO","ADI12":"1mCOi3SzbUSSCLhjq47tWwyynIa206bUY","ADI13":"1VfrrnnUFJWGJ708by5kFf2XEoAPJRigu","ADI14":"1kX5lwFs8aWls_2zfccg5ey-ePe1fim3x","ADI15":"1-zWqxmdmwa8MqAqCFQ8B40QjHvK5k14o","ADI16":"1hO5AUE0cCRFbIcSDmlRQpDaEzmTxIW75","ADI17":"1j_Gpu4cNoj8X1BV0Txgl43afv5yU4mKR","ADI18":"1JIuHxucq5AXDpk6xqme8afksEmO_fPU8","ADI19":"1_4BMnaJ5M7N7GApqBOWKjq-P1v4X0Bh0","ADI20":"1AV4WD5GQZLuSNAmyru4Fg_bBizht6pLn","ADI21":"1Yy8t21oxxud3fLVq9hOaoMufLnC_wMq0","ADI22":"1yqriURkMD0ixevQVahuEZuVye0KaNgZm","ADI23":"1KNQuAxA20VUlsBEZ_3qOavwDRlSQuaZ-","ADI24":"1Wq2GeCNhgtMy1qa-6SlpkMSv-nXRd9zO","ADI25":"1mWTbOecB1_43LF761NuogC8at8H3DN8n","ADI26":"1JfsSk0DNT5W9LDXIqOQe6diFH_p5Khzo"};
-  var F={c:"0",p:"0"},todos=false,ord=document.getElementById("ord"),tb=document.querySelector("#t-cri tbody"),mais=document.getElementById("mais"),res=document.getElementById("res");
-  function sit(a){
-    if(a.g<66)return["neu","Pouco dado"];
-    if(!a.i)return["bad","Sem venda"];
-    var k=a.g/a.i;return k<=66?["ok","Até R$ 66"]:k<=102?["warn","R$ 66 a R$ 102"]:["bad","Acima de R$ 102"];
+/* ---------- dados ---------- */
+var D,T,INI,HOJE,HORA,DIAS,ADS,ROWS,SALES,PEND,RECUS,CARR,REEMB,CAMPS,CCURTO,LIMITE;
+var EST={p:"tudo",de:null,ate:null},FK={c:"0",p:"0"},todos=false;
+
+function preparar(d){
+  D=d;T=1+(+d.cfg.imposto||0);INI=d.cfg.inicio;HOJE=d.gerado.slice(0,10);HORA=d.gerado.slice(11,16).replace(":","h");
+  DIAS=[];for(var x=INI;x<=HOJE;x=addD(x,1))DIAS.push(x);
+  ADS=d.ads.map(function(a){var cod=String(a[1]||String(a[5]).split("_")[0]).toUpperCase();return{cod:cod,camp:a[2]||"?",pub:a[3]||"",pag:a[4]||"?",nome:a[5]||cod}});
+  ROWS=d.m.map(function(r){var n=r[7],v=r[8],b=n?Math.max(0,Math.min(n,Math.round((v-PI*n)/(PB-PI)))):0;
+    return{d:addD(INI,r[0]),a:ADS[r[1]],g:r[2],im:r[3],cl:r[4],lpv:r[5],ic:r[6],n:n,b:b,i:n-b}});
+  CAMPS={};CCURTO={};ADS.forEach(function(a){if(!CAMPS[a.camp]){CAMPS[a.camp]="["+a.camp+"] "+(PUBLICOS[a.pub]||cap(a.pub));CCURTO[a.camp]="["+a.camp+"] "+(CURTO[a.pub]||cap(a.pub))}});
+  SALES=[];PEND=[];RECUS=[];CARR=[];REEMB=[];
+  var por={};
+  d.h.forEach(function(r){var o={t:r[0],st:String(r[1]).toUpperCase(),tipo:r[2],cr:r[3],ap:r[4],pe:r[5],val:r[6],sck:r[8]};
+    if(o.st==="OUT_OF_SHOPPING_CART"){if(o.cr)CARR.push(diaBR(o.cr));return}
+    if(o.t<0)return;(por[o.t]=por[o.t]||[]).push(o)});
+  Object.keys(por).forEach(function(k){var ap=null,re=null,pe=null,rc=null;
+    por[k].forEach(function(o){var s=o.st;
+      if(s==="APPROVED"||s==="COMPLETE"||s==="COMPLETED"){if(!ap)ap=o}
+      else if(s==="REFUNDED"||s==="CHARGEBACK"||s==="PROTESTED"||s==="PARTIALLY_REFUNDED"){if(!re)re=o}
+      else if(s==="BILLET_PRINTED"||s==="WAITING_PAYMENT"||s==="EXPIRED"){if(!pe)pe=o}
+      else if(s==="CANCELED"||s==="CANCELLED"){if(!rc)rc=o}});
+    if(ap){SALES.push({d:diaBR(ap.ap||ap.cr),tipo:ap.tipo,val:ap.val,sck:ap.sck,re:!!re});if(re)REEMB.push(diaBR(re.cr||re.ap))}
+    else if(pe)PEND.push(diaBR(pe.pe||pe.cr));
+    else if(rc)RECUS.push(diaBR(rc.cr||rc.pe));
+  });
+  var tudo=agg(INI,HOJE);
+  LIMITE=tudo.ing?tudo.fat/tudo.ing:null;
+}
+function cap(s){s=String(s||"").trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1)}
+function titulo(a){if(NOMES[a.cod])return NOMES[a.cod];var p=String(a.nome).split("_").slice(3).filter(function(x){return !/^[\d.]+$/.test(x)});return p.length?cap(p.join(" ")):""}
+function conta(L,de,ate){var n=0;L.forEach(function(x){if(x>=de&&x<=ate)n++});return n}
+
+function agg(de,ate,filtro){
+  var s={g:0,im:0,cl:0,lpv:0,ic:0,n:0,i:0,b:0,ing:0,bump:0,fat:0,sck:0};
+  ROWS.forEach(function(r){if(r.d<de||r.d>ate||(filtro&&!filtro(r)))return;
+    s.g+=r.g;s.im+=r.im;s.cl+=r.cl;s.lpv+=r.lpv;s.ic+=r.ic;s.n+=r.n;s.i+=r.i;s.b+=r.b});
+  if(!filtro)SALES.forEach(function(v){if(v.d<de||v.d>ate||v.re)return;if(v.tipo)s.bump++;else{s.ing++;s.sck+=v.sck?1:0}s.fat+=v.val});
+  s.dias=nD(de,ate);s.inv=s.g*T;
+  s.custo=s.ing?s.inv/s.ing:null;s.ret=s.inv?s.fat/s.inv:null;
+  s.cpm=s.im?s.inv/s.im*1000:null;s.ctr=s.im?s.cl/s.im*100:null;s.con=s.cl?s.lpv/s.cl*100:null;
+  s.pchk=s.lpv?s.ic/s.lpv*100:null;s.chki=s.ic?s.ing/s.ic*100:null;s.ingDia=s.ing/s.dias;s.invDia=s.inv/s.dias;
+  s.carr=conta(CARR,de,ate);s.pend=conta(PEND,de,ate);s.recus=conta(RECUS,de,ate);s.reemb=conta(REEMB,de,ate);
+  return s;
+}
+
+/* ---------- período ---------- */
+function periodo(){
+  var p=EST.p,de,ate,nome;
+  if(p==="hoje"){de=ate=HOJE;nome="Hoje, até as "+HORA}
+  else if(p==="ontem"){de=ate=addD(HOJE,-1);nome="Ontem"}
+  else if(/^\d+d$/.test(p)){var k=parseInt(p,10);ate=addD(HOJE,-1);de=addD(HOJE,-k);nome="Últimos "+k+" dias"}
+  else if(p==="livre"&&EST.de&&EST.ate){de=EST.de;ate=EST.ate;nome=""}
+  else{p="tudo";de=INI;ate=HOJE;nome="Desde o início"}
+  if(de<INI)de=INI;if(ate>HOJE)ate=HOJE;
+  var vazio=ate<INI||de>HOJE||de>ate;
+  var r={p:p,de:de,ate:ate,nome:nome,vazio:vazio,hoje:ate===HOJE};
+  r.rot=(nome?nome+" ("+faixa(de,ate)+")":faixa(de,ate));
+  var n=vazio?0:nD(de,ate),pa=addD(de,-1),pd=addD(de,-n);
+  r.temAnt=!vazio&&p!=="tudo"&&p!=="hoje"&&pd>=INI;
+  if(r.temAnt){r.ade=pd;r.aate=pa;r.arot=faixa(pd,pa)}
+  return r;
+}
+function lerHash(){
+  var h=decodeURIComponent(location.hash.slice(1));
+  var m=h.match(/^(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})$/);
+  if(m){EST={p:"livre",de:m[1]<m[2]?m[1]:m[2],ate:m[1]<m[2]?m[2]:m[1]}}
+  else if(/^(hoje|ontem|tudo|\d+d)$/.test(h))EST={p:h,de:null,ate:null};
+}
+function gravarHash(){var h=EST.p==="livre"?EST.de+"_"+EST.ate:EST.p;try{history.replaceState(null,"","#"+h)}catch(e){location.hash=h}}
+
+/* ---------- comparação ---------- */
+/* dir: 1 = maior é melhor, -1 = menor é melhor, 0 = neutro */
+function variacao(a,b,dir){
+  if(a==null||b==null||!isFinite(a)||!isFinite(b)||b===0)return{txt:"–",cls:"neu",lei:"Sem base",v:null};
+  var v=(a-b)/Math.abs(b)*100,ar=v>0?"▲":"▼",txt=(Math.abs(v)<0.5?"=":ar)+" "+fmt(Math.abs(v),0)+"%";
+  if(Math.abs(v)<5)return{txt:txt,cls:"neu",lei:"Estável",v:v};
+  if(!dir)return{txt:txt,cls:"neu",lei:v>0?"Subiu":"Caiu",v:v};
+  var bom=(v>0)===(dir>0);return{txt:txt,cls:bom?"ok":"bad",lei:bom?"Melhorou":"Piorou",v:v};
+}
+
+/* ---------- gráficos ---------- */
+function tipBox(svg){var box=svg.closest(".chart"),tip=box.querySelector(".tip");if(!tip){tip=el("div","tip");tip.hidden=true;box.appendChild(tip)}return{box:box,tip:tip}}
+function posTip(svg,W,px,py,o){var a=svg.getBoundingClientRect(),b=o.box.getBoundingClientRect(),e=a.width/W,m=o.tip.offsetWidth/2+4,x=a.left-b.left+px*e;
+  o.tip.style.left=Math.max(m,Math.min(b.width-m,x))+"px";o.tip.style.top=(a.top-b.top+py*e-2)+"px"}
+function barras(svg,o){
+  svg.textContent="";var n=o.labels.length,W=Math.max(420,n*30+70),H=220,ml=60,mr=8,mt=22,mb=28,iw=W-ml-mr,ih=H-mt-mb,max=0;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.style.minWidth=Math.min(W,900)+"px";
+  o.v.forEach(function(v){if(v!=null&&v>max)max=v});
+  var st=nice(max||1,4),top=Math.ceil((max||1)/st)*st,y=function(v){return mt+ih-v/top*ih};
+  for(var t=0;t<=top+1e-9;t+=st){svg.appendChild(ns("line",{x1:ml,x2:W-mr,y1:y(t),y2:y(t),"class":t?"grid":"base"}));
+    var tx=ns("text",{x:ml-8,y:y(t)+4,"text-anchor":"end"});tx.textContent=brl(t,0);svg.appendChild(tx)}
+  var band=iw/n,bw=Math.min(24,band*.7),passo=Math.ceil(n/14),T0=tipBox(svg);
+  o.labels.forEach(function(lab,i){
+    var cx=ml+band*i+band/2,v=o.v[i];
+    if(v!=null&&v>0){var p=ns("path",{d:colp(cx-bw/2,y(v),bw,mt+ih-y(v),4),"class":(o.sel[i]?"sel":"fora")+(o.parcial===i?" parcial":"")});svg.appendChild(p)}
+    if(i%passo===0||i===n-1){var l=ns("text",{x:cx,y:H-9,"text-anchor":"middle"});l.textContent=dm(lab);svg.appendChild(l)}
+    var hit=ns("rect",{x:ml+band*i,y:mt,width:band,height:ih,"class":"hit",tabindex:0});
+    function on(){T0.tip.textContent="";T0.tip.appendChild(el("strong",null,dm(lab)+(o.parcial===i?" (parcial)":"")));
+      o.tip(i).forEach(function(s){T0.tip.appendChild(el("br"));T0.tip.appendChild(document.createTextNode(s))});
+      T0.tip.hidden=false;posTip(svg,W,cx,mt,T0)}
+    function off(){T0.tip.hidden=true}
+    hit.addEventListener("mouseenter",on);hit.addEventListener("focus",on);hit.addEventListener("click",on);
+    hit.addEventListener("mouseleave",off);hit.addEventListener("blur",off);svg.appendChild(hit);
+  });
+}
+function linhas(svg,o){
+  svg.textContent="";var n=o.n,W=760,H=250,ml=60,mr=16,mt=22,mb=28,iw=W-ml-mr,ih=H-mt-mb,max=0;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  o.series.forEach(function(s){s.v.forEach(function(v){if(v!=null&&v>max)max=v})});
+  var st=nice(max||1,4),top=Math.ceil((max||1)/st)*st,y=function(v){return mt+ih-v/top*ih},x=function(i){return ml+(n>1?iw*i/(n-1):iw/2)};
+  for(var t=0;t<=top+1e-9;t+=st){svg.appendChild(ns("line",{x1:ml,x2:W-mr,y1:y(t),y2:y(t),"class":t?"grid":"base"}));
+    var tx=ns("text",{x:ml-8,y:y(t)+4,"text-anchor":"end"});tx.textContent=brl(t,0);svg.appendChild(tx)}
+  var passo=n>20?5:n>10?2:1;
+  for(var i=0;i<n;i++){if(i%passo===0||i===n-1){var l=ns("text",{x:x(i),y:H-9,"text-anchor":"middle"});l.textContent=String(i+1);svg.appendChild(l)}}
+  var cr=ns("line",{x1:0,x2:0,y1:mt,y2:mt+ih,"class":"cross",visibility:"hidden"});svg.appendChild(cr);
+  o.series.forEach(function(s){var d="",up=false;
+    s.v.forEach(function(v,i){if(v==null){up=false;return}d+=(up?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1);up=true});
+    svg.appendChild(ns("path",{d:d,"class":"ln",style:"stroke:"+s.c}));
+    s.v.forEach(function(v,i){if(v!=null&&(n<=20||s.pts))svg.appendChild(ns("circle",{cx:x(i),cy:y(v),r:4,"class":"pt",style:"fill:"+s.c}))});
+    var last=-1;s.v.forEach(function(v,i){if(v!=null)last=i});
+    if(last>=0){var lb=ns("text",{x:Math.min(x(last)+8,W-mr),y:y(s.v[last])-8,"text-anchor":x(last)+60>W?"end":"start","class":"lab5"});lb.textContent=s.n;svg.appendChild(lb)}
+  });
+  var T0=tipBox(svg),hit=ns("rect",{x:ml,y:mt,width:iw,height:ih,"class":"hit",tabindex:0});
+  function on(ev){var a=svg.getBoundingClientRect(),e=a.width/W,px=ev&&ev.clientX!=null?(ev.clientX-a.left)/e:x(0),i=Math.max(0,Math.min(n-1,Math.round((px-ml)/(iw/(n-1||1)))));
+    cr.setAttribute("x1",x(i));cr.setAttribute("x2",x(i));cr.setAttribute("visibility","visible");
+    T0.tip.textContent="";T0.tip.appendChild(el("strong",null,"Dia "+(i+1)+(o.data&&o.data(i)?" · "+o.data(i):"")));
+    o.series.forEach(function(s){T0.tip.appendChild(el("br"));T0.tip.appendChild(document.createTextNode(s.n+": "+(s.v[i]==null?"–":brl(s.v[i]))))});
+    T0.tip.hidden=false;posTip(svg,W,x(i),mt,T0)}
+  function off(){T0.tip.hidden=true;cr.setAttribute("visibility","hidden")}
+  hit.addEventListener("mousemove",on);hit.addEventListener("focus",function(){on(null)});hit.addEventListener("click",on);
+  hit.addEventListener("mouseleave",off);hit.addEventListener("blur",off);svg.appendChild(hit);
+}
+
+/* ---------- desenho ---------- */
+function kpi(lab,val,det,vr){var k=el("div","kpi");k.appendChild(el("span","lab",lab));var ba=el("div","ba");ba.appendChild(el("span","to",val));k.appendChild(ba);
+  if(det)k.appendChild(el("span","det",det));
+  if(vr){var c=el("div","dl"),s=chip(vr.cls,vr.txt+" vs. anterior");s.setAttribute("title",vr.lei);c.appendChild(s);k.appendChild(c)}
+  return k}
+function zona(c){return c==null?null:LIMITE&&c<=LIMITE?"ok":c<=TETO?"warn":"bad"}
+var ZTXT={ok:"Subir",warn:"Manter",bad:"Reduzir"};
+
+function desenhar(){
+  var P=periodo(),S=P.vazio?null:agg(P.de,P.ate),A=P.temAnt?agg(P.ade,P.aate):null;
+  /* barra de período */
+  document.querySelectorAll("#pre button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===P.p))});
+  $("de").value=P.vazio?"":P.de;$("ate").value=P.vazio?"":P.ate;document.querySelector(".datas").classList.toggle("on",P.p==="livre");
+  var cmp=$("cmp");cmp.textContent="";
+  cmp.appendChild(el("b",null,P.rot));
+  cmp.appendChild(document.createTextNode(P.temAnt?" · comparando com "+P.arot:P.p==="tudo"?" · sem período anterior para comparar":P.p==="hoje"?" · hoje ainda está pela metade, sem comparação":" · a campanha começou em "+dm(INI)+", então não há período anterior completo"));
+  if(P.vazio){
+    $("h-tit").textContent="Sem dados nesse período";$("h-sub").textContent="A campanha começou em "+dm(INI)+" e os dados vão até "+dm(HOJE)+". Escolha outras datas.";
+    $("conteudo").hidden=true;return;
   }
-  function draw(){
-    var m={},tg=0,ti=0,tbp=0;
-    R.forEach(function(r){
-      if(F.c!=="0"&&String(r[1])!==F.c)return;if(F.p!=="0"&&r[2]!==F.p)return;
-      var a=m[r[0]]||(m[r[0]]={n:r[0],g:0,im:0,cl:0,v:0,i:0,b:0});
-      a.g+=r[3]*T;a.im+=r[4];a.cl+=r[5];a.v+=r[6];a.i+=r[8];a.b+=r[9];tg+=r[3]*T;ti+=r[8];tbp+=r[9];
-    });
-    var L=Object.keys(m).map(function(k){return m[k]}).filter(function(a){return a.im>0}),o=ord.value;
-    L.sort(function(a,b){return o==="i"?(b.i-a.i||b.g-a.g):o==="k"?((a.i?a.g/a.i:1e9)-(b.i?b.g/b.i:1e9)||b.g-a.g):b.g-a.g});
-    var mx=Math.max.apply(null,L.map(function(a){return a.g}));
-    tb.textContent="";
-    (todos?L:L.slice(0,10)).forEach(function(a){
-      var tr=el("tr"),c=el("td"),k=el("a","peca");k.href="https://drive.google.com/file/d/"+L0[a.n]+"/view";k.target="_blank";k.rel="noopener";k.appendChild(el("b",null,a.n));k.appendChild(document.createTextNode(" "+(N[a.n]||"")));c.appendChild(k);tr.appendChild(c);
-      tr.appendChild(el("td",null,brl(a.g)));
-      tr.appendChild(el("td",null,a.i?brl(a.g/a.i):"–"));
-      tr.appendChild(el("td",null,a.i+(a.b?" + "+a.b+" bump"+(a.b>1?"s":""):"")));
-      var pc=el("td","pc"),pb=el("div","pb"),z=el("i");z.style.width=Math.max(1,a.g/mx*64)+"px";pb.appendChild(z);pb.appendChild(el("span",null,pct(a.g/tg*100,1)));pc.appendChild(pb);tr.appendChild(pc);
-      tr.appendChild(el("td",null,pct(a.cl/a.im*100,2)));tr.appendChild(el("td",null,String(a.v)));
-      var s=sit(a),ts=el("td");ts.appendChild(el("span","chip "+s[0],s[1]));tr.appendChild(ts);tb.appendChild(tr);
-    });
-    res.textContent="Nesta seleção: "+brl(tg)+" investidos, "+ti+" ingresso"+(ti===1?"":"s")+(tbp?" e "+tbp+" bumps":"")+(ti?", "+brl(tg/ti)+" por ingresso":"");
-    mais.hidden=L.length<=10;mais.textContent=todos?"Mostrar só os 10 primeiros":"Ver todos os "+L.length+" criativos";
-  }
-  document.querySelectorAll(".seg").forEach(function(s){s.addEventListener("click",function(e){
-    var b=e.target.closest("button");if(!b)return;F[s.dataset.f]=b.dataset.v;
-    s.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw();
-  })});
-  ord.addEventListener("change",draw);mais.addEventListener("click",function(){todos=!todos;draw()});draw();
+  $("conteudo").hidden=false;
+  /* hero */
+  $("h-tit").textContent=S.ing?(P.nome||faixa(P.de,P.ate))+": "+pl(S.ing,"ingresso","ingressos")+" a "+brl(S.custo)+" cada":(P.nome||faixa(P.de,P.ate))+": "+brl(S.inv)+" investidos e nenhum ingresso";
+  var sub="";
+  if(A){var vc=variacao(S.custo,A.custo,-1);sub=vc.v==null?"No período anterior ("+P.arot+") não houve ingresso para comparar o custo.":"O custo por ingresso "+(Math.abs(vc.v)<5?"ficou estável":vc.v<0?"caiu "+fmt(Math.abs(vc.v),0)+"%":"subiu "+fmt(vc.v,0)+"%")+" em relação a "+P.arot+", quando foi "+brl(A.custo)+"."}
+  else sub=brl(S.inv)+" investidos e "+brl(S.fat)+" faturados: "+brl(S.ret)+" para cada R$ 1."+(P.hoje?" Hoje ainda está pela metade.":"");
+  $("h-sub").textContent=sub;
+  /* resumo */
+  $("r-tit").textContent=P.rot;
+  var K=$("kpis");K.textContent="";
+  K.appendChild(kpi("Investimento",brl(S.inv),"Na plataforma: "+brl(S.g)+" · "+brl(S.invDia,0)+" por dia",A?variacao(S.inv,A.inv,0):null));
+  K.appendChild(kpi("Ingressos",int(S.ing),S.bump?"Mais "+pl(S.bump,"order bump","order bumps")+" de R$ 197":"Nenhum order bump",A?variacao(S.ing,A.ing,1):null));
+  K.appendChild(kpi("Custo por ingresso",brl(S.custo),"MEIF004 inteiro: "+brl(REF4.custo),A?variacao(S.custo,A.custo,-1):null));
+  K.appendChild(kpi("Faturamento",brl(S.fat),S.inv?brl(S.ret)+" para cada R$ 1 investido":"",A?variacao(S.fat,A.fat,1):null));
+  $("r-imp").textContent=pct((T-1)*100,2);
+  desenharComp(P,S,A);desenharRegua(P,S);desenharDias(P);desenharM4();desenharCamp(P,S);desenharCri(P);desenharRec(P,S);
+}
+
+function desenharComp(P,S,A){
+  var tb=document.querySelector("#t-comp tbody");tb.textContent="";
+  $("c-h1").textContent=faixa(P.de,P.ate);$("c-h2").textContent=A?P.arot:"Anterior";
+  var L=[["Custo por ingresso",S.custo,A&&A.custo,-1,brl,REF4.custo],
+    ["Ingressos por dia",S.ingDia,A&&A.ingDia,1,function(v){return v==null?"–":fmt(v,1)},null],
+    ["Investimento por dia",S.invDia,A&&A.invDia,0,function(v){return brl(v,0)},null],
+    ["Retorno (faturamento ÷ investimento)",S.ret,A&&A.ret,1,x2,null],
+    ["CPM (custo por mil impressões)",S.cpm,A&&A.cpm,-1,brl,REF4.cpm],
+    ["Clique no link (CTR)",S.ctr,A&&A.ctr,1,function(v){return pct(v,2)},REF4.ctr],
+    ["Clique → página aberta",S.con,A&&A.con,1,pct,REF4.con],
+    ["Página → checkout",S.pchk,A&&A.pchk,1,pct,REF4.pchk],
+    ["Checkout → ingresso",S.chki,A&&A.chki,1,pct,REF4.chki]];
+  var bom=[],ruim=[];
+  L.forEach(function(r){var tr=el("tr");td(tr,r[0]);td(tr,r[4](r[1]));td(tr,A?r[4](r[2]):"–");
+    var vr=A?variacao(r[1],r[2],r[3]):{txt:"–",cls:"neu",lei:"–",v:null};td(tr,vr.txt);var c=el("td");c.appendChild(chip(vr.cls,vr.lei));tr.appendChild(c);
+    td(tr,r[5]==null?"":r[4](r[5]));
+    if(vr.cls==="ok")bom.push(r[0].split(" (")[0].toLowerCase());if(vr.cls==="bad")ruim.push(r[0].split(" (")[0].toLowerCase());tb.appendChild(tr)});
+  var res=$("c-resumo"),nota=$("c-nota");
+  if(!A){$("c-tit").textContent="Escolha um período para comparar";res.textContent="Use “Ontem”, “3 dias”, “7 dias” ou datas próprias. A página compara com os dias imediatamente anteriores, do mesmo tamanho.";nota.textContent="A coluna MEIF004 mostra a edição anterior inteira, como referência.";return}
+  $("c-tit").textContent=P.rot+" contra "+P.arot;
+  res.textContent=(bom.length?"Melhorou: "+bom.join(", ")+". ":"Nada melhorou mais de 5%. ")+(ruim.length?"Piorou: "+ruim.join(", ")+".":"Nada piorou mais de 5%.");
+  nota.textContent=(Math.min(S.ing,A.ing)<10?"Com menos de 10 ingressos em algum dos dois períodos, parte dessas diferenças pode ser acaso. ":"")+(P.hoje?"O período inclui hoje, que ainda está pela metade. ":"")+"Variações abaixo de 5% contam como estáveis. Checkout → ingresso usa os ingressos da Hotmart sobre os checkouts do pixel.";
+}
+
+function desenharRegua(P,S){
+  var L=LIMITE||66,max=Math.max(160,(S.custo||0)*1.1),pos=function(v){return Math.min(100,v/max*100)};
+  var f=$("g-faixas").children;f[0].style.width=pos(L)+"%";f[1].style.width=(pos(TETO)-pos(L))+"%";f[2].style.width=(100-pos(TETO))+"%";
+  var c=$("g-cortes");c.textContent="";[["R$ 0",0],[brl(L,0),pos(L)],[brl(TETO,0),pos(TETO)]].forEach(function(z){var s=el("span",null,z[0]);s.style.left=z[1]+"%";c.appendChild(s)});
+  var m=$("g-marks");m.textContent="";
+  function mk(n,v){var e=el("div","mk");e.appendChild(el("b",null,n));e.appendChild(document.createTextNode(brl(v,0)));e.style.left=pos(v)+"%";m.appendChild(e)}
+  if(S.custo!=null)mk(faixa(P.de,P.ate),S.custo);mk("MEIF004",REF4.custo);
+  $("g-r1").textContent="Até "+brl(L,0)+" · subir 20%";$("g-r2").textContent=brl(L,0)+" a R$ 102 · manter";
+  $("g-p1").textContent="É o que cada ingresso faturou desde o início, com os bumps ("+brl(L)+").";
+  var z=zona(S.custo),folga=S.custo!=null&&(Math.abs(S.custo-L)/L<0.1||Math.abs(S.custo-TETO)/TETO<0.1);
+  $("g-tit").textContent=z?"No período, o custo está na faixa de "+(z==="ok"?"subir":z==="warn"?"manter":"reduzir")+(folga?", perto do limite":""):"Sem ingresso no período, então a régua não se aplica";
+}
+
+function desenharDias(P){
+  var inv=[],cus=[],sel=[],por={};
+  DIAS.forEach(function(d){var s=agg(d,d);por[d]=s;inv.push(s.inv);cus.push(s.custo);sel.push(d>=P.de&&d<=P.ate)});
+  var parc=DIAS.length-1;
+  barras($("c-inv"),{labels:DIAS,v:inv,sel:sel,parcial:parc,tip:function(i){var s=por[DIAS[i]];return["Investimento: "+brl(s.inv),pl(s.ing,"ingresso","ingressos")]}});
+  barras($("c-custo"),{labels:DIAS,v:cus,sel:sel,parcial:parc,tip:function(i){var s=por[DIAS[i]];return[s.ing?"Custo por ingresso: "+brl(s.custo):"Sem ingresso",pl(s.ing,"ingresso","ingressos")]}});
+  var tb=document.querySelector("#t-dias tbody"),tf=document.querySelector("#t-dias tfoot");tb.textContent="";tf.textContent="";
+  var lista=DIAS.filter(function(d){return d>=P.de&&d<=P.ate});
+  lista.forEach(function(d){var s=por[d],tr=el("tr",d===HOJE?"hoje":null);
+    td(tr,dm(d)+(d===HOJE?", até "+HORA:d===INI?", desde 18h38":""));td(tr,brl(s.inv));td(tr,int(s.ing)+(s.bump?" + "+pl(s.bump,"bump","bumps"):""));td(tr,brl(s.custo));td(tr,brl(s.fat));td(tr,x2(s.ret));td(tr,pct(s.ctr,2));
+    var c=el("td"),z=zona(s.custo);c.appendChild(z?chip(z,ZTXT[z]):chip("neu",d===HOJE?"Parcial":"Sem ingresso"));tr.appendChild(c);tb.appendChild(tr)});
+  if(lista.length>1){var S=agg(P.de,P.ate),tr=el("tr");td(tr,"Total");td(tr,brl(S.inv));td(tr,int(S.ing)+(S.bump?" + "+pl(S.bump,"bump","bumps"):""));td(tr,brl(S.custo));td(tr,brl(S.fat));td(tr,x2(S.ret));td(tr,pct(S.ctr,2));td(tr,"");tf.appendChild(tr)}
+  $("d-tit").textContent=lista.length>1?"Como foi cada dia de "+faixa(P.de,P.ate):"O dia "+dm(P.de)+" em detalhe";
+  $("d-nota").textContent="O último dia ("+dm(HOJE)+") está pela metade: Meta até a última leitura do Stract antes das "+HORA+", vendas até as "+HORA+". Nos gráficos, aparece mais claro.";
+}
+
+function desenharM4(){
+  var g5=[],k5=[],n5=DIAS.length-1;
+  for(var i=0;i<n5;i++){var s=agg(DIAS[i],DIAS[i]);g5.push(s.inv);k5.push(s.n?s.inv/s.n:null)}
+  var k4=M4.g.map(function(g,i){return M4.p[i]?g*T/M4.p[i]:null}),n=Math.max(n5,Math.min(M4.g.length,Math.max(n5+7,14)));
+  var pad=function(a){var o=a.slice(0,n);while(o.length<n)o.push(null);return o};
+  linhas($("c-m4"),{n:n,series:[{n:"MEIF004",c:"var(--s4)",v:pad(k4)},{n:"MEIF005",c:"var(--s5)",v:pad(k5),pts:true}],data:function(i){return i<n5?dm(DIAS[i]):""}});
+  var tb=document.querySelector("#t-m4 tbody");tb.textContent="";
+  for(i=0;i<n;i++){var tr=el("tr");td(tr,String(i+1)+(i<n5?" ("+dm(DIAS[i])+")":""));td(tr,i<n5?brl(g5[i]):"–");td(tr,i<n5?brl(k5[i]):"–");td(tr,i<M4.g.length?brl(M4.g[i]*T):"–");td(tr,i<M4.g.length?brl(k4[i]):"–");tb.appendChild(tr)}
+  var tudo=agg(INI,HOJE),hb=$("c-lanc");hb.textContent="";
+  var L=[["MEIF005",tudo.custo]].concat(LANC).filter(function(r){return r[1]!=null}).sort(function(a,b){return a[1]-b[1]}),mx=Math.max.apply(null,L.map(function(r){return r[1]}));
+  L.forEach(function(r){var me=r[0]==="MEIF005",l=el("div","l"+(me?" me":""));l.appendChild(el("span","n",r[0]));var b=el("div","b"),z=el("i");z.style.width=(r[1]/mx*78)+"%";b.appendChild(z);b.appendChild(el("span",null,brl(r[1])));l.appendChild(b);hb.appendChild(l)});
+  var pos=L.findIndex(function(r){return r[0]==="MEIF005"});
+  $("m-tit").textContent=tudo.custo==null?"Ainda sem ingresso para comparar":pos===0?"Até aqui, o ingresso mais barato entre os lançamentos comparados":"Até aqui, o "+(pos+1)+"º ingresso mais barato entre "+L.length+" lançamentos";
+}
+
+function desenharCamp(P,S){
+  var tb=document.querySelector("#t-camp tbody");tb.textContent="";
+  Object.keys(CAMPS).sort().forEach(function(c){var s=agg(P.de,P.ate,function(r){return r.a.camp===c});if(!s.im&&!s.g)return;
+    var tr=el("tr");td(tr,CAMPS[c]);td(tr,brl(s.inv));td(tr,pct(S.g?s.g/S.g*100:null));td(tr,int(s.i));td(tr,int(s.b));td(tr,brl(s.i?s.inv/s.i:null));td(tr,pct(s.ctr,2));tb.appendChild(tr)});
+  var tp=document.querySelector("#t-pag tbody");tp.textContent="";var pg={};
+  ["A","B"].concat(ADS.map(function(a){return a.pag})).forEach(function(p){if(pg[p]||p==="?"||!p)return;
+    var s=agg(P.de,P.ate,function(r){return r.a.pag===p});pg[p]=s;if(!s.im&&!s.g)return;
+    var tr=el("tr");td(tr,"Página "+p);td(tr,brl(s.inv));td(tr,int(s.lpv));td(tr,int(s.i));td(tr,pct(s.lpv?s.i/s.lpv*100:null));td(tr,int(s.b));td(tr,brl(s.i?s.inv/s.i:null));tp.appendChild(tr)});
+  var a=pg.A,b=pg.B,nota="",tit="";
+  if(a&&b&&(a.i+b.i)>0){
+    var p=fisher(a.i,Math.max(a.lpv,a.i),b.i,Math.max(b.lpv,b.i)),ta=a.lpv?a.i/a.lpv:0,tbx=b.lpv?b.i/b.lpv:0,mel=ta>=tbx?"A":"B";
+    var empate=Math.abs(ta-tbx)<=0.1*Math.max(ta,tbx);
+    if(p!=null&&p<0.05){tit="A página "+mel+" converte mais, e a diferença já não parece acaso";nota="Uma diferença desse tamanho apareceria por acaso em "+fmt(p*100,1)+"% das vezes (p = "+fmt(p,2)+"). Dá para concentrar a verba na página "+mel+".";}
+    else if(empate){tit="Páginas A e B empatadas na conversão";nota="As duas convertem quase igual ("+pct(ta*100)+" e "+pct(tbx*100)+" das visitas viram ingresso). Ainda não dá para escolher.";}
+    else{tit="Página "+mel+" na frente, ainda sem certeza";nota="Uma diferença de conversão desse tamanho aparece por acaso em cerca de "+fmt(Math.round((p||1)*100),0)+"% das vezes (p = "+fmt(p||1,2)+"). Ainda não dá para escolher.";}
+  } else tit="Sem ingresso pelo pixel no período";
+  $("p-tit").textContent=tit;
+  $("p-nota").textContent=nota+" Ingressos por campanha, página e criativo vêm do pixel do Meta, sem os bumps; o total do resumo vem da Hotmart, então pode haver pequena diferença.";
+}
+
+function fisher(a,n1,b,n2){var N=n1+n2,K=a+b;if(!N||!K)return null;var L=[0];for(var i=1;i<=N;i++)L[i]=L[i-1]+Math.log(i);
+  var lc=function(n,k){return L[n]-L[k]-L[n-k]},den=lc(N,K),pm=function(k){return Math.exp(lc(n1,k)+lc(n2,K-k)-den)};
+  var lo=Math.max(0,K-n2),hi=Math.min(K,n1),pa=pm(a),p=0;for(var k=lo;k<=hi;k++){var q=pm(k);if(q<=pa*(1+1e-7))p+=q}return Math.min(1,p)}
+
+function montarFiltrosCri(){
+  var fc=$("f-camp");fc.textContent="";[["0","Todas as campanhas"]].concat(Object.keys(CAMPS).sort().map(function(c){return[c,CCURTO[c]]})).forEach(function(o){var b=el("button",null,o[1]);b.type="button";b.dataset.v=o[0];b.setAttribute("aria-pressed",String(FK.c===o[0]));fc.appendChild(b)});
+  var pgs={};ADS.forEach(function(a){if(a.pag&&a.pag!=="?")pgs[a.pag]=1});
+  var fp=$("f-pag");fp.textContent="";[["0","Todas as páginas"]].concat(Object.keys(pgs).sort().map(function(p){return[p,p]})).forEach(function(o){var b=el("button",null,o[1]);b.type="button";b.dataset.v=o[0];b.setAttribute("aria-pressed",String(FK.p===o[0]));fp.appendChild(b)});
+  document.querySelectorAll("#f-camp,#f-pag").forEach(function(s){s.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;FK[s.dataset.f]=b.dataset.v;
+    s.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});desenharCri(periodo())})});
+}
+
+function desenharCri(P){
+  var L0=LIMITE||66,m={},tg=0,ti=0,tb2=0;
+  ROWS.forEach(function(r){if(r.d<P.de||r.d>P.ate)return;if(FK.c!=="0"&&r.a.camp!==FK.c)return;if(FK.p!=="0"&&r.a.pag!==FK.p)return;
+    var a=m[r.a.cod]||(m[r.a.cod]={cod:r.a.cod,ref:r.a,g:0,im:0,cl:0,v:0,i:0,b:0});
+    a.g+=r.g*T;a.im+=r.im;a.cl+=r.cl;a.v+=r.lpv;a.i+=r.i;a.b+=r.b;tg+=r.g*T;ti+=r.i;tb2+=r.b});
+  var L=Object.keys(m).map(function(k){return m[k]}).filter(function(a){return a.im>0}),o=$("ord").value;
+  L.sort(function(a,b){return o==="i"?(b.i-a.i||b.g-a.g):o==="k"?((a.i?a.g/a.i:1e9)-(b.i?b.g/b.i:1e9)||b.g-a.g):b.g-a.g});
+  var mx=Math.max.apply(null,L.map(function(a){return a.g}).concat([0.01])),tb=document.querySelector("#t-cri tbody");tb.textContent="";
+  function sit(a){if(a.g<L0)return["neu","Pouco dado"];if(!a.i)return["bad","Sem venda"];var k=a.g/a.i,z=zona(k);return[z,z==="ok"?"Até "+brl(L0,0):z==="warn"?brl(L0,0)+" a R$ 102":"Acima de R$ 102"]}
+  (todos?L:L.slice(0,10)).forEach(function(a){
+    var tr=el("tr"),c=el("td"),link=D.cri[a.cod],t=titulo(a.ref);
+    if(link){var k=el("a","peca");k.href=link;k.target="_blank";k.rel="noopener";k.appendChild(el("b",null,a.cod));if(t)k.appendChild(document.createTextNode(" "+t));c.appendChild(k)}
+    else{c.appendChild(el("b",null,a.cod));if(t)c.appendChild(document.createTextNode(" "+t));c.appendChild(el("span","sem","(sem link)"))}
+    tr.appendChild(c);td(tr,brl(a.g));td(tr,a.i?brl(a.g/a.i):"–");td(tr,a.i+(a.b?" + "+pl(a.b,"bump","bumps"):""));
+    var pc=el("td","pc"),pb=el("div","pb"),z=el("i");z.style.width=Math.max(1,a.g/mx*64)+"px";pb.appendChild(z);pb.appendChild(el("span",null,pct(tg?a.g/tg*100:0,1)));pc.appendChild(pb);tr.appendChild(pc);
+    td(tr,pct(a.im?a.cl/a.im*100:null,2));td(tr,int(a.v));var s=sit(a),ts=el("td");ts.appendChild(chip(s[0],s[1]));tr.appendChild(ts);tb.appendChild(tr)});
+  $("res").textContent=L.length?"Nesta seleção: "+brl(tg)+" investidos, "+pl(ti,"ingresso","ingressos")+(tb2?" e "+pl(tb2,"bump","bumps"):"")+(ti?", "+brl(tg/ti)+" por ingresso":""):"Nenhum criativo com impressões nesta seleção.";
+  var mais=$("mais");mais.hidden=L.length<=10;mais.textContent=todos?"Mostrar só os 10 primeiros":"Ver todos os "+L.length+" criativos";
+  /* destaque */
+  var top=L.slice().sort(function(a,b){return b.g-a.g})[0],tit="",sub="";
+  if(top&&tg){var sh=top.g/tg*100,resto=ti-top.i,kr=resto?(tg-top.g)/resto:null,kt=top.i?top.g/top.i:null;
+    tit=top.cod+" leva "+fmt(sh,0)+"% da verba "+(kt==null?"e ainda não vendeu":kr!=null&&kt>kr*1.15?"e vende mais caro que os outros":kr!=null&&kt<kr*0.85?"e vende mais barato que os outros":"e vende perto da média");
+    sub=(kt!=null?top.cod+" custa "+brl(kt,0)+" por ingresso. ":"")+(kr!=null?"Todos os outros, juntos, custam "+brl(kr,0)+".":"")}
+  $("k-tit").textContent=tit||"Criativos no período";$("k-sub").textContent=sub;
+  var falta=Object.keys(ADS.reduce(function(o,a){if(!D.cri[a.cod])o[a.cod]=1;return o},{}));
+  $("k-falta").textContent=falta.length?" Sem link na aba CRIATIVOS: "+falta.join(", ")+".":"";
+  $("k-nota").textContent="“Pouco dado” = gastou menos de "+brl(L0,0)+", o equivalente a um ingresso; ainda não dá para julgar. Ingressos por criativo vêm do pixel, sem contar os bumps.";
+}
+
+function desenharRec(P,S){
+  var tb=document.querySelector("#t-rec tbody");tb.textContent="";
+  function lin(n,val,cls,det){var tr=el("tr");td(tr,n);var c=el("td");c.appendChild(chip(cls,val));tr.appendChild(c);td(tr,det,"wrapc");tb.appendChild(tr)}
+  lin("Carrinhos abandonados",int(S.carr),S.carr?"warn":"neu","Sem descontar quem voltou e comprou. Cruzar com os compradores na Hotmart antes de chamar.");
+  lin("Pix gerado e não pago",int(S.pend),S.pend?"warn":"neu","Pedidos por Pix ou boleto que não foram pagos até "+HORA+" de "+dm(HOJE)+".");
+  lin("Cartão recusado",int(S.recus),S.recus?"warn":"neu","Tentativas com cartão que não passaram e não viraram compra depois.");
+  lin("Reembolsos",int(S.reemb),S.reemb?"bad":"neu","Pela data do reembolso. Já saem da conta de ingressos e faturamento.");
+  var px=S.n,ht=S.ing+S.bump,ok=Math.abs(px-ht)<=Math.max(1,ht*0.1);
+  lin("Pixel x Hotmart",ok?"Batendo":"Diferente",ok?"ok":"warn",int(px)+" compras no pixel e "+int(S.ing)+" ingressos + "+int(S.bump)+" bumps na Hotmart. O pixel conta o bump como compra, por isso o custo por resultado do Gerenciador aparece menor que o custo por ingresso.");
+  lin("Origem da venda na Hotmart",S.sck?pl(S.sck,"venda com origem","vendas com origem"):"Vazia",S.sck?"ok":"bad",S.sck?"O campo SCK chegou preenchido em "+int(S.sck)+" de "+int(S.ing)+" ingressos.":"O campo SCK não chega preenchido. Hoje só o pixel diz de qual anúncio veio cada venda.");
+  var np=S.pend+S.recus;
+  $("v-tit").textContent=S.carr||np?(S.carr?pl(S.carr,"carrinho abandonado","carrinhos abandonados"):"Nenhum carrinho abandonado")+" e "+(np?pl(np,"pagamento que não foi concluído","pagamentos que não foram concluídos"):"nenhum pagamento pendente"):"Ninguém ficou pelo caminho no checkout neste período";
+}
+
+/* ---------- início ---------- */
+function iniciar(d,reserva,motivo){
+  preparar(d);lerHash();
+  var hrs=(Date.now()-Date.parse(d.gerado))/36e5,av="";
+  if(reserva)av="Não consegui buscar a atualização agora"+(motivo?" ("+motivo+")":"")+". Mostrando os dados de "+dm(HOJE)+", às "+HORA+".";
+  else if(d.aviso)av="A última atualização automática deu erro e os dados podem estar atrasados. Último retrato: "+dm(HOJE)+", às "+HORA+".";
+  else if(hrs>26)av="A atualização de hoje ainda não rodou. Último retrato: "+dm(HOJE)+", às "+HORA+".";
+  if(av){$("aviso-txt").textContent=av;$("aviso").hidden=false}
+  $("p-atual").textContent="Atualizado em "+dm(HOJE)+", às "+HORA;
+  $("f-atual").textContent="Atualiza sozinho todo dia às 11h, horário de Brasília. Este retrato é de "+dm(HOJE)+", às "+HORA+".";
+  $("periodo").hidden=false;$("de").min=$("ate").min=INI;$("de").max=$("ate").max=HOJE;
+  document.querySelectorAll("#pre button").forEach(function(b){b.addEventListener("click",function(){EST={p:b.dataset.p,de:null,ate:null};todos=false;gravarHash();desenhar()})});
+  function datas(){var a=$("de").value,b=$("ate").value;if(!a||!b)return;if(a>b){var t=a;a=b;b=t}EST={p:"livre",de:a,ate:b};gravarHash();desenhar()}
+  $("de").addEventListener("change",datas);$("ate").addEventListener("change",datas);
+  window.addEventListener("hashchange",function(){lerHash();desenhar()});
+  $("ord").addEventListener("change",function(){desenharCri(periodo())});
+  $("mais").addEventListener("click",function(){todos=!todos;desenharCri(periodo())});
+  montarFiltrosCri();desenhar();
+}
+function carregar(){
+  if(!/^https:/.test(URL_DADOS)){iniciar(RESERVA,true,"endereço dos dados ainda não configurado");return}
+  var feito=false,tempo;
+  function fim(d,res,mot){if(feito)return;feito=true;clearTimeout(tempo);iniciar(d,res,mot)}
+  tempo=setTimeout(function(){fim(RESERVA,true,"demorou demais")},15000);
+  fetch(URL_DADOS,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(function(d){if(!d||!d.m||!d.cfg)throw new Error(d&&d.erro||"resposta sem dados");fim(d,false)})
+    .catch(function(e){fim(RESERVA,true,e&&e.message)});
+}
+carregar();
 })();
 </script>
 </body>
