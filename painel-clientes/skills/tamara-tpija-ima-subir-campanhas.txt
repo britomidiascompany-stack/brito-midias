@@ -1,0 +1,135 @@
+GUIA COMPLETO: COMO SUBIR CAMPANHA DO TPIJA-IMA (IMERSÃO MARCA DE AUTORIDADE)
+Cliente: Tamara Damares (AIM House) · Gestão: Brito Mídias
+Versão: 23/11/2026
+
+Cole este texto numa conversa com o Claude que tenha o conector Meta Ads (MCP) e peça, por exemplo:
+"sobe esses criativos numa campanha nova do TPIJA-IMA", "duplica a estrutura da [96] com os ADV45 a ADV47"
+ou "como está a [96] nos últimos 7 dias?".
+
+
+1. O PRODUTO
+- Nome: Imersão Marca de Autoridade. Frase: "Do conhecimento ao negócio que vende."
+- É um evento novo dentro do Lançamento Pago TPIJA. Substituiu a 13ª edição da Imersão Jornada da Autoridade.
+- Professoras: Tamara Damares e Izah Menezes.
+- Datas: 28/11 das 09h às 16h e 29/11 das 09h às 12h. Online e ao vivo (Zoom).
+- Ingresso: R$ 27,00 no Lote 1 (ou 12x de R$ 2,77). Preço de referência na página: R$ 997.
+- Página de vendas: https://aimhouse.com.br/imersao-marca-de-autoridade-tpija/
+- Checkout (Zouti): https://pay.zouti.com.br/checkout?poi=prod_offer_0bqgsuy5z5qiyk5qo7pjf7
+
+
+2. CONTA E IDS
+- Conta de anúncio: C4 · TAMARA DAMARES · act_713406198402350 (Business 2223352367804547)
+- Página do Facebook: 109261385525016
+- Pixel / dataset: 1319229119762803 (Pixel | Tamara Damares | TP)
+- Evento de otimização: Compra (PURCHASE)
+- ANUNCIANTE (Transparência dos anúncios): INS EDUC GESTAO EMPRESARIAL GI LTDA, e o pagador.
+  OBRIGATÓRIO em todo conjunto de anúncios. Sem isso o conjunto dá erro ao publicar.
+  A criação pela API não preenche esse campo: se não conseguir pela API, avise que precisa selecionar no Gerenciador antes de publicar.
+
+
+3. ESTRUTURA CAMPEÃ (campanha [96], copiar esta)
+Campanha:
+  [96] [TPIJA] [CAPTACAO PAGA] [VENDAS] [COMPRA] [P-ADVANTAGE] [VIDEO] [AUTO] [PAGINA-V1] [CBO] [TPIJA] [ADV38-ADV40]
+  id 120248603252270106
+  Objetivo Vendas (OUTCOME_SALES) · CBO · lance de maior volume (LOWEST_COST_WITHOUT_CAP) · orçamento inicial R$ 80/dia
+Conjunto:
+  00 | P-ADVANTAGE | M | 18-64+ | CBO | PAGINA-V1 | TPIJA
+  id 120248603254080106
+  Otimização: OFFSITE_CONVERSIONS com promoted_object {"pixel_id":"1319229119762803","custom_event_type":"PURCHASE"}
+  Destino: WEBSITE
+  Público: Advantage+ ligado (targeting_automation.advantage_audience = 1), Brasil, 18 a 65+, todos os gêneros, SEM exclusões
+Anúncios: um por criativo, nome do anúncio = nome do criativo.
+
+Regras de nome:
+- Numeração da campanha segue a sequência da conta. A última é a [96]; a próxima é a [97].
+- O sufixo do produto é [TPIJA] (não usar TPIJA008 nas campanhas novas).
+- No fim, entre colchetes, a faixa de criativos: [ADV38-ADV40].
+- O "M" no nome do conjunto é só o padrão de nome: o público continua com todos os gêneros.
+
+
+4. CRIATIVOS
+- Nomenclatura: ADV = vídeo, ADI = imagem, ADC = carrossel. Ex.: ADV39_TPIJA_CP_PRESENCIAL 2027_0.32 (0.32 = duração).
+- Criativos do IMA: ADV38_TPIJA_CP_FUNIL DE ELITE_0.23 (vídeo 2338913900239261),
+  ADV39_TPIJA_CP_PRESENCIAL 2027_0.32 (vídeo 1719846906849485), ADV40_TPIJA_CP_TENDENCIA 2027_0.26 (vídeo 1451824116405959).
+- PRÓXIMO NÚMERO NOVO: ADV45. Os ADV41 a ADV44 já existem no Drive (de junho, nunca usados em anúncio).
+- Video ID: buscar na conta com ads_get_ad_videos filtrando pelo título do arquivo.
+- Carrossel (ADC): os hashes das imagens ficam na coluna L da planilha de resultado de criativos, separados por vírgula, na ordem dos cards (1º hash = card 1).
+- Vídeo: criar o anúncio com object_story_spec.video_data (video_id, message, title, link_description, call_to_action). A miniatura é gerada pelo Meta.
+- Carrossel estático: a ferramenta de criativo não faz; criar direto no ads_create_ad com object_story_spec.link_data.child_attachments, multi_share_optimized:false (mantém a ordem dos cards) e multi_share_end_card:false.
+
+
+5. COPY PADRÃO (a mesma da [96], que está vendendo)
+Regras da Tamara: zero travessões e 2 CTAs por criativo.
+
+Legenda:
+Você já faz eventos, já investe em tráfego, já tem mentoria validada... mas sente que está limitando seu alcance e seu faturamento?
+
+A verdade é dura: eventos grandes e genéricos raramente passam de 15% de conversão, e quem depende 100% de tráfego pago hoje está refém de um CAC que só sobe.
+
+Existe um caminho diferente. O Evento Pocket.
+
+É o mesmo modelo que a Tamara usa para faturar de R$ 400 mil a R$ 2 milhões, em eventos no Brasil e no mundo (Miami, Lisboa, Dubai), sem precisar de grandes públicos.
+
+Por que o Evento Pocket funciona:
+✅ Pouquíssimo investimento, sem depender de tráfego caro
+✅ Público qualificado e realmente presente, zero no-show
+✅ Conversão olho no olho de até 70%, não os 2% a 10% do feed
+✅ Alto ticket fechado no próprio evento, com o Pitch Implacável
+✅ Simples de replicar todo mês, mesmo quando o algoritmo muda
+
+Na Imersão Marca de Autoridade você domina do zero: como planejar, atrair o público certo, estruturar o pitch que vende e escalar eventos lucrativos (pocket, jantar, mansão) dentro e fora do país.
+
+👉 Garanta sua vaga no lote promocional. Toque em Saiba Mais.
+
+💻 Online e ao vivo pelo Zoom.
+
+🔥 As vagas estão acabando. Clica em Saiba Mais e garante sua vaga antes que o lote vire.
+
+Título: Eventos Pocket: baixo custo e conversão de até 70%
+Descrição: Imersão Marca de Autoridade. Online e ao vivo pelo Zoom. Vagas no lote promocional.
+Botão: Saiba mais (LEARN_MORE). A legenda pede "Saiba Mais", então o botão tem que ser esse.
+Link: https://aimhouse.com.br/imersao-marca-de-autoridade-tpija/
+UTM (url_tags):
+utm_source=MTADS-TPIJA&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}
+Otimizações de criativo com IA: DESATIVADAS
+(degrees_of_freedom_spec.creative_features_spec.standard_enhancements.enroll_status = OPT_OUT). A API pode não confirmar esse campo: conferir no Gerenciador.
+
+
+6. COMO CRIAR E PUBLICAR PELA API (armadilhas que já aconteceram)
+1) Antes de criar, mostre ao Rafael o nome da campanha e do conjunto e espere aprovação.
+2) A conta cria tudo como RASCUNHO: campanha, conjunto e anúncios ficam "DRAFT" até publicar.
+3) NUNCA clicar em "redefinir" / descartar rascunhos no Gerenciador antes de publicar: isso apagou a primeira versão da [96].
+4) Publicar só com OK explícito do Rafael (entra ativo e começa a gastar na hora).
+5) Ordem de publicação: ads_activate_entity na campanha. Depois o conjunto e os anúncios precisam ir JUNTOS, numa chamada só:
+   entity_type "ad", entity_id = um dos anúncios, object_ids = [id do conjunto, id do anúncio 1, id do anúncio 2, ...].
+   Publicar anúncio sozinho dá erro ("still staged in a draft").
+6) A publicação é assíncrona: conferir com ads_get_ad_entities depois de alguns minutos.
+7) Conferir o anunciante (item 2). Foi o que travou o conjunto da [96].
+
+
+7. PLANILHA DE RESULTADO DE CRIATIVOS
+https://docs.google.com/spreadsheets/d/1cG856wNX0kmbcTiEme_WYeMlSOWVXMVHB24z_Ma1JnI/edit
+Aba: RC | TPIJA008
+Criativo novo: inserir linha junto dos outros do mesmo tipo (vídeos depois do último ADV), com:
+A nome · B link do Drive · C tipo (VIDEOS / IMAGENS / CARROSSEL) · G a K fórmulas iguais às das outras linhas
+(SUMIF na aba 'DADOS | MTADS | TPIJA008' pelo nome do anúncio) · L Video ID ou hashes (com apóstrofo na frente do Video ID para não virar número).
+
+
+8. PASTAS DO DRIVE
+- 1. LANÇAMENTOS PAGOS: https://drive.google.com/drive/folders/1AhdQ8LMuU8hvs6N9XhRxSYmeNWYi7apX
+- 2. CRIATIVOS DE VENDAS IZAH E TAMARA (originais dos vídeos do IMA): https://drive.google.com/drive/folders/1NMdm304n6YnJqP6E8LgE1SPIMnOIQl_g
+- 1. VIDEOS (Captação Paga, atalhos de todos os ADV do TPIJA): https://drive.google.com/drive/folders/1csr74OU6tZC2xH3sMBGnc15XL_0LosLX
+  Padrão: o arquivo original fica na pasta de criativos novos e entra um atalho na 1. VIDEOS.
+
+
+9. RASTREAMENTO
+- A página carrega o GTM web GTM-ND4M8V8L, ligado ao GTM Server GTM-5CHP3S7M.
+- Os eventos vão para o pixel da Tamara (1319229119762803) e também para o pixel do parceiro (386730313382000), pelo navegador e pelo servidor, com o mesmo event_id (deduplicado).
+- Hoje a página só dispara PageView. O evento Contact não dispara (o gatilho procura eduzz.com e os botões vão para a Zouti).
+- A compra acontece na Zouti, fora da página.
+
+
+10. RESULTADO DE REFERÊNCIA (campanha [96], até 23/11/2026)
+Investido R$ 684,37 · 16 compras · CPA R$ 42,77.
+ADV39 PRESENCIAL 2027: R$ 645,17 e 15 compras (CPA R$ 43,01). ADV38: R$ 29,50 e 1 compra. ADV40: R$ 9,70 e 0 compras.
+As campanhas antigas ([94], [01], [95]) seguem com a página da Jornada da Autoridade, como teste contra a página nova.
