@@ -71,11 +71,11 @@ nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px;he
 .barras i.a{background:rgba(255,255,255,.18)}
 
 /* faixa rolando */
-.faixa{overflow:hidden;background:var(--noite);border-top:1px solid rgba(255,255,255,.08);padding:26px 0}
+.faixa{overflow:hidden;background:var(--roxo);padding:13px 0}
 .faixa small{display:block;text-align:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinzaclaro);margin-bottom:18px}
-.trilho{display:flex;gap:56px;width:max-content;animation:rola 38s linear infinite}
-.trilho span{font:800 26px/1 var(--disp);text-transform:uppercase;color:#fff;opacity:.72;white-space:nowrap}
-.trilho span::after{content:"✦";margin-left:56px;color:var(--lilas);font-size:14px;vertical-align:middle}
+.trilho{display:flex;width:max-content;animation:rola 38s linear infinite}
+.trilho span{font:800 19px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap;margin-right:34px}
+.trilho span::after{content:"≡";margin-left:34px;color:var(--noite);font-family:var(--txt);font-weight:700}
 @keyframes rola{to{transform:translateX(-50%)}}
 
 /* números */
@@ -158,6 +158,46 @@ nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px;he
 .bio p{color:var(--cinza);font-size:17px;margin:0 0 16px}
 .selo{display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 1.5px var(--tinta)}
 
+/* cabeçalho de seção centralizado */
+.cab-c{text-align:center}
+.cab-c .h2{max-width:20ch;margin-inline:auto}
+.cab-c p{max-width:46ch;margin:14px auto 0;color:var(--cinza)}
+.escuro .cab-c p{color:var(--cinzaclaro)}
+.topo-redondo{border-radius:34px 34px 0 0;margin-top:-34px;position:relative}
+
+/* clientes */
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.cats span{padding:6px 14px;border-radius:999px;font-size:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#E6DFF5}
+.carro{overflow:hidden;margin-top:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.carro .trilho{animation-duration:46s}
+.carro:hover .trilho{animation-play-state:paused}
+.cc{flex:none;width:156px;margin-right:12px;border-radius:16px;overflow:hidden;background:#1B1129;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.cc .t{height:156px;display:grid;place-content:center;background:linear-gradient(115deg,#CDC5DA,#fff 55%,#DAD3E6)}
+.cc .t img{width:92px;height:92px;border-radius:50%;object-fit:cover}
+.cc .t b{font:800 52px/1 var(--disp);color:var(--roxo7)}
+.cc p{margin:0;min-height:64px;padding:10px;display:grid;place-content:center;text-align:center;font:800 17px/1.05 var(--disp);text-transform:uppercase;color:#fff}
+
+/* serviços em blocos */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.bento article{grid-column:span 4;border-radius:24px;padding:28px;display:flex;flex-direction:column;min-height:270px;background:#fff}
+.bento .g7{grid-column:span 7}.bento .g5{grid-column:span 5}
+.bento .lil{background:#E4D9FF}.bento .rox{background:var(--roxo);color:#fff}.bento .noi{background:var(--noite);color:#fff}.bento .cla{background:#EFEAFB}
+.bento .ic{width:58px;height:58px;border-radius:16px;display:grid;place-content:center;background:var(--noite);color:#fff;margin-bottom:auto}
+.bento .rox .ic,.bento .noi .ic{background:#fff;color:var(--roxo7)}
+.bento .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bento h3{font:800 30px/1 var(--disp);text-transform:uppercase;margin:26px 0 6px}
+.bento p{margin:0 0 16px;font-size:15px;font-weight:500;max-width:36ch}
+.bento .chips span{box-shadow:none;background:rgba(21,13,34,.09);text-transform:none;letter-spacing:0;font-size:12.5px}
+.bento .rox .chips span,.bento .noi .chips span{background:rgba(255,255,255,.16)}
+.fecha{margin-top:14px;border-radius:20px;background:var(--noite);color:#fff;text-align:center;padding:22px;font-weight:500}
+.fecha b{display:block;color:var(--lilas);font-weight:600}
+
+/* bio no escuro e faq no claro */
+.escuro .bio p{color:var(--cinzaclaro)}
+.escuro .selo{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.claro details{border-color:rgba(21,13,34,.15)}
+.claro details p{color:var(--cinza)}
+
 /* faq */
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
 details{border-bottom:1px solid rgba(255,255,255,.16);padding:20px 0}
@@ -176,6 +216,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){
   .menu{display:none}
   .hero .w,.duo,.pensa,.met,.quadro,.serv,.tres,.cases,.bio,.faq{grid-template-columns:1fr}
+  .bento article,.bento .g7,.bento .g5{grid-column:span 12;min-height:0}.bento .ic{margin-bottom:8px}
+  .cc{width:132px}.cc .t{height:132px}.cc .t img{width:78px;height:78px}
   .painel{transform:none;max-width:420px}
   .nums{grid-template-columns:1fr 1fr}.nums div{padding:22px 12px 22px 0!important;border-right:0;border-bottom:1px solid rgba(21,13,34,.15)}
   .quadro .fig{display:none}.quadro{min-height:0}
@@ -192,7 +234,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><path d="M50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/></svg>
     <b>BM</b><i></i><span>MÍDIAS</span>
   </a>
-  <div class="menu"><a href="#metodo">Método</a><a href="#servicos">Serviços</a><a href="#resultados">Resultados</a><a href="#quem">Quem somos</a></div>
+  <div class="menu"><a href="#metodo">Método</a><a href="#servicos">Serviços</a><a href="#clientes">Clientes</a><a href="#resultados">Resultados</a><a href="#quem">Quem somos</a></div>
   <a class="btn peq" href="#diagnostico">Quero meu diagnóstico</a>
 </div></nav>
 
@@ -221,12 +263,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></header>
 
-<div class="faixa">
-  <small>Marcas e especialistas que cresceram com a Brito Mídias</small>
-  <div class="trilho" aria-hidden="true">
-    <span>Davi Laranjeira</span><span>Thiago Concer</span><span>Ana Tex</span><span>Voa Conhecimento</span><span>Malu Albertotti</span><span>Instituto Fernanda Ben</span><span>Laranjeira Café</span><span>CEVEPE</span><span>Legado &amp; Família</span><span>Jardim Hípica</span>
-    <span>Davi Laranjeira</span><span>Thiago Concer</span><span>Ana Tex</span><span>Voa Conhecimento</span><span>Malu Albertotti</span><span>Instituto Fernanda Ben</span><span>Laranjeira Café</span><span>CEVEPE</span><span>Legado &amp; Família</span><span>Jardim Hípica</span>
-  </div>
+<div class="faixa" aria-hidden="true">
+  <div class="trilho"><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span><span>Diagnóstico antes da campanha</span><span>Funis que vendem</span><span>Dados na sua mão</span></div>
 </div>
 
 <section class="sec"><div class="w">
@@ -296,29 +334,29 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="sec escuro" id="servicos"><div class="w">
-  <span class="tag l">Serviços</span>
-  <h2 class="d h2">Tudo o que precisa existir entre <span class="hl">o anúncio e a venda</span></h2>
-  <div class="serv">
-    <div class="top"><em>01</em><div><h3>Funis que vendem</h3><p>Desenhamos e construímos o caminho completo, do anúncio até a venda.</p></div></div>
-    <div><em>02</em><div><h3>Gestão de tráfego</h3><p>Meta, Google e LinkedIn.</p></div></div>
-    <div><em>03</em><div><h3>Dados e dashboards</h3><p>Um painel só seu, com investimento, vendas e retorno lado a lado.</p></div></div>
-    <div><em>04</em><div><h3>Estratégia de marketing</h3><p>Oferta, posicionamento e plano de canais.</p></div></div>
-    <div><em>05</em><div><h3>Páginas</h3><p>De captura, de vendas e de evento.</p></div></div>
-    <div><em>06</em><div><h3>Lançamentos</h3><p>Gratuito e pago, do planejamento ao fechamento.</p></div></div>
-    <div><em>07</em><div><h3>Consultoria</h3><p>Para quem tem time interno e precisa de direção.</p></div></div>
-  </div>
-</div></section>
+<section class="sec escuro" id="clientes"><div class="w cab-c">
+  <span class="tag l">Clientes</span>
+  <h2 class="d h2">Quem cresce com a <span class="hl">Brito Mídias</span></h2>
+  <div class="cats"><span>Infoprodutos</span><span>Lançamentos</span><span>Negócios locais</span><span>B2B</span><span>Saúde</span><span>Educação</span><span>Gastronomia</span></div>
+</div>
+<div class="carro"><div class="trilho" id="carro"></div></div>
+</section>
 
-<section class="sec"><div class="w">
-  <span class="tag">Para quem é</span>
-  <h2 class="d h2">Para negócios que já vendem e querem <span class="hl">vender mais</span></h2>
-  <div class="tres">
-    <article><h3 class="d h3">Infoprodutores e lançamentos</h3><p>Lançamento pago, lançamento gratuito e perpétuo, com leitura de dados durante a captação e não só no fechamento.</p></article>
-    <article><h3 class="d h3">Negócios locais</h3><p>Clínicas, restaurantes, lojas e serviços que querem mais clientes e mais recompra.</p></article>
-    <article><h3 class="d h3">Empresas B2B</h3><p>Geração de lead qualificado para o time comercial, com acompanhamento até a venda.</p></article>
+<section class="sec" id="servicos"><div class="w">
+  <div class="cab-c">
+    <span class="tag">Serviços</span>
+    <h2 class="d h2">Tudo o que precisa existir entre <span class="hl">o anúncio e a venda</span></h2>
   </div>
-  <p class="nota">Se o seu negócio está começando do zero, talvez ainda não seja a hora. A gente te diz isso no diagnóstico.</p>
+  <div class="bento">
+    <article class="g7 lil"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></div><h3>Funis que vendem</h3><p>Desenhamos e construímos o caminho completo, do anúncio até a venda.</p><div class="chips"><span>Anúncio</span><span>Página</span><span>Venda</span></div></article>
+    <article class="g5"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div><h3>Gestão de tráfego</h3><p>Campanhas nos canais onde o seu cliente está.</p><div class="chips"><span>Meta</span><span>Google</span><span>LinkedIn</span></div></article>
+    <article class="g5 noi"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Dados e dashboards</h3><p>Um painel só seu, com tudo lado a lado.</p><div class="chips"><span>Investimento</span><span>Vendas</span><span>Retorno</span></div></article>
+    <article class="g7 cla"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l5-5M9 15l3 3 8-12-12 8 3 3"/></svg></div><h3>Estratégia de marketing</h3><p>O plano que vem antes da campanha.</p><div class="chips"><span>Oferta</span><span>Posicionamento</span><span>Plano de canais</span></div></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div><h3>Páginas</h3><p>Feitas para converter.</p><div class="chips"><span>Captura</span><span>Vendas</span><span>Evento</span></div></article>
+    <article class="rox"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c0-6 4-12 9-14 3 0 5 2 5 5-2 5-8 9-14 9zM9 15l-4 4M14.5 9.5h.01"/></svg></div><h3>Lançamentos</h3><p>Do planejamento ao fechamento.</p><div class="chips"><span>Gratuito</span><span>Pago</span></div></article>
+    <article class="lil"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Consultoria</h3><p>Para quem tem time interno e precisa de direção.</p><div class="chips"><span>Time interno</span><span>Direção</span></div></article>
+  </div>
+  <p class="fecha"><b>A campanha é a última peça, não a primeira.</b>Por isso tudo começa pelo diagnóstico.</p>
 </div></section>
 
 <section class="sec escuro" id="resultados"><div class="w">
@@ -339,10 +377,21 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <cite>Instituto Fernanda Ben · mensagem por WhatsApp</cite>
 </div></section>
 
-<section class="sec" id="quem"><div class="w bio">
+<section class="sec"><div class="w">
+  <span class="tag">Para quem é</span>
+  <h2 class="d h2">Para negócios que já vendem e querem <span class="hl">vender mais</span></h2>
+  <div class="tres">
+    <article><h3 class="d h3">Infoprodutores e lançamentos</h3><p>Lançamento pago, lançamento gratuito e perpétuo, com leitura de dados durante a captação e não só no fechamento.</p></article>
+    <article><h3 class="d h3">Negócios locais</h3><p>Clínicas, restaurantes, lojas e serviços que querem mais clientes e mais recompra.</p></article>
+    <article><h3 class="d h3">Empresas B2B</h3><p>Geração de lead qualificado para o time comercial, com acompanhamento até a venda.</p></article>
+  </div>
+  <p class="nota">Se o seu negócio está começando do zero, talvez ainda não seja a hora. A gente te diz isso no diagnóstico.</p>
+</div></section>
+
+<section class="sec escuro" id="quem"><div class="w bio">
   <div class="foto">Foto 5423<br>entra aqui</div>
   <div>
-    <span class="tag">Quem está por trás</span>
+    <span class="tag l">Quem está por trás</span>
     <h2 class="d h2">Rafael Brito, fundador da <span class="hl">Brito Mídias</span></h2>
     <p style="margin-top:22px">Há mais de 5 anos Rafael gerencia tráfego pago para infoprodutores, negócios locais e empresas B2B. Nesse tempo, percebeu que o resultado raramente travava no anúncio: travava na oferta, no funil ou na falta de dado para decidir.</p>
     <p>Foi daí que nasceu o jeito de trabalhar da Brito Mídias. Hoje todo cliente é atendido pelo time com esse mesmo método: diagnóstico primeiro, campanha depois.</p>
@@ -350,8 +399,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="sec escuro"><div class="w faq">
-  <div><span class="tag l">Dúvidas</span><h2 class="d h2">Perguntas <span class="hl">frequentes</span></h2></div>
+<section class="sec claro"><div class="w faq">
+  <div><span class="tag">Dúvidas</span><h2 class="d h2">Perguntas <span class="hl">frequentes</span></h2></div>
   <div>
     <details open><summary>Já contratei agência e não deu certo. O que muda aqui?</summary><p>A maioria das agências começa pela campanha. A gente começa pelo diagnóstico do negócio, e só anuncia depois de saber o que precisa ser ajustado na oferta e no funil. E você acompanha tudo em um painel próprio, sem depender de relatório enviado uma vez por mês.</p></details>
     <details><summary>Meu investimento em anúncio é pequeno. Vale a pena?</summary><p>Depende do momento. No diagnóstico a gente calcula se a conta fecha com a verba que você tem. Se não fechar, falamos antes de você gastar.</p></details>
@@ -368,7 +417,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <a class="btn claro" href="#diagnostico">Quero meu diagnóstico <i>→</i></a>
 </div></section>
 
-<footer><div class="w"><span>Brito Mídias · Gestão de tráfego pago</span><span>Prévia do site · versão 2</span></div></footer>
+<footer><div class="w"><span>Brito Mídias · Gestão de tráfego pago</span><span>Prévia do site · versão 3</span></div></footer>
 
 <script>
 document.querySelectorAll('.abas button').forEach(function(b){
@@ -379,6 +428,17 @@ document.querySelectorAll('.abas button').forEach(function(b){
     });
   });
 });
+
+var CL=[["Ana Tex","AT"],["Thiago Concer","TC"],["Voa Conhecimento","VC"],["Instituto Fernanda Ben","IFB"],["CEVEPE","","cevepe"],["Brain Coffee Gourmet","","brain-coffee-gourmet"],["Urus Steakhouse","","urus-steakhouse"],["Armigh Empreendimentos","","armigh-empreendimentos"],["Du' Ditto Sorvetes","","du-ditto-sorvetes"],["Legado & Família","L&F"],["Jardim Hípica","JH"]];
+var tr=document.getElementById('carro');
+for(var r=0;r<2;r++){CL.forEach(function(c){
+  var d=document.createElement('div');d.className='cc';if(r)d.setAttribute('aria-hidden','true');
+  var t=document.createElement('div');t.className='t';
+  if(c[2]){var im=document.createElement('img');im.src='logos/'+c[2]+'.png';im.alt='';im.loading='lazy';t.appendChild(im);}
+  else{var b=document.createElement('b');b.textContent=c[1];t.appendChild(b);}
+  var p=document.createElement('p');p.textContent=c[0];
+  d.appendChild(t);d.appendChild(p);tr.appendChild(d);
+});}
 </script>
 </body>
 </html>
