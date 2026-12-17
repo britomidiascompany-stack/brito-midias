@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brito Mídias · Comparação de estilos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--roxo:#7C3AED;--roxo7:#6D28D9;--lilas:#B79CFF;--lilas2:#DDD6FE;--noite:#0B0713;--tinta:#17112A}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.6 Poppins,system-ui,sans-serif;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.falta{display:grid;place-content:center;text-align:center;padding:16px;font:500 12px/1.5 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lilas2);background:linear-gradient(160deg,var(--roxo),#1B0F33);border-radius:20px}
+.nota{padding:9px 13px;border-radius:10px;border:1px dashed currentColor;font-size:13px;opacity:.7}
+:focus-visible{outline:3px solid var(--lilas);outline-offset:2px}
+
+/* seletor */
+.sel{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E6E1EF}
+.sel .w{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.sel strong{font-size:13px;font-weight:600;margin-right:auto}
+.sel div{display:flex;gap:6px;flex-wrap:wrap}
+.sel button{font:500 13px Poppins,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #D9D2E6;background:#fff;color:var(--tinta);cursor:pointer}
+.sel button[aria-pressed=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.desc{background:#F4F1FA;font-size:13.5px;color:#4D4760;padding:10px 0}
+.est[hidden]{display:none}
+
+/* ===== A · Institucional ===== */
+.ea{background:var(--noite);color:#fff}
+.ea .topo{padding:84px 0 96px;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+.ea h1{font-size:clamp(32px,5vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:17ch}
+.ea h1 span,.ea h2 span{color:var(--lilas)}
+.ea .topo p{max-width:48ch;margin:22px 0 28px;color:#B3ABC6;font-size:17px}
+.ea .bt{display:inline-block;padding:15px 26px;border-radius:999px;background:#fff;color:var(--noite);font-weight:600;font-size:14.5px;text-decoration:none}
+.ea .bt::before{content:"› ";color:var(--roxo)}
+.ea .quem{background:#F4F2F8;padding:80px 0}
+.ea .quem .w{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ea .cb,.ea .cn{border-radius:24px;padding:44px}
+.ea .cb{background:#fff;color:var(--tinta)}
+.ea .cb small,.ea .tg{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--roxo);color:#fff;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.ea .cb h2{font-size:clamp(26px,3.2vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.ea .cb h2 span{color:var(--roxo7)}
+.ea .cn{background:var(--noite);color:#E7E1F4}
+.ea .cn p+p{margin-top:16px}.ea .cn b{color:var(--lilas);font-weight:500}
+.ea .cli{padding:80px 0;text-align:center}
+.ea .cli h2{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.fila{display:flex;gap:12px;justify-content:center;margin-top:36px;overflow:hidden;padding:0 20px}
+.cc{flex:none;width:150px;border-radius:16px;overflow:hidden;background:#1B1129;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cc .t{height:120px;display:grid;place-content:center;background:#fff}
+.cc .t img{width:86px;height:86px;object-fit:contain}
+.cc .t b{font-size:28px;font-weight:700;color:var(--roxo7)}
+.cc p{min-height:52px;padding:8px;display:grid;place-content:center;font-size:12.5px;font-weight:600;line-height:1.25;color:#fff}
+
+/* ===== B · Oferta única ===== */
+.eb{background:var(--noite);color:#fff}
+.eb .topo{padding:56px 0 72px;background:radial-gradient(620px 420px at 82% 30%,rgba(124,58,237,.5),transparent 68%)}
+.eb .topo .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eb .aviso{display:inline-block;padding:9px 14px;border-radius:12px;background:rgba(124,58,237,.18);box-shadow:inset 0 0 0 1px rgba(183,156,255,.3);font-size:13px;color:var(--lilas2);max-width:38ch;margin-bottom:22px}
+.eb h1{font-size:clamp(28px,3.7vw,46px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.eb h1 span{display:block;color:var(--lilas);margin-top:8px}
+.eb .topo p{margin:20px 0 26px;color:#B3ABC6;max-width:50ch}
+.eb .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.eb .bt{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--roxo);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.eb .bt i{font-style:normal;display:grid;place-content:center;width:38px;height:38px;border-radius:50%;background:var(--noite)}
+.eb .lk{color:#fff;font-size:14.5px;font-weight:500;text-underline-offset:5px}
+.eb .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:13px;color:#D8D1E8}
+.eb .ticks span::before{content:"✓ ";color:var(--lilas)}
+.eb .falta{aspect-ratio:1/1.05}
+.eb .form{background:#F7F5FB;color:var(--tinta);padding:80px 0}
+.eb .form .w{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center}
+.eb .form h2{font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.25;max-width:22ch}
+.eb .form .tx{margin-top:16px;color:#5F5A70;max-width:44ch}
+.cartao{background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 60px rgba(23,17,42,.12)}
+.cartao .et{display:flex;align-items:center;gap:12px;font-size:12px;color:#5F5A70;margin-bottom:16px}
+.cartao .et i{flex:1;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--roxo) 50%,#E6E1EF 50%)}
+.cartao h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.cartao small{display:block;color:#5F5A70;font-size:13px;margin:4px 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:6px;height:46px;padding:0 14px;border-radius:11px;border:1px solid #D9D2E6;background:#FBFAFD;font:400 14px Poppins,sans-serif;color:var(--tinta)}
+.cartao .ok{width:100%;height:50px;border:0;border-radius:999px;background:var(--roxo);color:#fff;font:600 15px Poppins,sans-serif;margin-top:6px}
+.demo{margin-top:12px;font-size:12px;color:#7A748C;text-align:center}
+.eb .cases{padding:80px 0}
+.eb .cases h2{font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.025em;text-align:center;margin-bottom:36px}
+.caso{display:grid;grid-template-columns:1fr 260px;gap:20px;background:#F7F5FB;color:var(--tinta);border-radius:22px;padding:14px 14px 14px 32px;align-items:center;margin-top:14px}
+.caso .tags{display:flex;gap:6px;margin-bottom:12px}
+.caso .tags span{padding:3px 11px;border-radius:999px;font-size:12px;background:var(--lilas2)}
+.caso .tags span+span{background:#EDE8F5}
+.caso h3{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+.caso .ms{display:grid;gap:10px}
+.caso .ms div{border-radius:14px;padding:18px 20px;background:var(--noite);color:#fff}
+.caso .ms div+div{background:var(--roxo)}
+.caso .ms b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.caso .ms div:first-child b{color:var(--lilas)}
+.caso .ms span{font-size:12.5px;opacity:.85}
+
+/* ===== C · Direto ===== */
+.ec{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
+.ec .topo{padding:64px 0 80px}
+.ec .topo .w{display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center}
+.ec .kk{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ec .kk::before{content:"▸ ";color:var(--roxo)}
+.ec h1{font-size:clamp(30px,3.8vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:18px 0}
+.ec .topo p{color:#A3A3A3;max-width:46ch;font-size:15.5px}
+.ec ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:14.5px}
+.ec li::before{content:"✓";color:var(--lilas);margin-right:10px}
+.ec .selos{display:flex;align-items:center;gap:14px;font-size:12px;color:#A3A3A3}
+.ec .selos b{padding:8px 12px;border-radius:8px;box-shadow:inset 0 0 0 1px #333;color:#fff;font-weight:500}
+.ec .cartao{border-radius:10px;background:#EDEDED;padding:22px;box-shadow:none}
+.ec input,.ec select{border-radius:4px;border:0;background:#fff;height:44px;margin:0 0 10px;font-family:Inter,sans-serif}
+.ec .ok{border-radius:4px;font-family:Inter,sans-serif;margin:0}
+.ec .depo{background:#FAFAFA;color:#111;padding:88px 0}
+.ec .depo .w{display:grid;grid-template-columns:1fr 320px;gap:72px;align-items:center;max-width:860px}
+.ec blockquote{margin:0 0 28px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.3}
+.ec blockquote b{color:var(--roxo7);font-weight:600}
+.ec .bt{display:inline-flex;gap:12px;align-items:center;padding:16px 26px;border-radius:999px;background:var(--roxo);color:#fff;font-weight:500;text-decoration:none}
+.ec .falta{aspect-ratio:3/4;border-radius:6px}
+.ec .conf{background:#fff;color:#111;padding:0 0 88px}
+.ec .conf h2{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.ec .conf h2 span{color:var(--roxo7)}
+.ec .nomes{display:flex;flex-wrap:wrap;gap:12px 34px;margin:26px 0 44px;font-size:17px;font-weight:600;color:#8A8A8A}
+.ec .n4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E5E5E5}
+.ec .n4 div{padding:24px 16px 0 0}
+.ec .n4 b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em}
+.ec .n4 span{font-size:13px;color:#6B6B6B}
+
+/* ===== D · Editorial ===== */
+.ed{background:#120A1F;color:#F3EEE6}
+.ed h1,.ed h2,.ed .num{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+.ed .topo{min-height:640px;padding:56px 0 0;text-align:center;display:flex;flex-direction:column;
+  background:radial-gradient(900px 500px at 20% 15%,rgba(183,156,255,.55),transparent 60%),radial-gradient(800px 520px at 85% 60%,rgba(236,164,140,.5),transparent 62%),linear-gradient(180deg,#4B2A8F,#1B0F33 70%,#120A1F)}
+.ed .marca{font-size:15px;letter-spacing:.3em;text-transform:uppercase}
+.ed .kk{margin-top:64px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.ed h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em;margin:14px auto 34px;max-width:13ch;text-transform:uppercase}
+.ed h1 i{text-transform:none}
+.ed .bt{display:inline-block;padding:17px 34px;background:var(--roxo);color:#fff;font-weight:500;text-decoration:none}
+.ed .img{margin-top:16px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.ed .marcas{margin-top:auto;padding:36px 0 44px;background:linear-gradient(180deg,transparent,#120A1F)}
+.ed .marcas small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.ed .marcas div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.ed .man{background:#F3EEE6;color:#1B0F33;padding:104px 0}
+.ed .man h2{font-size:clamp(32px,5vw,64px);line-height:1.08;max-width:16ch}
+.ed .man h2 i{color:var(--roxo7)}
+.ed .man .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;max-width:820px;margin-left:auto;font-size:16.5px}
+.ed .res{padding:96px 0}
+.ed .res small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--lilas)}
+.ed .lin{display:grid;grid-template-columns:330px 1fr;gap:32px;align-items:baseline;padding:28px 0;border-bottom:1px solid rgba(243,238,230,.18)}
+.ed .num{font-size:clamp(38px,5vw,64px);line-height:1}
+.ed .lin p{font-size:17px;color:#D8D1E8;max-width:46ch}
+.ed .lin p b{color:#fff;font-weight:600}
+
+@media(max-width:860px){
+  .ea .quem .w,.eb .topo .w,.eb .form .w,.caso,.ec .topo .w,.ec .depo .w,.ed .man .cols,.ed .lin{grid-template-columns:1fr}
+  .eb .topo .w,.ec .topo .w,.ec .depo .w,.eb .form .w{gap:32px}
+  .ea .cb,.ea .cn{padding:28px}
+  .caso{padding:22px}
+  .fila{justify-content:flex-start}
+  .ec .n4{grid-template-columns:1fr 1fr}
+  .eb .falta,.ec .falta{max-width:300px}
+  .ed .lin{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="sel"><div class="w">
+  <strong>Brito Mídias · 4 estilos para o site</strong>
+  <div role="group" aria-label="Escolher estilo">
+    <button data-e="a" aria-pressed="true">A · Institucional</button>
+    <button data-e="b" aria-pressed="false">B · Oferta única</button>
+    <button data-e="c" aria-pressed="false">C · Direto</button>
+    <button data-e="d" aria-pressed="false">D · Editorial</button>
+  </div>
+</div></div>
+<div class="desc"><div class="w" id="desc"></div></div>
+
+<!-- ============ A ============ -->
+<main class="est ea" data-e="a">
+  <section class="topo"><div class="w">
+    <h1>Transformamos anúncios em <span>faturamento real</span> dentro do seu negócio</h1>
+    <p>Antes de mexer em qualquer campanha, a gente entende a sua oferta, o seu produto e o caminho que o cliente percorre até comprar.</p>
+    <a class="bt" href="#">Quero meu diagnóstico</a>
+  </div></section>
+  <section class="quem"><div class="w">
+    <div class="cb"><small>Como a gente pensa</small><h2>Anúncio acelera o que já existe. <span>O bom e o ruim.</span></h2></div>
+    <div class="cn"><p>Se a oferta é fraca, o tráfego só faz mais gente ver uma oferta fraca. Se o funil tem um buraco, mais verba só faz mais dinheiro escorrer por ele.</p><p><b>Por isso a Brito Mídias não começa pela campanha. Começa pelo produto, pela oferta e pelo funil.</b></p><p>É esse olhar que faz o mesmo investimento render mais.</p></div>
+  </div></section>
+  <section class="cli">
+    <span class="tg">Clientes</span>
+    <h2>Quem cresce com a <span>Brito Mídias</span></h2>
+    <div class="fila" id="fila"></div>
+  </section>
+</main>
+
+<!-- ============ B ============ -->
+<main class="est eb" data-e="b" hidden>
+  <section class="topo"><div class="w">
+    <div>
+      <span class="aviso">Para empresas que já vendem e querem escalar com anúncios.</span>
+      <h1>A Brito Mídias trabalhando pelo faturamento da sua empresa.<span>Comece pelo diagnóstico.</span></h1>
+      <p>No diagnóstico a gente entende o momento da empresa, o produto, a oferta e os números que você tem hoje. Daqui sai a estratégia de tráfego e de marketing, com metas claras.</p>
+      <div class="acoes"><a class="bt" href="#">Quero meu diagnóstico <i>→</i></a><a class="lk" href="#">Veja como funciona ↓</a></div>
+      <div class="ticks"><span>+50 empresas atendidas</span><span>+R$ 7 milhões investidos em anúncios</span><span>+5 anos de mercado</span></div>
+    </div>
+    <div class="falta">Foto do Rafael<br>ou do time<br>entra aqui</div>
+  </div></section>
+  <section class="form"><div class="w">
+    <div><h2>Se ainda não for a hora de investir mais em anúncio, a gente te diz isso no diagnóstico.</h2><p class="tx">Se a sua última agência te decepcionou, comece por aqui: preencha o formulário ao lado e a gente te chama no WhatsApp.</p></div>
+    <div class="cartao">
+      <div class="et"><i></i>Etapa 1 de 2</div>
+      <h3>Vamos entender o seu cenário</h3><small>São 7 perguntas rápidas.</small>
+      <label>Seu nome<input disabled placeholder="Digite seu nome"></label>
+      <label>Seu WhatsApp<input disabled placeholder="(00) 00000-0000"></label>
+      <button class="ok" disabled>Continuar</button>
+      <p class="demo">Formulário só de demonstração, não envia nada.</p>
+    </div>
+  </div></section>
+  <section class="cases"><div class="w">
+    <h2>O que acontece quando o tráfego olha para o negócio</h2>
+    <article class="caso"><div><div class="tags"><span>Infoproduto</span><span>Lançamento pago</span></div><h3>Mais de 20 mil ingressos vendidos</h3><p class="nota">O que foi feito: falta escrever com você.</p></div><div class="ms"><div><b>+R$ 2 mi</b><span>investidos</span></div><div><b>+R$ 5 mi</b><span>em retorno</span></div></div></article>
+    <article class="caso"><div><div class="tags"><span>Educação</span><span>Lançamento gratuito</span></div><h3>Mais de 350 mil leads para os lançamentos</h3><p class="nota">O que foi feito: falta escrever com você.</p></div><div class="ms"><div><b>+R$ 650 mil</b><span>investidos</span></div><div><b>+R$ 2,6 mi</b><span>em retorno</span></div></div></article>
+  </div></section>
+</main>
+
+<!-- ============ C ============ -->
+<main class="est ec" data-e="c" hidden>
+  <section class="topo"><div class="w">
+    <div>
+      <div class="kk">Para negócios que já vendem e querem vender mais</div>
+      <h1>Transformamos anúncios em faturamento real dentro do seu negócio</h1>
+      <p>A gente começa pelo produto, pela oferta e pelo funil. A campanha vem depois.</p>
+      <ul><li>Diagnóstico antes de qualquer campanha</li><li>Funil, páginas e campanhas implementados</li><li>Dashboard com investimento, vendas e retorno</li></ul>
+      <div class="selos"><b>Certificação Subido Facebook Ads</b><span>Outros selos entram aqui</span></div>
+    </div>
+    <div class="cartao">
+      <input disabled placeholder="Qual é o seu nome?" aria-label="Nome">
+      <input disabled placeholder="Qual é o seu WhatsApp?" aria-label="WhatsApp">
+      <input disabled placeholder="Nome da empresa e Instagram ou site" aria-label="Empresa">
+      <select disabled aria-label="Faturamento"><option>Faturamento mensal da empresa</option></select>
+      <select disabled aria-label="Investimento"><option>Investimento em anúncios por mês</option></select>
+      <button class="ok" disabled>Quero meu diagnóstico</button>
+      <p class="demo">Formulário só de demonstração, não envia nada.</p>
+    </div>
+  </div></section>
+  <section class="depo"><div class="w">
+    <div><blockquote>“<b>Quero aproveitar para agradecer</b> o seu trabalho junto à equipe de marketing. Eu vendi 4 milhões esse mês.”</blockquote><a class="bt" href="#">Quero meu diagnóstico →</a></div>
+    <div class="falta">Foto de quem<br>deu o depoimento<br>entra aqui</div>
+  </div></section>
+  <section class="conf"><div class="w">
+    <h2>Quem cresce com a <span>Brito Mídias</span></h2>
+    <div class="nomes"><span>Ana Tex</span><span>Thiago Concer</span><span>Voa Conhecimento</span><span>Instituto Fernanda Ben</span><span>CEVEPE</span><span>Legado &amp; Família</span><span>Jardim Hípica</span></div>
+    <div class="n4"><div><b>+R$ 7 mi</b><span>investidos em anúncios</span></div><div><b>+R$ 75 mi</b><span>em resultado para os clientes</span></div><div><b>+5 anos</b><span>de mercado</span></div><div><b>80%</b><span>dos clientes há mais de 1 ano</span></div></div>
+  </div></section>
+</main>
+
+<!-- ============ D ============ -->
+<main class="est ed" data-e="d" hidden>
+  <section class="topo">
+    <div class="w">
+      <div class="marca">Brito Mídias</div>
+      <div class="kk">A agência que transforma anúncios em</div>
+      <h1>Faturamento <i>real</i> dentro do seu negócio</h1>
+      <a class="bt" href="#">Quero meu diagnóstico →</a>
+      <div class="img">Imagem de impacto ocupa este fundo</div>
+    </div>
+    <div class="marcas"><div class="w"><small>Marcas que cresceram com a gente</small><div><span>Ana Tex</span><span>Thiago Concer</span><span>Voa Conhecimento</span><span>Instituto Fernanda Ben</span><span>CEVEPE</span><span>Legado &amp; Família</span></div></div></div>
+  </section>
+  <section class="man"><div class="w">
+    <h2>Anúncio acelera o que já existe. <i>O bom e o ruim.</i></h2>
+    <div class="cols"><p>Se a oferta é fraca, o tráfego só faz mais gente ver uma oferta fraca. Se o funil tem um buraco, mais verba só faz mais dinheiro escorrer por ele.</p><p>Por isso a Brito Mídias não começa pela campanha. Começa pelo produto, pela oferta e pelo funil.</p></div>
+  </div></section>
+  <section class="res"><div class="w">
+    <small>Resultados</small>
+    <div class="lin"><div class="num">+R$ 5 mi</div><p><b>Infoproduto, lançamento pago.</b> Mais de 20 mil ingressos vendidos com R$ 2 milhões investidos.</p></div>
+    <div class="lin"><div class="num">+350 mil</div><p><b>Educação, lançamento gratuito.</b> Leads gerados, com retorno de mais de R$ 2,6 milhões.</p></div>
+    <div class="lin"><div class="num">+R$ 9 mi</div><p><b>Negócios locais e B2B.</b> Resultado gerado com R$ 1 milhão investido.</p></div>
+  </div></section>
+</main>
+
+<script>
+var D={
+ a:"A · Institucional (referência: site principal da C2G). Apresenta a agência inteira: quem somos, método, clientes, resultados. Material que falta: fotos e logos dos clientes.",
+ b:"B · Oferta única (referência: página da bio da C2G). A página toda vende uma coisa só, o diagnóstico, com o formulário dentro dela. Material que falta: foto sua ou do time e definir o que o diagnóstico entrega.",
+ c:"C · Direto (referência: V4). Preto, pouco texto, formulário já no topo e depoimento com foto grande. Material que falta: foto de cliente e selos de parceiro.",
+ d:"D · Editorial (referência: Vinci). Letra com serifa, imagem forte ocupando a tela, pouco texto. Material que falta: uma imagem de impacto. É o que menos combina com a copy didática."
+};
+function ver(e){
+  if(!D[e])e='a';
+  document.querySelectorAll('.est').forEach(function(m){m.hidden=m.dataset.e!==e});
+  document.querySelectorAll('.sel button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.e===e)});
+  document.getElementById('desc').textContent=D[e];
+  history.replaceState(null,'','#'+e); window.scrollTo(0,0);
+}
+document.querySelectorAll('.sel button').forEach(function(b){b.addEventListener('click',function(){ver(b.dataset.e)})});
+document.querySelectorAll('.est a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault()})});
+var CL=[["Ana Tex","AT"],["Thiago Concer","TC"],["Voa Conhecimento","VC"],["CEVEPE","","cevepe"],["Brain Coffee Gourmet","","brain-coffee-gourmet"],["Urus Steakhouse","","urus-steakhouse"],["Armigh Empreendimentos","","armigh-empreendimentos"]];
+var f=document.getElementById('fila');
+CL.forEach(function(c){
+  var d=document.createElement('div');d.className='cc';
+  var t=document.createElement('div');t.className='t';
+  if(c[2]){var im=document.createElement('img');im.src='logos/'+c[2]+'.png';im.alt='';t.appendChild(im);}
+  else{var b=document.createElement('b');b.textContent=c[1];t.appendChild(b);}
+  var p=document.createElement('p');p.textContent=c[0];
+  d.appendChild(t);d.appendChild(p);f.appendChild(d);
+});
+ver(location.hash.slice(1));
+</script>
+</body>
+</html>
