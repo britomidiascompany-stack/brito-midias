@@ -47,25 +47,47 @@ nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px;he
 .menu a{color:var(--cinzaclaro);text-decoration:none}.menu a:hover{color:#fff}
 
 /* topo */
-.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(44px,6vw,76px) 0 0;
-  background:radial-gradient(760px 420px at 50% -8%,rgba(124,58,237,.55),transparent 66%),var(--noite)}
-.hero .w{position:relative}
-.selo-topo{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12.5px;color:var(--lilas2);margin-bottom:22px}
-.hero .h1{max-width:19ch;margin-inline:auto}
-.hero .sub{margin:20px auto 28px;max-width:56ch}
-.prova{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font-size:14px;color:var(--cinzaclaro);text-align:left}
-.prova b{color:#fff;font-weight:600}
-.bolas{display:flex;flex:none}
-.bolas img{width:34px;height:34px;border-radius:50%;object-fit:contain;padding:2px;background:#fff;box-shadow:0 0 0 2px var(--noite);margin-left:-9px}
-.bolas img:first-child{margin-left:0}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(36px,5vw,56px);border-radius:20px 20px 0 0;text-align:left}
+.hero{padding:clamp(40px,5vw,64px) 0 clamp(48px,6vw,76px);background:radial-gradient(620px 420px at 84% 30%,rgba(124,58,237,.5),transparent 68%),var(--noite)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.aviso{display:inline-block;padding:9px 14px;border-radius:12px;background:rgba(124,58,237,.18);box-shadow:inset 0 0 0 1px rgba(183,156,255,.3);font-size:13px;color:var(--lilas2);margin-bottom:22px}
+.hero .h1{font-size:clamp(30px,3.9vw,48px)}
+.hero .h1 span{display:block;margin-top:6px}
+.hero .sub{margin:20px 0 26px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.lk{color:#fff;font-size:14.5px;font-weight:500;text-underline-offset:5px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:13px;color:#D8D1E8}
+.ticks span::before{content:"✓ ";color:var(--lilas)}
+.hero .foto{aspect-ratio:1/1.05}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-radius:20px;margin-bottom:44px}
 .nums div{padding:22px 24px}
 .nums div+div{border-left:1px solid var(--linhae)}
 .nums b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .nums span{font-size:13px;color:var(--cinzaclaro)}
 
+/* formulário */
+.fsec .w{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center}
+.fsec h2{max-width:22ch}
+.cartao{background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 60px rgba(23,17,42,.12);min-height:400px;display:flex;flex-direction:column}
+.et{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--cinza);margin-bottom:18px}
+.et i{flex:1;height:5px;border-radius:5px;background:#E6E1EF;overflow:hidden}
+.et i b{display:block;height:100%;background:var(--roxo);border-radius:5px;transition:width .3s}
+.cartao h3{font-size:19px;letter-spacing:-.015em;line-height:1.3}
+.cartao .aj{font-size:13.5px;color:var(--cinza);margin:6px 0 0}
+.ops{display:grid;gap:8px;margin-top:16px}
+.ops button{text-align:left;padding:12px 16px;border-radius:12px;border:1px solid #D9D2E6;background:#FBFAFD;font:500 14.5px Poppins,sans-serif;color:var(--tinta);cursor:pointer}
+.ops button:hover{border-color:var(--roxo);background:#F3EEFF}
+.cartao label{display:block;font-size:13px;font-weight:600;margin-top:14px}
+.cartao input,.cartao textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:11px;border:1px solid #D9D2E6;background:#FBFAFD;font:400 14.5px Poppins,sans-serif;color:var(--tinta)}
+.cartao textarea{min-height:110px;resize:vertical;margin-top:16px}
+.cartao .ok{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--roxo);color:#fff;font:600 15px Poppins,sans-serif;margin-top:18px;cursor:pointer}
+.cartao .erro{color:#B42318;font-size:13px;margin:8px 0 0;min-height:18px}
+.volta{align-self:flex-start;margin-top:auto;padding:12px 0 0;border:0;background:none;font:500 13px Poppins,sans-serif;color:var(--cinza);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.cartao .fim{margin:auto 0;text-align:center}
+.cartao .fim p{color:var(--cinza);margin:10px 0 0}
+.cartao .fim .av{margin-top:18px;padding:10px 12px;border-radius:10px;border:1px dashed #B8AFCB;font-size:13px}
+
 /* clientes */
-.cli{padding:44px 0 clamp(56px,7vw,88px);border-top:1px solid var(--linhae)}
+.cli{padding:clamp(48px,6vw,72px) 0 clamp(56px,7vw,88px)}
 .cli small{display:block;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinzaclaro)}
 .carro{overflow:hidden;margin-top:24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .trilho{display:flex;width:max-content;animation:rola 48s linear infinite}
@@ -119,17 +141,19 @@ nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px;he
 .nota{margin-top:22px;font-size:15px;color:var(--cinza);max-width:62ch}
 
 /* cases */
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
-.caso{border-radius:22px;padding:28px;display:flex;flex-direction:column}
-.caso .chips{margin-bottom:16px}
-.caso h3{font-size:22px;margin-bottom:12px}
-.falta{margin:0 0 22px;padding:10px 14px;border-radius:10px;border:1px dashed rgba(255,255,255,.28);font-size:13.5px;color:var(--cinzaclaro)}
-.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:auto}
-.mets div{border-radius:14px;padding:16px;background:rgba(255,255,255,.05)}
+.cases{display:grid;gap:14px;margin-top:40px}
+.caso{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:center;background:var(--claro);color:var(--tinta);border-radius:22px;padding:14px 14px 14px 32px}
+.caso .chips{margin-bottom:12px}
+.caso .chips span{background:var(--lilas2);color:var(--tinta)}
+.caso .chips span+span{background:#EAE5F3}
+.caso h3{font-size:clamp(20px,2.3vw,26px);line-height:1.2;margin-bottom:14px}
+.falta{margin:0;padding:10px 14px;border-radius:10px;border:1px dashed #B8AFCB;font-size:13.5px;color:var(--cinza)}
+.mets{display:grid;gap:10px}
+.mets div{border-radius:14px;padding:16px 20px;background:var(--noite);color:#fff}
 .mets div:last-child{background:var(--roxo)}
-.mets b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.mets span{font-size:12.5px;color:var(--cinzaclaro)}
-.mets div:last-child span{color:var(--lilas2)}
+.mets b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--lilas)}
+.mets div:last-child b{color:#fff}
+.mets span{font-size:12.5px;color:#D8D1E8}
 
 /* depoimento */
 .depo{background:var(--roxo);color:#fff;padding:clamp(48px,7vw,84px) 0}
@@ -159,7 +183,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 @media(max-width:900px){
   .menu{display:none}
-  .duo,.pensa,.passos,.srvs,.tres,.cases,.bio,.faq,.junto{grid-template-columns:1fr}
+  .duo,.pensa,.passos,.srvs,.tres,.bio,.faq,.junto,.hero .w,.fsec .w,.caso{grid-template-columns:1fr}
+  .hero .w,.fsec .w{gap:32px}.caso{padding:22px}.hero .foto{max-width:300px}.cartao{min-height:0}
   .duo,.pensa,.bio,.faq{gap:28px}
   .nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--linhae)}
   .passo{padding-top:0;padding-left:60px}.passo::after{display:none}
@@ -181,23 +206,32 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></nav>
 
 <header class="hero escuro" id="topo"><div class="w">
-  <span class="selo-topo vidro">Tráfego pago, funis e dados</span>
-  <h1 class="h1">Transformamos anúncios em <span class="hl">faturamento real</span> dentro do seu negócio</h1>
-  <p class="sub">Antes de mexer em qualquer campanha, a gente entende a sua oferta, o seu produto e o caminho que o cliente percorre até comprar. Depois disso, o tráfego trabalha a favor.</p>
-  <a class="btn" href="#diagnostico">Quero meu diagnóstico</a><br>
-  <div class="prova">
-    <span class="bolas"><img src="logos/cevepe.png" alt=""><img src="logos/brain-coffee-gourmet.png" alt=""><img src="logos/urus-steakhouse.png" alt=""><img src="logos/armigh-empreendimentos.png" alt=""><img src="logos/du-ditto-sorvetes.png" alt=""></span>
-    <span><b>+50 empresas</b> já cresceram com a gente</span>
+  <div>
+    <span class="aviso">Para negócios que já vendem e querem vender mais.</span>
+    <h1 class="h1">Transformamos anúncios em faturamento real dentro do seu negócio. <span class="hl">Comece pelo diagnóstico.</span></h1>
+    <p class="sub">No diagnóstico a gente entende o momento da empresa, o produto, a oferta e os números que você tem hoje. Daqui sai a estratégia de tráfego e de marketing, com metas claras.</p>
+    <div class="acoes"><a class="btn" href="#diagnostico">Quero meu diagnóstico</a><a class="lk" href="#metodo">Veja como funciona ↓</a></div>
+    <div class="ticks"><span>+50 empresas atendidas</span><span>+R$ 7 milhões investidos em anúncios</span><span>+5 anos de mercado</span></div>
   </div>
-  <div class="nums vidro">
+  <div class="foto">Foto do Rafael<br>ou do time<br>entra aqui</div>
+</div></header>
+
+<section class="sec fsec" id="diagnostico"><div class="w">
+  <div>
+    <div class="olho">Diagnóstico</div>
+    <h2 class="h2">Se ainda não for a hora de investir mais em anúncio, <span class="hl">a gente te diz</span>.</h2>
+    <p class="sub">Responda 7 perguntas rápidas. Nosso time analisa o seu cenário e chama você no WhatsApp.</p>
+  </div>
+  <div class="cartao" id="form" aria-live="polite"></div>
+</div></section>
+
+<section class="cli escuro" id="clientes">
+  <div class="w"><div class="nums vidro">
     <div><b>+R$ 7 milhões</b><span>investidos em anúncios</span></div>
     <div><b>+R$ 75 milhões</b><span>em resultado para os clientes</span></div>
     <div><b>+5 anos</b><span>de mercado</span></div>
     <div><b>80%</b><span>dos clientes há mais de 1 ano com a gente</span></div>
-  </div>
-</div></header>
-
-<section class="cli escuro" id="clientes">
+  </div></div>
   <small>Quem cresce com a Brito Mídias</small>
   <div class="carro"><div class="trilho" id="carro"></div></div>
 </section>
@@ -268,10 +302,10 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="olho">Resultados</div>
   <h2 class="h2">O que acontece quando o tráfego <span class="hl">olha para o negócio</span></h2>
   <div class="cases">
-    <article class="caso vidro"><div class="chips"><span>Infoproduto</span><span>Lançamento pago</span></div><h3>Mais de 20 mil ingressos vendidos</h3><p class="falta">O que foi feito: falta escrever com você.</p><div class="mets"><div><b>+R$ 2 mi</b><span>investidos</span></div><div><b>+R$ 5 mi</b><span>em retorno</span></div></div></article>
-    <article class="caso vidro"><div class="chips"><span>Infoproduto</span><span>Perpétuo e lançamento</span></div><h3>R$ 1 milhão investido que virou R$ 3 milhões</h3><p class="falta">O que foi feito: falta escrever com você.</p><div class="mets"><div><b>+R$ 1 mi</b><span>investido</span></div><div><b>+R$ 3 mi</b><span>em retorno</span></div></div></article>
-    <article class="caso vidro"><div class="chips"><span>Educação</span><span>Lançamento gratuito</span></div><h3>Mais de 350 mil leads para os lançamentos</h3><p class="falta">O que foi feito: falta escrever com você.</p><div class="mets"><div><b>+350 mil</b><span>leads</span></div><div><b>+R$ 650 mil</b><span>investidos</span></div><div><b>+R$ 2,6 mi</b><span>em retorno</span></div></div></article>
-    <article class="caso vidro"><div class="chips"><span>Negócios locais e B2B</span><span>Tráfego</span></div><h3>Mais clientes e mais recompra para negócios locais</h3><p class="falta">O que foi feito: falta escrever com você.</p><div class="mets"><div><b>+R$ 1 mi</b><span>investido</span></div><div><b>+R$ 9 mi</b><span>em resultado</span></div></div></article>
+    <article class="caso"><div><div class="chips"><span>Infoproduto</span><span>Lançamento pago</span></div><h3>Mais de 20 mil ingressos vendidos</h3><p class="falta">O que foi feito: falta escrever com você.</p></div><div class="mets"><div><b>+R$ 2 mi</b><span>investidos</span></div><div><b>+R$ 5 mi</b><span>em retorno</span></div></div></article>
+    <article class="caso"><div><div class="chips"><span>Infoproduto</span><span>Perpétuo e lançamento</span></div><h3>R$ 1 milhão investido que virou R$ 3 milhões</h3><p class="falta">O que foi feito: falta escrever com você.</p></div><div class="mets"><div><b>+R$ 1 mi</b><span>investido</span></div><div><b>+R$ 3 mi</b><span>em retorno</span></div></div></article>
+    <article class="caso"><div><div class="chips"><span>Educação</span><span>Lançamento gratuito</span></div><h3>Mais de 350 mil leads para os lançamentos</h3><p class="falta">O que foi feito: falta escrever com você.</p></div><div class="mets"><div><b>+R$ 650 mil</b><span>investidos</span></div><div><b>+R$ 2,6 mi</b><span>em retorno</span></div></div></article>
+    <article class="caso"><div><div class="chips"><span>Negócios locais e B2B</span><span>Tráfego</span></div><h3>Mais clientes e mais recompra para negócios locais</h3><p class="falta">O que foi feito: falta escrever com você.</p></div><div class="mets"><div><b>+R$ 1 mi</b><span>investido</span></div><div><b>+R$ 9 mi</b><span>em resultado</span></div></div></article>
   </div>
 </div></section>
 
@@ -303,13 +337,13 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section class="sec final" id="diagnostico"><div class="w">
+<section class="sec final"><div class="w">
   <h2 class="h2">Quer saber o que está travando o resultado do seu tráfego?</h2>
-  <p>Preencha o formulário. A gente analisa o seu cenário e te chama no WhatsApp para o diagnóstico.</p>
+  <p>Responda as 7 perguntas. A gente analisa o seu cenário e te chama no WhatsApp para o diagnóstico.</p>
   <a class="btn branco" href="#diagnostico">Quero meu diagnóstico</a>
 </div></section>
 
-<footer><div class="w"><span>Brito Mídias · Gestão de tráfego pago</span><span>Prévia do site · versão 4</span></div></footer>
+<footer><div class="w"><span>Brito Mídias · Gestão de tráfego pago</span><span>Prévia do site · versão 5</span></div></footer>
 
 <script>
 var CL=[["Ana Tex","AT"],["Thiago Concer","TC"],["Voa Conhecimento","VC"],["Instituto Fernanda Ben","IFB"],["CEVEPE","","cevepe"],["Brain Coffee Gourmet","","brain-coffee-gourmet"],["Urus Steakhouse","","urus-steakhouse"],["Armigh Empreendimentos","","armigh-empreendimentos"],["Du' Ditto Sorvetes","","du-ditto-sorvetes"],["Legado & Família","L&F"],["Jardim Hípica","JH"]];
@@ -322,6 +356,42 @@ for(var r=0;r<2;r++){CL.forEach(function(c){
   var p=document.createElement('p');p.textContent=c[0];
   d.appendChild(t);d.appendChild(p);tr.appendChild(d);
 });}
+
+var Q=[
+ {t:"Qual é o seu tipo de negócio?",o:["Infoproduto ou lançamento","Negócio local","Empresa B2B ou serviços","E-commerce","Outro"]},
+ {t:"Quanto a empresa fatura por mês, em média?",o:["Até R$ 30 mil","R$ 30 a 70 mil","R$ 70 a 150 mil","R$ 150 a 500 mil","Acima de R$ 500 mil"]},
+ {t:"Quanto você investe em anúncios por mês hoje?",o:["Ainda não invisto","Até R$ 3 mil","R$ 3 a 10 mil","R$ 10 a 30 mil","Acima de R$ 30 mil"]},
+ {t:"Quem cuida do seu tráfego hoje?",o:["Ninguém","Eu mesmo","Gestor ou freelancer","Agência","Time interno"]},
+ {t:"O que mais trava o seu crescimento hoje?",o:["Resultado abaixo do esperado","Não consigo escalar","Não tenho clareza dos números","Não tenho funil ou oferta definida","Outro"]},
+ {t:"O que você quer alcançar nos próximos 6 meses?",a:"Uma frase já ajuda a gente a chegar preparado.",area:1},
+ {t:"Para onde enviamos o seu diagnóstico?",a:"Nosso time analisa as suas respostas e chama você no WhatsApp.",contato:1}
+];
+var R=[],F=document.getElementById('form');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function campo(rot,ph,tipo){var l=el('label','',rot);var i=el('input');i.placeholder=ph;if(tipo)i.type=tipo;l.appendChild(i);return l}
+function passo(i){
+  F.textContent='';var q=Q[i];
+  var et=el('div','et'),bar=el('i'),bb=el('b');bb.style.width=((i+1)/Q.length*100)+'%';bar.appendChild(bb);et.appendChild(bar);et.appendChild(document.createTextNode('Pergunta '+(i+1)+' de '+Q.length));
+  F.appendChild(et);F.appendChild(el('h3','',q.t));if(q.a)F.appendChild(el('p','aj',q.a));
+  if(q.o){var ops=el('div','ops');q.o.forEach(function(o){var b=el('button','',o);b.type='button';b.onclick=function(){R[i]=o;passo(i+1)};ops.appendChild(b)});F.appendChild(ops);}
+  else{
+    var er=el('p','erro'),ok=el('button','ok',q.contato?'Quero meu diagnóstico':'Continuar');ok.type='button';
+    if(q.area){var ta=el('textarea');ta.placeholder='Ex.: dobrar as vendas do meu curso';ta.setAttribute('aria-label',q.t);ta.value=R[i]||'';F.appendChild(ta);
+      ok.onclick=function(){if(!ta.value.trim()){er.textContent='Escreva uma frase para continuar.';return}R[i]=ta.value;passo(i+1)};}
+    else{var n=campo('Seu nome','Digite seu nome'),w=campo('Seu WhatsApp','(00) 00000-0000','tel'),e=campo('Empresa e Instagram ou site','Ex.: Clínica Exemplo, @clinicaexemplo');
+      F.appendChild(n);F.appendChild(w);F.appendChild(e);
+      ok.onclick=function(){var v=[n,w,e].map(function(l){return l.querySelector('input').value.trim()});
+        if(!v[0]||!v[2]||v[1].replace(/\D/g,'').length<10){er.textContent='Preencha nome, WhatsApp com DDD e empresa.';return}fim(v[0])};}
+    F.appendChild(er);F.appendChild(ok);
+  }
+  if(i>0){var v=el('button','volta','Voltar');v.type='button';v.onclick=function(){passo(i-1)};F.appendChild(v);}
+}
+function fim(nome){
+  F.textContent='';var d=el('div','fim');d.appendChild(el('h3','','Recebemos suas respostas, '+nome.split(' ')[0]+'.'));
+  d.appendChild(el('p','','Nosso time vai analisar o seu cenário e chamar você no WhatsApp para o diagnóstico.'));
+  d.appendChild(el('p','av','Prévia: nesta versão as respostas ainda não são enviadas para lugar nenhum.'));F.appendChild(d);
+}
+passo(0);
 </script>
 </body>
 </html>
