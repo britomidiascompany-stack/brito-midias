@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brito Mídias · Tráfego pago, funis e dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="bm-2.0.css">
+<style>
+html{scroll-behavior:smooth}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:64px}
+.bm-hero{padding:28px 0 72px}
+.bm-hero .bm-h1{max-width:17ch}
+.bm-hero .lead{max-width:60ch;font-size:clamp(16px,1.5vw,19px);margin:0 0 28px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.bm-btn.grande{min-height:54px;padding:0 28px;font-size:16px}
+.prova{display:flex;align-items:center;gap:12px;font-size:14px;color:#B9AED3}
+.prova b{color:#fff;font-weight:600}
+.bolas{display:flex}
+.bolas img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#1b1426;box-shadow:0 0 0 2px #110C19;margin-left:-9px}
+.bolas img:first-child{margin-left:0}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-38px;position:relative;z-index:2}
+.numeros .bm-kpi b{font-size:clamp(22px,2.6vw,32px)}
+.bm-secao{padding:76px 0 0}
+.bm-secao .bm-h2{font-size:clamp(24px,3vw,36px);max-width:24ch}
+.bm-secao .bm-sub{max-width:62ch;font-size:16px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dor{display:flex;gap:14px;align-items:flex-start;font-size:15.5px}
+.dor i{flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--roxo-light);box-shadow:0 0 12px var(--roxo)}
+.fecho{margin-top:22px;font-size:17px;font-weight:500;color:var(--tx-roxo)}
+.pensa{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.pensa p{color:var(--sec);margin:0 0 14px}
+.passo .n{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--tx-roxo)}
+.passo h3{font-size:20px;margin:8px 0}
+.passo p,.item p,.perfil p{margin:0;color:var(--sec);font-size:14.5px}
+.item h3,.perfil h3{margin-bottom:4px}
+.case .tipo{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sec)}
+.case h3{font-size:19px;margin:6px 0 14px}
+.case dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:0}
+.case dt{font-size:12px;color:var(--sec)}
+.case dd{margin:0;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.case .rodape{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--sec)}
+.depo{margin-top:14px;padding:26px 28px}
+.depo blockquote{margin:0 0 10px;font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.35}
+.depo cite{font-style:normal;font-size:14px;color:var(--sec)}
+.nomes{display:flex;flex-wrap:wrap;gap:10px}
+.nomes span{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;background:var(--vidro);box-shadow:var(--anel),var(--brilho)}
+.nomes small{color:var(--sec);font-weight:400;margin-left:6px}
+.bio{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center}
+.foto{aspect-ratio:4/5;border-radius:18px;display:grid;place-content:center;text-align:center;color:var(--sec);font-size:13px;background:linear-gradient(180deg,var(--d1),var(--d2));box-shadow:0 0 0 1px var(--dl)}
+.bio p{color:var(--sec);margin:0 0 12px}
+details{border-bottom:1px solid var(--linha);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--tx-roxo);font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--sec);max-width:70ch}
+.final{margin:84px 0 0;padding:56px 28px;text-align:center}
+.final .bm-h2{margin-inline:auto;max-width:22ch;font-size:clamp(26px,3.2vw,40px)}
+.final p{color:var(--sec);max-width:52ch;margin:10px auto 26px}
+footer{margin-top:84px;padding:28px 0;background:#0B0810;color:#8f879e;font-size:13px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){
+  .numeros,.g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.g2,.pensa,.bio{grid-template-columns:1fr}
+  .bio .foto{max-width:260px}
+  .topo{margin-bottom:40px}.topo .bm-btn{display:none}
+  .bm-secao{padding-top:56px}
+}
+</style>
+</head>
+<body class="bm-luz">
+
+<header class="bm-hero">
+  <div class="w">
+    <div class="topo">
+      <div class="bm-marca">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/>
+          <path d="M50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/>
+        </svg>
+        <b>BM</b><i></i><span>MÍDIAS</span>
+      </div>
+      <a class="bm-btn pilula" href="#diagnostico">Quero meu diagnóstico</a>
+    </div>
+
+    <span class="bm-eyebrow bm-sobe">Tráfego pago, funis e dados</span>
+    <h1 class="bm-h1 bm-degrade bm-sobe">Transformamos anúncios em faturamento real dentro do seu negócio.</h1>
+    <p class="lead bm-sobe">Antes de mexer em qualquer campanha, a gente entende a sua oferta, o seu produto e o caminho que o cliente percorre até comprar. Depois disso, o tráfego trabalha a favor.</p>
+    <div class="acoes bm-sobe">
+      <a class="bm-btn principal grande" href="#diagnostico">Quero meu diagnóstico</a>
+      <div class="prova">
+        <span class="bolas">
+          <img src="logos/cevepe.png" alt=""><img src="logos/brain-coffee-gourmet.png" alt=""><img src="logos/urus-steakhouse.png" alt=""><img src="logos/armigh-empreendimentos.png" alt=""><img src="logos/du-ditto-sorvetes.png" alt="">
+        </span>
+        <span><b>+20 empresas</b> já cresceram com a gente</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+
+  <div class="numeros">
+    <div class="bm-card bm-kpi"><small>Investidos em anúncios</small><b>+R$ 7 mi</b></div>
+    <div class="bm-card bm-kpi destaque"><small>Em resultado para clientes</small><b>+R$ 75 mi</b></div>
+    <div class="bm-card bm-kpi"><small>De mercado</small><b>+5 anos</b></div>
+    <div class="bm-card bm-kpi"><small>Clientes há mais de 1 ano</small><b>80%</b></div>
+  </div>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">Você já investe em anúncio. Só não tem certeza do que ele devolve.</h2>
+    <p class="bm-sub">Se alguma destas frases parece sua, a conversa é com a gente.</p>
+    <div class="g2">
+      <div class="bm-card dor"><i></i><span>Já passei por agência ou gestor e o resultado não veio.</span></div>
+      <div class="bm-card dor"><i></i><span>Recebo relatório, mas não consigo ligar o número do anúncio com o que entrou no caixa.</span></div>
+      <div class="bm-card dor"><i></i><span>Vendo bem, mas toda vez que tento aumentar a verba o resultado piora.</span></div>
+      <div class="bm-card dor"><i></i><span>Não sei dizer qual canal, qual campanha ou qual criativo traz cliente de verdade.</span></div>
+    </div>
+    <p class="fecho">Nada disso se resolve trocando o botão da campanha. Resolve olhando o negócio.</p>
+  </section>
+
+  <section class="bm-secao">
+    <div class="pensa">
+      <div>
+        <h2 class="bm-h2">Anúncio acelera o que já existe. O bom e o ruim.</h2>
+        <p>Se a oferta é fraca, o tráfego só faz mais gente ver uma oferta fraca. Se o funil tem um buraco, mais verba só faz mais dinheiro escorrer por ele.</p>
+        <p>Por isso a Brito Mídias não começa pela campanha. Começa pelo produto, pela oferta e pelo funil.</p>
+      </div>
+      <div class="bm-aviso">
+        <h3 class="bm-h3">O que isso muda na prática</h3>
+        <p style="margin:0;color:var(--sec)">O mesmo investimento rende mais, porque o dinheiro entra em um funil que já foi arrumado. É por isso que a maioria dos nossos clientes fica anos com a gente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">Três etapas, nessa ordem</h2>
+    <p class="bm-sub">O mesmo método para todo cliente, do primeiro contato à escala.</p>
+    <div class="g3">
+      <div class="bm-card passo"><span class="n">01</span><h3 class="bm-h3">Diagnóstico</h3><p>Entendemos o momento da empresa, o produto, a oferta e os números que você tem hoje. Daqui sai a estratégia de tráfego e de marketing, com metas claras.</p></div>
+      <div class="bm-card passo"><span class="n">02</span><h3 class="bm-h3">Implementação</h3><p>Colocamos a estratégia de pé: funil, páginas, campanhas, rastreamento e o painel onde você acompanha tudo.</p></div>
+      <div class="bm-card passo"><span class="n">03</span><h3 class="bm-h3">Gestão e escala</h3><p>Acompanhamos todos os dias, mostramos o que está acontecendo e aumentamos a verba onde o retorno se prova.</p></div>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">O que a Brito Mídias faz por você</h2>
+    <p class="bm-sub">Tudo o que precisa existir entre o anúncio e a venda.</p>
+    <div class="g4">
+      <div class="bm-card item destaque"><h3 class="bm-h3">Funis que vendem</h3><p>Desenhamos e construímos o caminho completo, do anúncio até a venda.</p></div>
+      <div class="bm-card item"><h3 class="bm-h3">Gestão de tráfego</h3><p>Meta, Google e LinkedIn.</p></div>
+      <div class="bm-card item"><h3 class="bm-h3">Dados e dashboards</h3><p>Um painel só seu, com investimento, vendas e retorno lado a lado.</p></div>
+      <div class="bm-card item"><h3 class="bm-h3">Estratégia de marketing</h3><p>Oferta, posicionamento e plano de canais.</p></div>
+      <div class="bm-card item"><h3 class="bm-h3">Páginas</h3><p>De captura, de vendas e de evento.</p></div>
+      <div class="bm-card item"><h3 class="bm-h3">Lançamentos</h3><p>Gratuito e pago, do planejamento ao fechamento.</p></div>
+      <div class="bm-card item"><h3 class="bm-h3">Consultoria</h3><p>Para quem tem time interno e precisa de direção.</p></div>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">Para negócios que já vendem e querem vender mais</h2>
+    <p class="bm-sub">Se o seu negócio está começando do zero, talvez ainda não seja a hora. A gente te diz isso no diagnóstico.</p>
+    <div class="g3">
+      <div class="bm-card perfil"><h3 class="bm-h3">Infoprodutores e lançamentos</h3><p>Lançamento pago, lançamento gratuito e perpétuo, com leitura de dados durante a captação e não só no fechamento.</p></div>
+      <div class="bm-card perfil"><h3 class="bm-h3">Negócios locais</h3><p>Clínicas, restaurantes, lojas e serviços que querem mais clientes e mais recompra.</p></div>
+      <div class="bm-card perfil"><h3 class="bm-h3">Empresas B2B</h3><p>Geração de lead qualificado para o time comercial, com acompanhamento até a venda.</p></div>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">Alguns números de quem está com a gente</h2>
+    <p class="bm-sub">Resultados por tipo de projeto.</p>
+    <div class="g2">
+      <div class="bm-card case">
+        <span class="tipo">Lançamento pago</span><h3 class="bm-h3">Ana Tex</h3>
+        <dl><div><dt>Ingressos vendidos</dt><dd>+20 mil</dd></div><div><dt>Investidos</dt><dd>+R$ 2 mi</dd></div><div><dt>Em retorno</dt><dd>+R$ 5 mi</dd></div></dl>
+      </div>
+      <div class="bm-card case">
+        <span class="tipo">Perpétuo e lançamento pago</span><h3 class="bm-h3">Thiago Concer</h3>
+        <dl><div><dt>Investidos</dt><dd>+R$ 1 mi</dd></div><div><dt>Em retorno</dt><dd>+R$ 3 mi</dd></div></dl>
+      </div>
+      <div class="bm-card case">
+        <span class="tipo">Lançamento gratuito</span><h3 class="bm-h3">Voa Conhecimento</h3>
+        <dl><div><dt>Leads gerados</dt><dd>+350 mil</dd></div><div><dt>Investidos</dt><dd>+R$ 650 mil</dd></div><div><dt>Em retorno</dt><dd>+R$ 2,6 mi</dd></div></dl>
+      </div>
+      <div class="bm-card case">
+        <span class="tipo">Negócios locais e B2B</span><h3 class="bm-h3">Mais clientes, mais recompra</h3>
+        <dl><div><dt>Investidos</dt><dd>+R$ 1 mi</dd></div><div><dt>Em resultado</dt><dd>+R$ 9 mi</dd></div></dl>
+        <div class="rodape">
+          <span class="bolas"><img src="logos/cevepe.png" alt="CEVEPE"><img src="logos/brain-coffee-gourmet.png" alt="Brain Coffee Gourmet"><img src="logos/urus-steakhouse.png" alt="Urus Steakhouse"><img src="logos/armigh-empreendimentos.png" alt="Armigh Empreendimentos"><img src="logos/du-ditto-sorvetes.png" alt="Du' Ditto Sorvetes"></span>
+          <span>+20 empresas atendidas</span>
+        </div>
+      </div>
+    </div>
+    <div class="bm-card depo">
+      <blockquote>“Quero aproveitar para agradecer o seu trabalho junto à equipe de marketing. Eu vendi 4 milhões esse mês.”</blockquote>
+      <cite>Instituto Fernanda Ben, por WhatsApp</cite>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">Marcas e especialistas que cresceram com a Brito Mídias</h2>
+    <p class="bm-sub">80% dos nossos clientes estão com a gente há mais de 1 ano. Tem cliente há 3.</p>
+    <div class="nomes">
+      <span>Davi Laranjeira<small>2 mi seguidores</small></span>
+      <span>Thiago Concer<small>1 mi seguidores</small></span>
+      <span>Ana Tex<small>763 mil seguidores</small></span>
+      <span>Voa Conhecimento<small>347 mil seguidores</small></span>
+      <span>Malu Albertotti<small>257 mil seguidores</small></span>
+      <span>Instituto Fernanda Ben<small>183 mil seguidores</small></span>
+      <span>Laranjeira Café</span><span>CEVEPE</span><span>Legado &amp; Família</span><span>Jardim Hípica</span>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <div class="bio">
+      <div class="foto">Foto 5423<br>(entra aqui)</div>
+      <div>
+        <span class="bm-rotulo">Quem está por trás</span>
+        <h2 class="bm-h2" style="margin-top:8px">Rafael Brito, fundador da Brito Mídias</h2>
+        <p>Há mais de 5 anos Rafael gerencia tráfego pago para infoprodutores, negócios locais e empresas B2B. Nesse tempo, percebeu que o resultado raramente travava no anúncio: travava na oferta, no funil ou na falta de dado para decidir.</p>
+        <p>Foi daí que nasceu o jeito de trabalhar da Brito Mídias. Hoje todo cliente é atendido pelo time com esse mesmo método: diagnóstico primeiro, campanha depois.</p>
+        <span class="bm-tag">Certificação Subido Facebook Ads</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-secao">
+    <h2 class="bm-h2">Perguntas frequentes</h2>
+    <details><summary>Já contratei agência e não deu certo. O que muda aqui?</summary><p>A maioria das agências começa pela campanha. A gente começa pelo diagnóstico do negócio, e só anuncia depois de saber o que precisa ser ajustado na oferta e no funil. E você acompanha tudo em um painel próprio, sem depender de relatório enviado uma vez por mês.</p></details>
+    <details><summary>Meu investimento em anúncio é pequeno. Vale a pena?</summary><p>Depende do momento. No diagnóstico a gente calcula se a conta fecha com a verba que você tem. Se não fechar, falamos antes de você gastar.</p></details>
+    <details><summary>Vou conseguir entender os números?</summary><p>Sim. Você recebe um dashboard com investimento, vendas e retorno em uma tela, e a gente explica cada número nas reuniões.</p></details>
+    <details><summary>Em quanto tempo vejo resultado?</summary><p>As primeiras semanas são de implementação e teste. O prazo realista para cada caso sai do diagnóstico, com meta combinada.</p></details>
+    <details><summary>Vocês garantem resultado?</summary><p>Não, e desconfie de quem garante. O que garantimos é método, transparência nos dados e decisão baseada em número.</p></details>
+    <details><summary>Vocês atendem o meu segmento?</summary><p>Atendemos infoprodutores, negócios locais e empresas B2B. Se o seu caso for diferente, conte no formulário que a gente avalia.</p></details>
+  </section>
+
+  <section class="bm-card destaque final" id="diagnostico">
+    <h2 class="bm-h2">Quer saber o que está travando o resultado do seu tráfego?</h2>
+    <p>Preencha o formulário. A gente analisa o seu cenário e te chama no WhatsApp para o diagnóstico.</p>
+    <a class="bm-btn principal grande" href="#diagnostico">Quero meu diagnóstico</a>
+  </section>
+
+</main>
+
+<footer><div class="w"><span>Brito Mídias · Gestão de tráfego pago</span><span>Prévia do site · versão 1</span></div></footer>
+
+</body>
+</html>
